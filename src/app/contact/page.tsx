@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Reveal from "@/components/Reveal";
 import SitePage from "@/components/SitePage";
-import { supabase } from "@/lib/supabase";
+import EnquiryForm from "@/components/EnquiryForm";
 
 const FEATURES = [
   {
@@ -39,29 +38,9 @@ const FEATURES = [
   },
 ];
 
-const field =
-  "w-full px-4 py-3.5 bg-soft rounded-lg text-[14px] outline-none transition-all placeholder:text-warm-grey/70 focus:ring-2 focus:ring-accent/40";
 const wrap = "mx-auto w-full max-w-[88rem] px-6 lg:px-10";
 
 export default function Contact() {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [agreed, setAgreed] = useState(false);
-
-  // saved to the contact_messages table (see supabase-setup.sql)
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const { website, ...message } = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    setStatus("sending");
-    // "website" is a hidden trap field: only bots fill it, so their message is dropped
-    const error = website ? null : supabase ? (await supabase.from("contact_messages").insert(message)).error : true;
-    if (error) return setStatus("error"); // keep what they typed so nothing is lost
-    form.reset();
-    setAgreed(false);
-    setStatus("sent");
-    setTimeout(() => setStatus("idle"), 4000);
-  }
-
   return (
     <SitePage crumb="Contact">
       {/* Hero + form */}
@@ -128,45 +107,7 @@ export default function Contact() {
 
           {/* Right - form card */}
           <Reveal delay={0.1}>
-            <form
-              onSubmit={submit}
-              className="bg-white rounded-lg p-6 lg:p-7 shadow-[0_20px_60px_rgba(20,19,26,0.08)]"
-            >
-              <h2 className="text-[26px] font-medium text-dark mb-4">Send Us a Message</h2>
-              <div className="grid sm:grid-cols-2 gap-3">
-                <input name="name" required maxLength={200} placeholder="full name" className={field} />
-                <input name="email" type="email" required maxLength={200} placeholder="email address" className={field} />
-                <input name="company" maxLength={200} placeholder="company name" className={field} />
-                <input name="phone" type="tel" maxLength={40} placeholder="contact number" className={field} />
-              </div>
-              <input name="looking_for" maxLength={200} placeholder="looking for?" className={`${field} mt-3`} />
-              <textarea name="message" rows={3} required maxLength={4000} placeholder="tell us about your requirements" className={`${field} mt-3 resize-none`} />
-              <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-
-              <label className="flex items-center gap-2.5 mt-4 text-[13px] text-warm-grey cursor-pointer">
-                <input
-                  type="checkbox"
-                  required
-                  checked={agreed}
-                  onChange={(e) => setAgreed(e.target.checked)}
-                  className="w-4 h-4 accent-accent rounded"
-                />
-                I agree to the <span className="text-accent">privacy policy.</span>
-              </label>
-
-              <button
-                type="submit"
-                disabled={status === "sending"}
-                className="w-full mt-4 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-accent via-accent-mid to-accent-gold text-white font-semibold text-[14px] px-7 py-2.5 rounded-lg shadow-[0_10px_25px_rgba(185,55,67,0.3)] hover:-translate-y-0.5 hover:shadow-lg transition-all"
-              >
-                {status === "sending" ? "Sending..." : status === "sent" ? "Sent ✓" : "Talk to our Experts"}
-              </button>
-              {status === "error" && (
-                <p role="alert" className="mt-3 text-[13px] text-[#b3203f]">
-                  Your message could not be sent. Please email <a href="mailto:contactus@hireginie.com" className="underline">contactus@hireginie.com</a>.
-                </p>
-              )}
-            </form>
+            <EnquiryForm />
 
             <div className="mt-8">
               <h3 className="text-[26px] font-medium text-dark mb-6">Other Ways to Reach Us</h3>

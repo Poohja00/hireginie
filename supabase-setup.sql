@@ -98,6 +98,35 @@ drop policy if exists "admin delete messages" on public.contact_messages;
 create policy "admin delete messages" on public.contact_messages
   for delete using (public.is_admin());
 
+-- THREE ENQUIRY FORMS (hire, job, join) ---------------------
+alter table public.contact_messages
+  add column if not exists enquiry_type text check (enquiry_type in ('hire','job','join')),
+  add column if not exists cv_path text check (char_length(cv_path) <= 200);
+
+-- private folder for CVs: PDF or Word, up to 5 MB
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('cvs', 'cvs', false, 5242880, array[
+  'application/pdf',
+  'application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+])
+on conflict (id) do update set public = false,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+
+-- anyone can add a CV, only admins can open or delete one
+drop policy if exists "anyone can upload cv" on storage.objects;
+create policy "anyone can upload cv" on storage.objects
+  for insert to anon, authenticated with check (bucket_id = 'cvs');
+
+drop policy if exists "admin read cv" on storage.objects;
+create policy "admin read cv" on storage.objects
+  for select using (bucket_id = 'cvs' and public.is_admin());
+
+drop policy if exists "admin delete cv" on storage.objects;
+create policy "admin delete cv" on storage.objects
+  for delete using (bucket_id = 'cvs' and public.is_admin());
+
 -- 4) MAKE YOURSELF ADMIN -------------------------------------
 -- After creating your user in Authentication → Users, run:
 --   update public.profiles set role = 'admin' where email = 'you@example.com';
