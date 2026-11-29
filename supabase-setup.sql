@@ -127,6 +127,13 @@ drop policy if exists "admin delete cv" on storage.objects;
 create policy "admin delete cv" on storage.objects
   for delete using (bucket_id = 'cvs' and public.is_admin());
 
+-- ARTICLE SEO FIELDS ----------------------------------------
+-- picture, Google title and picture description for each article
+alter table public.posts
+  add column if not exists image_url text,
+  add column if not exists seo_title text check (char_length(seo_title) <= 120),
+  add column if not exists image_alt text check (char_length(image_alt) <= 200);
+
 -- 4) MAKE YOURSELF ADMIN -------------------------------------
 -- After creating your user in Authentication → Users, run:
 --   update public.profiles set role = 'admin' where email = 'you@example.com';

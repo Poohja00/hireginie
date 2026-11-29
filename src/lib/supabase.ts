@@ -22,6 +22,8 @@ export type Post = {
   author?: string;
   tag?: string;
   image_url?: string;
+  image_alt?: string;
+  seo_title?: string;
   published?: boolean;
   created_at?: string;
 };

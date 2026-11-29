@@ -18,6 +18,13 @@ export default function Admin() {
   const [imageUrl, setImageUrl] = useState<string>("");
   const [uploading, setUploading] = useState(false);
   const [uploadErr, setUploadErr] = useState("");
+  const [saveErr, setSaveErr] = useState("");
+  // SEO fields are controlled so the counters and Google preview update while typing
+  const [seo, setSeo] = useState({ title: "", seoTitle: "", excerpt: "", slug: "", imageAlt: "" });
+  const setField = (k: keyof typeof seo) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setSeo((s) => ({ ...s, [k]: e.target.value }));
+  // empty page link means "make it from the title"
+  const finalSlug = slugify(seo.slug || seo.title);
+  const googleTitle = seo.seoTitle || `${seo.title || "Article title"} | Hireginie`;
 
   const load = useCallback(async () => {
     if (!supabase) return;
@@ -34,10 +41,14 @@ export default function Admin() {
     });
   }, [router, load]);
 
-  useEffect(() => {
-    setImageUrl(editing?.image_url ?? "");
+  // open an article in the form (or clear the form with null)
+  function edit(p: Post | null) {
+    setEditing(p);
+    setImageUrl(p?.image_url ?? "");
     setUploadErr("");
-  }, [editing]);
+    setSaveErr("");
+    setSeo({ title: p?.title ?? "", seoTitle: p?.seo_title ?? "", excerpt: p?.excerpt ?? "", slug: p?.slug ?? "", imageAlt: p?.image_alt ?? "" });
+  }
 
   const signOut = useCallback(() => {
     supabase?.auth.signOut().then(() => router.push("/login"));
@@ -85,12 +96,13 @@ export default function Admin() {
 
   function readFormPost(): Post {
     const f = formRef.current!;
-    const title = (f.elements.namedItem("title") as HTMLInputElement).value.trim();
     return {
-      title,
-      slug: editing?.id ? editing.slug : `${slugify(title)}-${Date.now().toString(36).slice(-4)}`,
+      title: seo.title.trim(),
+      slug: finalSlug,
+      seo_title: seo.seoTitle.trim() || undefined,
+      image_alt: seo.imageAlt.trim() || undefined,
       tag: (f.elements.namedItem("tag") as HTMLInputElement).value.trim(),
-      excerpt: (f.elements.namedItem("excerpt") as HTMLTextAreaElement).value.trim(),
+      excerpt: seo.excerpt.trim(),
       content: (f.elements.namedItem("content") as HTMLTextAreaElement).value.trim(),
       image_url: imageUrl || undefined,
       author: "Hireginie Team",
@@ -103,10 +115,13 @@ export default function Admin() {
     e.preventDefault();
     if (!supabase) return;
     const row = readFormPost();
-    if (editing?.id) await supabase.from("posts").update(row).eq("id", editing.id);
-    else await supabase.from("posts").insert(row);
-    setEditing(null);
-    setImageUrl("");
+    if (!row.slug) return setSaveErr("Add a title or a page link.");
+    const { error } = editing?.id
+      ? await supabase.from("posts").update(row).eq("id", editing.id)
+      : await supabase.from("posts").insert(row);
+    // nothing is cleared on failure, so the text stays on screen
+    if (error) return setSaveErr(error.code === "23505" ? "This page link is already used by another article. Change the page link." : `Could not save: ${error.message}`);
+    edit(null);
     formRef.current?.reset();
     load();
   }
@@ -142,13 +157,15 @@ export default function Admin() {
   return (
     <div className="max-w-[88rem] mx-auto px-6 lg:px-10 py-10">
       <div className="flex items-center justify-between mb-7 flex-wrap gap-4">
-        <h1 className="text-2xl font-bold">Blog Dashboard</h1>
+        <h1 className="text-2xl font-bold">Insights Dashboard</h1>
         <button onClick={signOut} className="bg-black text-white border border-black rounded-full px-5 py-2 text-sm font-semibold transition-colors hover:bg-white hover:text-black">Sign out</button>
       </div>
       <div className="grid lg:grid-cols-[1.3fr_1fr] gap-7 items-start">
         <div className="bg-white border border-black/10 rounded-[18px] p-6">
-          <h2 className="font-semibold mb-4">All Posts</h2>
-          {posts.length === 0 ? <p className="text-muted text-sm">No posts yet.</p> : posts.map((p) => (
+          <h2 className="font-semibold mb-4">All Articles</h2>
+          {posts.length === 0 ? <p className="text-muted text-sm">No articles yet.</p> : posts.map((p) => {
+            const missing = [!p.excerpt && "Google description", p.image_url && !p.image_alt && "picture description"].filter(Boolean);
+            return (
             <div key={p.id} className="flex items-center justify-between gap-3 py-3.5 border-b border-black/10 last:border-0">
               <div className="flex items-center gap-3 min-w-0">
                 {p.image_url && (
@@ -158,20 +175,22 @@ export default function Admin() {
                 <div className="min-w-0">
                   <b className="text-[15px] block truncate">{p.title}</b>
                   <small className="block text-muted text-[12.5px]">{p.tag || "-"} · {p.created_at ? new Date(p.created_at).toLocaleDateString() : ""}</small>
+                  <small className={`block text-[12px] ${missing.length ? "text-accent" : "text-[#1d9e75]"}`}>{missing.length ? `Missing: ${missing.join(", ")}` : "SEO ready"}</small>
                 </div>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-full ${p.published ? "bg-[#e1f5ee] text-[#1d9e75]" : "bg-soft text-muted"}`}>{p.published ? "Live" : "Draft"}</span>
-                <button onClick={() => setEditing(p)} className="border border-black/10 rounded-lg px-2.5 py-1.5 text-[13px] hover:bg-soft">Edit</button>
+                <button onClick={() => edit(p)} className="border border-black/10 rounded-lg px-2.5 py-1.5 text-[13px] hover:bg-soft">Edit</button>
                 <button onClick={() => remove(p.id)} className="border border-black/10 rounded-lg px-2.5 py-1.5 text-[13px] hover:bg-[#fdecec] hover:text-[#c0392b]">Delete</button>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
         <div className="bg-white border border-black/10 rounded-[18px] p-6">
-          <h2 className="font-semibold mb-4">{editing?.id ? "Edit Post" : "New Post"}</h2>
+          <h2 className="font-semibold mb-4">{editing?.id ? "Edit Article" : "New Article"}</h2>
           <form ref={formRef} onSubmit={save} className="space-y-4" key={editing?.id ?? "new"}>
-            <div><label className="block text-sm font-medium mb-1.5">Title</label><input name="title" required defaultValue={editing?.title} className={field} /></div>
+            <div><label className="block text-sm font-medium mb-1.5">Title (main heading on the page)</label><input name="title" required value={seo.title} onChange={setField("title")} className={field} /></div>
             <div><label className="block text-sm font-medium mb-1.5">Tag</label><input name="tag" defaultValue={editing?.tag} className={field} /></div>
 
             <div>
@@ -197,17 +216,55 @@ export default function Admin() {
               )}
             </div>
 
-            <div><label className="block text-sm font-medium mb-1.5">Excerpt</label><textarea name="excerpt" rows={2} defaultValue={editing?.excerpt} className={field} /></div>
+            <div>
+              <label className="block text-sm font-medium mb-1.5">Picture description (alt text)</label>
+              <input name="image_alt" maxLength={200} value={seo.imageAlt} onChange={setField("imageAlt")} placeholder="Recruiter reviewing candidate profiles" className={field} />
+              <Hint left="Describe the picture in plain words" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1.5">Google title</label>
+              <input name="seo_title" maxLength={120} value={seo.seoTitle} onChange={setField("seoTitle")} placeholder={`${seo.title || "Article title"} | Hireginie`} className={field} />
+              <Hint left="Search phrase first, brand last. Empty uses the title" count={googleTitle.length} max={60} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1.5">Short summary, also the Google description</label>
+              <textarea name="excerpt" rows={2} value={seo.excerpt} onChange={setField("excerpt")} className={field} />
+              <Hint left="Shown on Insights and under the title in Google" count={seo.excerpt.length} max={155} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1.5">Page link</label>
+              <input name="slug" value={seo.slug} onChange={setField("slug")} placeholder={slugify(seo.title) || "short-words-with-hyphens"} className={field} />
+              <Hint left={editing?.id ? "Changing this breaks links already shared" : "Empty makes it from the title"} />
+            </div>
+            <div>
+              <span className="block text-sm font-medium mb-1.5">Google preview</span>
+              <div className="border border-black/10 rounded-[10px] px-4 py-3">
+                <p className="text-[12px] text-[#4d5156] truncate">https://hireginie.com › blogs › {finalSlug || "page-link"}</p>
+                <p className="text-[18px] text-[#1a0dab] leading-snug truncate">{googleTitle}</p>
+                <p className="text-[13px] text-[#4d5156] line-clamp-2">{seo.excerpt || "Add a short summary to control what Google shows here."}</p>
+              </div>
+            </div>
             <div><label className="block text-sm font-medium mb-1.5">Content</label><textarea name="content" rows={8} defaultValue={editing?.content} className={field} /></div>
             <label className="flex items-center gap-2 text-sm"><input name="published" type="checkbox" defaultChecked={editing?.published} /> Published</label>
             <div className="flex gap-2.5 flex-wrap">
-              <button type="submit" className="bg-gradient-to-r from-accent via-accent-mid to-accent-gold text-white font-semibold text-[14px] px-6 py-3 rounded-xl shadow-[0_10px_25px_rgba(254,98,42,0.3)] hover:-translate-y-0.5 hover:shadow-lg transition-all">Save Post</button>
+              <button type="submit" className="bg-gradient-to-r from-accent via-accent-mid to-accent-gold text-white font-semibold text-[14px] px-6 py-3 rounded-xl shadow-[0_10px_25px_rgba(254,98,42,0.3)] hover:-translate-y-0.5 hover:shadow-lg transition-all">Save Article</button>
               <button type="button" onClick={preview} className="border border-black/10 rounded-full px-6 py-3 font-semibold hover:bg-soft">Preview →</button>
-              {editing && <button type="button" onClick={() => setEditing(null)} className="border border-black/10 rounded-full px-6 py-3">Cancel</button>}
+              {editing && <button type="button" onClick={() => edit(null)} className="border border-black/10 rounded-full px-6 py-3">Cancel</button>}
             </div>
+            {saveErr && <p role="alert" className="text-[#c0392b] text-[13px]">{saveErr}</p>}
           </form>
         </div>
       </div>
     </div>
+  );
+}
+
+// small grey line under a field, with an optional "used / limit" counter that turns red when over
+function Hint({ left, count, max }: { left: string; count?: number; max?: number }) {
+  return (
+    <p className="flex justify-between gap-3 text-muted text-[12px] mt-1">
+      <span>{left}</span>
+      {max !== undefined && <span className={count! > max ? "text-[#c0392b]" : "text-[#1d9e75]"}>{count} / {max}</span>}
+    </p>
   );
 }

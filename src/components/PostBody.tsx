@@ -16,7 +16,7 @@ export default function PostBody({ post, backHref = "/blogs" }: { post: Post; ba
       </p>
       {post.image_url ? (
         <div className="relative aspect-[16/8] rounded-[18px] overflow-hidden mb-9">
-          <Image src={post.image_url} alt={post.title} fill className="object-cover" unoptimized />
+          <Image src={post.image_url} alt={post.image_alt || post.title} fill className="object-cover" unoptimized />
         </div>
       ) : (
         <div className="aspect-[16/8] rounded-[18px] bg-gradient-to-br from-accent-soft to-accent-2 mb-9" />
