@@ -24,8 +24,8 @@ export default function Blogs() {
   }, []);
 
   return (
-    <SitePage crumb="Insights" title="Insights on hiring and growing teams." intro="Practical reading on recruitment, leadership and inclusive hiring.">
-      <section className="pb-24 pt-14 lg:pt-[72px]">
+    <SitePage crumb="Insights" title="Hiring Insights and Recruitment Guides" intro="Practical reading on IT and non-IT hiring, leadership search, inclusive hiring and careers after a break.">
+      <section className="pb-24 pt-14 lg:pt-[48px]">
         <div className={wrap}>
           <div className="grid gap-8 md:grid-cols-3">
             {posts.map((p, idx) => (

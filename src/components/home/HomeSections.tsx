@@ -2,11 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
 import { motion } from "framer-motion";
 import { Domine } from "next/font/google";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowLeft02Icon, ArrowRight02Icon, Linkedin01Icon } from "@hugeicons/core-free-icons";
+import { ArrowRight02Icon, Linkedin01Icon } from "@hugeicons/core-free-icons";
 
 const domine = Domine({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 const hd = { fontFamily: domine.style.fontFamily };
@@ -20,23 +19,23 @@ const CARD = "rounded-2xl bg-white shadow-[0_10px_40px_rgba(120,30,50,0.09)] rin
 const WRAP = "hm-wrap mx-auto max-w-[88rem] px-6 lg:px-0";
 
 const SERVICES = [
-  { t: "Executive|Hiring & Search", d: "Leadership hiring for critical and senior-level roles" },
-  { t: "Talent|Acquisition", d: "Permanent hiring across domains and experience levels" },
-  { t: "Recruitment on|Demand", d: "Flexible recruitment support when and where you need it" },
-  { t: "Employer of|Record", d: "Hire and manage talent without setting up a local entity" },
+  { t: "Executive|Search", d: "Confidential CXO and leadership hiring for critical roles" },
+  { t: "Talent|Acquisition", d: "Permanent hiring for IT and non-IT roles at every experience level" },
+  { t: "Recruiter on|Demand (RPO)", d: "Dedicated recruiters for your hiring plan, without fixed costs" },
+  { t: "Employer of|Record", d: "Hire and pay people in India without setting up a local company" },
   { t: "POSH|Compliance", d: "Building compliant, safe, and inclusive workplaces" },
 ];
 
 const PROGRAMS = [
   {
-    tag: "BBBP",
-    t: "Business Beyond Bias Program",
-    d: "Creating inclusive pathways through recruitment training, mentorship and partner opportunities.",
+    tag: "Beyond Bias",
+    t: "Beyond Bias Program",
+    d: "3 months of free recruitment training and certification, then remote work as a Hireginie Talent Partner.",
   },
   {
     tag: "Accelerator",
-    t: "3-Month Recruitment Program",
-    d: "Intensive training, real-world learning and mentorship to help you build a strong career in recruitment.",
+    t: "Accelerator Program",
+    d: "Remote training and a paid internship in talent acquisition, with a full-time remote job offer on meeting targets.",
   },
 ];
 
@@ -57,8 +56,8 @@ export function HomeServices() {
   return (
     <section className="hm-sec hm-how bg-white pb-12 pt-12">
       <div className={WRAP}>
-        <h2 style={hd} className={TITLE}>How We Help You Hire</h2>
-        <p className={SUB}>Comprehensive hiring solutions tailored to your business needs</p>
+        <h2 style={hd} className={TITLE}>Recruitment Services for IT and Non-IT Roles</h2>
+        <p className={SUB}>Executive search, permanent hiring, recruiters on demand and employer of record, handled by one team.</p>
         <div className="hm-svc-row mt-12 grid gap-5 sm:grid-cols-2">
           {SERVICES.map((s, i) => (
             <motion.div key={s.t} {...rise(i)} className="hm-svc-item">
@@ -81,8 +80,8 @@ export function HomePrograms() {
   return (
     <section className="hm-sec hm-prog bg-white pb-12 pt-12">
       <div className={WRAP}>
-        <h2 style={hd} className={TITLE}>Talent Development Programs</h2>
-        <p className={SUB}>Building talent. Creating opportunities.</p>
+        <h2 style={hd} className={TITLE}>Hireginie Recruiter Academy</h2>
+        <p className={SUB}>Remote careers in recruitment for women returning to work, homemakers, freshers and specially abled people.</p>
         <div className="hm-prog-grid mx-auto mt-12 grid max-w-[1100px] gap-6 lg:grid-cols-2">
           {PROGRAMS.map((p, i) => (
             <motion.div key={p.tag} {...rise(i)}>
@@ -107,31 +106,16 @@ export function HomePrograms() {
   );
 }
 
-const ARROW = "hm-arrow grid h-10 w-10 place-items-center rounded-full border transition-colors hover:bg-[#b93743] hover:text-white";
 
 export function HomeTestimonials() {
-  const row = useRef<HTMLDivElement>(null);
-  // one card (plus its gap) per click
-  const step = (dir: 1 | -1) => {
-    const el = row.current;
-    const card = el?.children[0] as HTMLElement | undefined;
-    if (!el || !card) return;
-    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-    el.scrollBy({ left: dir * (card.offsetWidth + gap), behavior: "smooth" });
-  };
-
   return (
     <section className="hm-sec hm-test bg-white pb-24 pt-12">
       <div className={WRAP}>
         <div className="hm-test-head">
-          <h2 style={hd} className={TITLE}>Trusted by Growing Teams</h2>
-          <div className="hm-arrows mt-4 hidden justify-center lg:flex">
-            <button type="button" onClick={() => step(-1)} aria-label="Previous" style={{ color: RED, borderColor: "#e8a9b0" }} className={ARROW}><HugeiconsIcon icon={ArrowLeft02Icon} size="50%" /></button>
-            <button type="button" onClick={() => step(1)} aria-label="Next" style={{ color: RED, borderColor: "#e8a9b0" }} className={ARROW}><HugeiconsIcon icon={ArrowRight02Icon} size="50%" /></button>
-          </div>
+          <h2 style={hd} className={TITLE}>What Our Clients Say</h2>
         </div>
-        <p className={SUB}>The Quality We Serve</p>
-        <div ref={row} className="hm-quotes mt-14 grid gap-10 md:grid-cols-3">
+        <p className={SUB}>Hiring leaders on working with Hireginie</p>
+        <div className="hm-quotes mt-14 grid gap-10 md:grid-cols-3">
           {QUOTES.map((q, i) => (
             <motion.div key={q.n} {...rise(i)} className="hm-quote">
               {/* TODO-CLEANUP: placeholder avatar from the design, swap for each person's photo */}

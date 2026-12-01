@@ -19,6 +19,7 @@ export default function Admin() {
   const [uploading, setUploading] = useState(false);
   const [uploadErr, setUploadErr] = useState("");
   const [saveErr, setSaveErr] = useState("");
+  const [tab, setTab] = useState<"list" | "write">("list");
   // SEO fields are controlled so the counters and Google preview update while typing
   const [seo, setSeo] = useState({ title: "", seoTitle: "", excerpt: "", slug: "", imageAlt: "" });
   const setField = (k: keyof typeof seo) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setSeo((s) => ({ ...s, [k]: e.target.value }));
@@ -48,6 +49,7 @@ export default function Admin() {
     setUploadErr("");
     setSaveErr("");
     setSeo({ title: p?.title ?? "", seoTitle: p?.seo_title ?? "", excerpt: p?.excerpt ?? "", slug: p?.slug ?? "", imageAlt: p?.image_alt ?? "" });
+    setTab(p ? "write" : "list");
   }
 
   const signOut = useCallback(() => {
@@ -160,8 +162,16 @@ export default function Admin() {
         <h1 className="text-2xl font-bold">Insights Dashboard</h1>
         <button onClick={signOut} className="bg-black text-white border border-black rounded-full px-5 py-2 text-sm font-semibold transition-colors hover:bg-white hover:text-black">Sign out</button>
       </div>
-      <div className="grid lg:grid-cols-[1.3fr_1fr] gap-7 items-start">
-        <div className="bg-white border border-black/10 rounded-[18px] p-6">
+      <div className="flex gap-2 mb-6" role="tablist">
+        {([["list", "All Articles"], ["write", editing?.id ? "Edit Article" : "Post an Article"]] as const).map(([k, label]) => (
+          <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${tab === k ? "bg-accent text-white" : "border border-black/10 hover:bg-soft"}`}>
+            {label}
+          </button>
+        ))}
+      </div>
+      {/* both stay mounted, so switching tabs never loses typed text */}
+      <div>
+        <div hidden={tab !== "list"} className="bg-white border border-black/10 rounded-[18px] p-6">
           <h2 className="font-semibold mb-4">All Articles</h2>
           {posts.length === 0 ? <p className="text-muted text-sm">No articles yet.</p> : posts.map((p) => {
             const missing = [!p.excerpt && "Google description", p.image_url && !p.image_alt && "picture description"].filter(Boolean);
@@ -187,7 +197,7 @@ export default function Admin() {
             );
           })}
         </div>
-        <div className="bg-white border border-black/10 rounded-[18px] p-6">
+        <div hidden={tab !== "write"} className="max-w-[760px] bg-white border border-black/10 rounded-[18px] p-6">
           <h2 className="font-semibold mb-4">{editing?.id ? "Edit Article" : "New Article"}</h2>
           <form ref={formRef} onSubmit={save} className="space-y-4" key={editing?.id ?? "new"}>
             <div><label className="block text-sm font-medium mb-1.5">Title (main heading on the page)</label><input name="title" required value={seo.title} onChange={setField("title")} className={field} /></div>

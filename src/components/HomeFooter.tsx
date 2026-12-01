@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Facebook01Icon, InstagramIcon, Linkedin01Icon } from "@hugeicons/core-free-icons";
+import { LEGAL } from "@/data/legal";
 
 const SOCIAL = "grid h-[42px] w-[42px] place-items-center rounded-full bg-gradient-to-br from-[#cf4a5a] to-[#b93743] text-white shadow-[0_6px_16px_rgba(185,55,67,0.28)] transition-transform hover:-translate-y-0.5";
 const LINK = "transition-colors hover:text-[#b93743]";
@@ -11,18 +12,17 @@ const COLS: { h: string; items: { t: string; href: string }[] }[] = [
   {
     h: "Solutions",
     items: [
-      { t: "Executive Hiring", href: "/services" },
+      { t: "Executive Search", href: "/services" },
       { t: "Talent Acquisition", href: "/services" },
       { t: "Employer of Record", href: "/services" },
       { t: "POSH Compliance", href: "/services" },
-      { t: "Recruitment on Demand", href: "/services" },
+      { t: "Recruiter on Demand (RPO)", href: "/services" },
+      { t: "Reference Check", href: "/services" },
     ],
   },
-  { h: "Programs", items: [{ t: "BBBP", href: "/programs" }, { t: "Accelerator", href: "/programs" }, { t: "Industries we serve", href: "/#industries" }] },
+  { h: "Programs", items: [{ t: "Beyond Bias", href: "/programs" }, { t: "Accelerator", href: "/programs" }, { t: "Industries we serve", href: "/#industries" }] },
 ];
 
-// TODO-CLEANUP: the legal pages do not exist yet, these links point nowhere (#). Add the pages or remove the links.
-const LEGAL = ["Privacy Policy", "Terms of Use", "FAQs", "Security Advice", "EEO Statement"];
 
 // Footer for the home and about pages (pink gradient, Domine headings, Satoshi body). The default Footer stays for every other page.
 // Desktop sizes come from the .hm-foot rules in globals.css (measured from the 1086px design).
@@ -33,7 +33,7 @@ export default function HomeFooter() {
         <div className="lg:contents">
           <Image src="/logo/hireginiemasterlogos/logo-b.png" alt="Hireginie Talent Cloud" width={216} height={70} className="hm-foot-logo mb-5 h-[52px] w-auto" />
           <p className="hm-foot-about max-w-[360px] text-[16px] leading-relaxed text-[#555]">
-            Helping startups and enterprises hire top talent across technology, non-tech, leadership, and volume hiring domains.
+            Pan India IT and non-IT recruitment, run by a fully remote team.
           </p>
           <div className="hm-foot-soc mt-6 flex gap-4">
             <a href="#" aria-label="Facebook" className={SOCIAL}>
@@ -64,8 +64,7 @@ export default function HomeFooter() {
             <ul className="mt-4 space-y-2 text-[14px] text-[#222]">
               <li><a href="tel:+919415088702" className={LINK}>+91 9415088702</a></li>
               <li><a href="mailto:contactus@hireginie.com" className={LINK}>contactus@hireginie.com</a></li>
-              {/* TODO-CLEANUP: placeholder address from the design, replace with the real office address */}
-              <li className="hm-foot-addr leading-snug">Office address line,<br />City, State, India</li>
+              <li className="hm-foot-addr leading-snug">Fully remote,<br />serving all of India</li>
             </ul>
           </div>
         </div>
@@ -75,7 +74,8 @@ export default function HomeFooter() {
           <span>© 2026 Hireginie Talent Cloud. All rights reserved.</span>
           <nav className="flex flex-wrap gap-x-5 gap-y-1">
             {LEGAL.map((l) => (
-              <Link key={l} href="#" className={LINK}>{l}</Link>
+              // plain link on purpose: Next's Link garbles the address when jumping between sections on the same page
+              <a key={l.id} href={`/legal#${l.id}`} className={LINK}>{l.title}</a>
             ))}
           </nav>
         </div>

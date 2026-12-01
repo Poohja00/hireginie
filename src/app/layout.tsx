@@ -17,9 +17,9 @@ const mallanna = Mallanna({
 });
 
 export const metadata: Metadata = {
-  title: "Hireginie | Tech-Enabled Recruitment & Staffing Partner",
+  title: "IT and Non-IT Recruitment Agency in India | Hireginie",
   description:
-    "Helping startups and enterprises hire top talent across technology, non-tech, leadership, and volume hiring domains.",
+    "Pan India recruitment partner for startups and enterprises. IT, non-IT, leadership and volume hiring by a fully remote team of expert recruiters.",
 };
 
 export default function RootLayout({

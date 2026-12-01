@@ -4,13 +4,16 @@ import { AiSearch02Icon, SourceCodeSquareIcon } from "@hugeicons/core-free-icons
 import { Domine } from "next/font/google";
 import Reveal from "@/components/Reveal";
 
-export const metadata = { title: "About Us | Hireginie" };
+export const metadata = {
+  title: "About Hireginie | Remote Recruitment Firm in India",
+  description: "Hireginie Talent Cloud is a pan India recruitment partner run by a fully remote team. Meet our team, mission and leaders.",
+};
 
 const domine = Domine({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 const hd = { fontFamily: domine.style.fontFamily };
 
 const RED = "#b93743";
-const wrap = "mx-auto w-full max-w-[1268px] px-6";
+const wrap = "pw";
 const TITLE = "text-center text-[28px] font-semibold leading-[44px] lg:text-[34px]";
 const SUB = "mt-[26px] text-center text-[17px] text-[#333] lg:text-[20px] lg:leading-[30px]";
 const CARD = "rounded-lg bg-[#fdfdfd] shadow-[0_6px_28px_rgba(120,30,50,0.10)]";
@@ -27,18 +30,18 @@ const STATS = [
 const MISSION = [
   "Make hiring faster with technology and dedicated recruiters.",
   "Match people to roles and cultures where they can grow.",
-  "Build fair and inclusive teams for every client we serve.",
+  "Open recruitment careers to women, homemakers and specially abled people left out of the job market.",
 ];
 
 const DIFF = [
   { t: "Tech-enabled hiring", d: "Smart sourcing and pipeline tracking keep every role moving and visible." },
-  { t: "Pan India reach", d: "A talent network spanning metros and emerging cities across the country." },
+  { t: "Pan India reach", d: "A fully remote team and a talent network across metros and emerging cities." },
   { t: "Dedicated recruiters", d: "One accountable recruiter team per client who learns your business." },
   { t: "Fast turnaround", d: "Shortlists in as little as 48 hours, without compromising on fit." },
 ];
 
 const CULTURE = [
-  { t: "Candidates are people", d: "Technology and expertise working together to find the right talent." },
+  { t: "Candidates are people", d: "We treat every candidate with respect and keep them informed." },
   { t: "Own the outcome", d: "We take responsibility for the hire, not just the shortlist." },
   { t: "Inclusive by design", d: "Fair hiring practices are built into how we work." },
 ];
@@ -62,10 +65,10 @@ const SMALL = "text-[14px] leading-[22px] text-[#333]";
 export default function About() {
   // Desktop (lg and up) sizes are measured from the 1440px design. Below lg the layout stacks with smaller type.
   return (
-    <div className="bg-white text-[#14070a]" style={{ fontFamily: "Satoshi, sans-serif" }}>
+    <div className="page-scale bg-white text-[#14070a]" style={{ fontFamily: "Satoshi, sans-serif" }}>
       {/* Breadcrumb bar */}
       <div style={{ background: RED }}>
-        <div className="mx-auto flex h-[60px] w-full max-w-[1348px] items-center px-6 text-[17px] text-white lg:h-[79px] lg:text-[20px]">
+        <div className="pw flex h-[60px] items-center text-[17px] text-white lg:h-[56px] lg:text-[17px]">
           <span>
             <Link href="/" className="font-medium hover:underline">Home</Link> | <b className="font-bold">About us</b>
           </span>
@@ -75,18 +78,18 @@ export default function About() {
       {/* Hero */}
       <section>
         <div className={`${wrap} grid items-start gap-10 pt-12 lg:grid-cols-[minmax(0,1fr)_611px] lg:gap-0 lg:pt-0`}>
-          <Reveal className="lg:pt-[83px]">
-            <h1 style={hd} className="relative z-10 text-[32px] font-semibold leading-[1.45] lg:whitespace-nowrap lg:text-[52px] lg:leading-[81px]">
+          <Reveal className="lg:pt-[48px]">
+            <h1 style={hd} className="relative z-10 text-[32px] font-semibold leading-[1.45] lg:whitespace-nowrap lg:text-[44px] lg:leading-[60px]">
               We help India hire people <br className="hidden lg:block" />
               who stay and grow.
             </h1>
             <p className="mt-5 max-w-[545px] text-[17px] leading-[1.6] lg:mt-[26px] lg:text-[20px] lg:leading-[30px]">
               Hireginie Talent Cloud pairs dedicated recruiters with smart technology to build teams for startups and
-              enterprises across the country.
+              enterprises across India. Our team works fully remote.
             </p>
           </Reveal>
-          <Reveal delay={0.1} className="lg:mt-[196px]">
-            <div className={`${CARD} flex flex-col gap-10 px-6 pb-[27px] pt-[31px] lg:min-h-[254px] lg:gap-[93px] lg:px-0`}>
+          <Reveal delay={0.1} className="lg:mt-[72px]">
+            <div className={`${CARD} flex flex-col gap-10 px-6 pb-[27px] pt-[31px] lg:min-h-[200px] lg:gap-[48px] lg:px-0`}>
               {[STATS.slice(0, 2), STATS.slice(2)].map((row) => (
                 <div key={row[0].s} className="flex justify-center gap-8 lg:gap-[85px]">
                   {row.map((st) => (
@@ -103,7 +106,7 @@ export default function About() {
       </section>
 
       {/* Who we are */}
-      <section className="pb-14 pt-16 lg:pb-[79px] lg:pt-[89px]">
+      <section className="pb-14 pt-16 lg:pb-[64px] lg:pt-[64px]">
         <div className={wrap}>
           <h2 style={hd} className="text-center text-[28px] font-semibold leading-[48px] lg:text-[40px]">Who we are</h2>
           <div className="mt-10 grid items-start gap-10 lg:mt-[63px] lg:grid-cols-[1fr_532px] lg:gap-0 lg:pr-[16px]">
@@ -127,7 +130,7 @@ export default function About() {
 
       {/* Vision and mission */}
       <section className="bg-gradient-to-b from-[#fddadf] to-[#fffbfc] pb-16 pt-12 lg:pb-[88px] lg:pt-[53px]">
-        <div className="mx-auto grid w-full max-w-[1366px] gap-8 px-6 lg:grid-cols-[1fr_388px_388px] lg:gap-[50px] lg:pl-[30px] lg:pr-[18px]">
+        <div className="pw grid gap-8 lg:grid-cols-[1fr_minmax(0,388px)_minmax(0,388px)] lg:gap-[50px]">
           <Reveal>
             <span style={{ color: RED }} className="mt-[2px] block text-[11px] uppercase leading-[16px]">Vision and mission</span>
             <h2 style={hd} className="mt-[11px] max-w-[420px] text-[28px] font-semibold leading-[1.5] lg:text-[34px] lg:leading-[52px]">
@@ -155,7 +158,7 @@ export default function About() {
       </section>
 
       {/* What makes us different */}
-      <section className="pb-20 pt-12 lg:pb-[178px] lg:pt-[47px]">
+      <section className="pb-20 pt-12 lg:pb-[88px] lg:pt-[47px]">
         <div className={wrap}>
           <h2 style={hd} className={TITLE}>What makes us different</h2>
           <p className={SUB}>Comprehensive hiring support built around how you actually work.</p>
@@ -174,10 +177,10 @@ export default function About() {
 
       {/* Our team culture */}
       <section className="pb-20 lg:pb-[103px]">
-        <div className="mx-auto grid w-full max-w-[1314px] items-start gap-12 px-6 lg:grid-cols-[658px_1fr] lg:gap-0">
+        <div className="pw grid items-start gap-12 lg:grid-cols-2 lg:gap-0">
           <Reveal className="order-2 lg:order-none lg:pt-[64px]">
-            <div className={`grid aspect-[415/202] w-[76%] place-items-center text-[14px] lg:w-[415px] ${PLACEHOLDER}`}>company related images*</div>
-            <div className={`ml-[24%] mt-[21px] grid aspect-[415/202] w-[76%] place-items-center text-[14px] lg:ml-[132px] lg:w-[415px] ${PLACEHOLDER}`}>company related images*</div>
+            <div className={`aspect-[415/202] w-[76%] lg:w-[415px] ${PLACEHOLDER}`} aria-hidden />
+            <div className={`ml-[24%] mt-[21px] grid aspect-[415/202] w-[76%] lg:ml-[132px] lg:w-[415px] ${PLACEHOLDER}`} aria-hidden />
           </Reveal>
           <Reveal delay={0.1}>
             <h2 style={hd} className="text-[28px] font-semibold leading-[44px] lg:text-[34px]">Our team culture</h2>
@@ -203,8 +206,6 @@ export default function About() {
       <section className="pb-16 pt-[38px] text-white lg:pb-[93px]" style={{ background: RED }}>
         <div className={wrap}>
           <h2 style={hd} className="text-center text-[28px] font-medium leading-[44px] lg:text-[34px]">Our journey</h2>
-          {/* TODO-CLEANUP: placeholder line from the design, replace with real copy once milestones are confirmed */}
-          <p className="mt-[26px] text-center text-[17px] lg:text-[20px] lg:leading-[30px]">Suggested extra section. Replace with your real milestones.</p>
           <div className="mt-12 grid grid-cols-2 gap-10 lg:mt-[67px] lg:flex lg:justify-between lg:gap-0">
             {JOURNEY.map((j, i) => (
               <Reveal key={j.y} delay={i * 0.08}>
@@ -224,8 +225,8 @@ export default function About() {
       <section id="team" className="pb-28 pt-14 lg:pb-[120px] lg:pt-[64px]">
         <div className={wrap}>
           <h2 style={hd} className={TITLE}>Meet the leadership</h2>
-          <p className={SUB}>The one who shapes Hireginie</p>
-          <div className="mx-auto mt-[42px] grid max-w-[1088px] grid-cols-2 gap-y-10 text-center lg:grid-cols-4">
+          <p className={SUB}>The people who shape Hireginie</p>
+          <div className="mx-auto mt-[42px] grid max-w-[1088px] lg:max-w-none grid-cols-2 gap-y-10 text-center lg:grid-cols-4">
             {LEADERS.map((l, i) => (
               <Reveal key={l.n} delay={i * 0.08}>
                 {/* TODO-CLEANUP: gray circle is a placeholder for the leader's photo */}

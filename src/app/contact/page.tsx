@@ -13,7 +13,7 @@ const FEATURES = [
     ),
     bg: "bg-gradient-to-br from-accent via-accent-mid to-accent-gold",
     t: "Quick Responses",
-    d: "We typically respond within 24 hours",
+    d: "We reply within one working day",
   },
   {
     icon: (
@@ -38,28 +38,27 @@ const FEATURES = [
   },
 ];
 
-const wrap = "mx-auto w-full max-w-[88rem] px-6 lg:px-10";
+const wrap = "pw";
 
 export default function Contact() {
   return (
     <SitePage crumb="Contact">
       {/* Hero + form */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#fddadf] to-white pb-0 pt-10 lg:pt-14">
-        <div className={`${wrap} relative grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] gap-10 items-start`}>
+        <div className={`${wrap} relative grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] gap-10 items-start`}>
           {/* Left */}
           <Reveal>
-            <span className="text-[13px] uppercase tracking-wide text-accent">
-              Get in touch
-            </span>
-            <h1 className="mt-4 text-[34px] font-semibold leading-[1.45] text-dark lg:text-[48px]">
+            <h1 className="text-[13px] font-bold uppercase tracking-wide text-accent" style={{ fontFamily: "Satoshi, sans-serif" }}>
+              Hire With Us, Find a Job or Join Our Team
+            </h1>
+            <p className="mt-4 text-[34px] font-semibold leading-[1.45] text-dark lg:text-[48px]" style={{ fontFamily: "var(--font-domine), Georgia, serif" }}>
               Let&apos;s Build
               <br />
               What&apos;s Next, <span className="text-accent">Together.</span>
-            </h1>
+            </p>
             <p className="text-[#333] text-[18px] lg:text-[20px] leading-relaxed mt-6 max-w-[460px]">
-              Have a hiring challenge or a question about our services? We&apos;d love to
-              hear from you. Connect with our team and discover how Hireginie can
-              support your talent goals.
+              Hiring, looking for a job, or want to work with us? Pick an option and
+              our team will get back to you.
             </p>
 
             <div className="flex flex-wrap gap-6 mt-14">
@@ -97,7 +96,7 @@ export default function Contact() {
                     </svg>
                   </span>
                   <div className="mt-2 bg-white rounded-xl px-4 py-2.5 shadow-[0_10px_30px_rgba(20,19,26,0.14)] max-w-[220px] text-center">
-                    <b className="block text-dark text-[13px]">Hireginie Pvt. Ltd.</b>
+                    <b className="block text-dark text-[13px]">Hireginie Talent Cloud Pvt Ltd</b>
                     <span className="text-warm-grey text-[11px] leading-snug">Wework, Opp: BPL Technologies, Arekere, Bangalore</span>
                   </div>
                 </div>
@@ -111,7 +110,7 @@ export default function Contact() {
 
             <div className="mt-8">
               <h3 className="text-[26px] font-medium text-dark mb-6">Other Ways to Reach Us</h3>
-            <div className="flex items-center gap-8">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
               <div className="flex items-center gap-3">
                 <span className="w-[46px] h-[46px] rounded-full bg-slate grid place-items-center shrink-0">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
@@ -124,7 +123,7 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="w-px self-stretch bg-black/10" />
+              <div className="hidden w-px self-stretch bg-black/10 sm:block" />
 
               <div className="flex items-center gap-3">
                 <span className="w-[46px] h-[46px] rounded-full bg-slate grid place-items-center shrink-0">

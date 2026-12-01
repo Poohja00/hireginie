@@ -39,12 +39,12 @@ export default function SiteNav() {
         <div
           className={`mx-auto flex items-center justify-between border border-transparent transition-all duration-500 ${
             scrolled
-              ? "mt-3 h-[66px] max-w-[1180px] rounded-full border-white/60 bg-white/55 px-6 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(40,10,20,0.14),inset_0_1px_0_rgba(255,255,255,0.8)] transform-gpu"
+              ? "mt-3 h-[58px] max-w-[1100px] rounded-full border-white/60 bg-white/55 px-6 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(40,10,20,0.14),inset_0_1px_0_rgba(255,255,255,0.8)] transform-gpu"
               : "hm-nav-top mt-0 h-[70px] max-w-[88rem] px-6 lg:px-10"
           }`}
         >
           <Link href="/">
-            <Image src="/logo/hireginiemasterlogos/logo-b.png" alt="Hireginie" width={240} height={58} priority className="h-[50px] w-auto" />
+            <Image src="/logo/hireginiemasterlogos/logo-b.png" alt="Hireginie" width={240} height={58} priority className="h-[42px] w-auto" />
           </Link>
 
           <div className="hm-nav-gap flex items-center gap-20">

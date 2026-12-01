@@ -4,31 +4,34 @@ import { ArrowRight02Icon, Chart02Icon, GraduationCapIcon, Rocket01Icon, UserGro
 import SitePage, { CARD, ICON, SUB, TITLE, wrap } from "@/components/SitePage";
 import Reveal from "@/components/Reveal";
 
-export const metadata = { title: "Programs | Hireginie" };
+export const metadata = {
+  title: "Women Returnship and Recruiter Training Programs | Hireginie",
+  description: "Remote recruitment training for women returning to work, homemakers, freshers and specially abled people, with work from home roles after.",
+};
 
 const PROGRAMS = [
-  { tag: "BBBP", t: "Business Beyond Bias", d: "Creating inclusive workplaces by connecting women talent with meaningful opportunities.", cta: "Get Involved" },
-  { tag: "Accelerator", t: "Accelerator Program", d: "Fast-track hiring support designed for high-growth startups scaling teams quickly.", cta: "Apply Now" },
+  { tag: "Beyond Bias", t: "Beyond Bias Program", d: "3 months of free training and certification, then work from home as a Talent Partner with 60% revenue share.", cta: "Apply for Beyond Bias" },
+  { tag: "Accelerator", t: "Accelerator Program", d: "Remote training and a paid internship in talent acquisition, with a full-time remote job offer on meeting targets.", cta: "Apply Now" },
 ];
 
 const DETAILS = [
-  { i: UserGroupIcon, t: "Inclusive Hiring", d: "Diversity-first sourcing and structured, bias-aware evaluation." },
-  { i: Rocket01Icon, t: "Rapid Scaling", d: "Dedicated pods to scale teams in weeks, not months." },
-  { i: GraduationCapIcon, t: "Mentorship", d: "Career guidance and upskilling for emerging talent." },
-  { i: Chart02Icon, t: "Outcome Tracking", d: "Clear metrics on retention, fit, and time-to-hire." },
+  { i: UserGroupIcon, t: "Virtual Classroom Training", d: "Learn recruitment tools and methods with industry experts." },
+  { i: Rocket01Icon, t: "Live Projects With Payouts", d: "Work on real hiring mandates and earn on every closure." },
+  { i: GraduationCapIcon, t: "Mentorship", d: "Guidance from industry leaders throughout the program." },
+  { i: Chart02Icon, t: "Work From Home After", d: "Join as a Talent Partner or get placed with our clients." },
 ];
 
 export default function Programs() {
   return (
     <SitePage
       crumb="Programs"
-      title="Building talent. Creating opportunities."
-      intro="Purpose-built programs that go beyond hiring, driving inclusion, speed, and scale."
+      title="Remote Recruitment Careers for Women and New Talent"
+      intro="Hireginie Recruiter Academy trains people left out of the job market to build careers in recruitment, fully from home."
     >
-      <section className="pb-20 pt-16 lg:pb-[100px] lg:pt-[100px]">
+      <section className="pb-20 pt-16 lg:pb-[64px] lg:pt-[56px]">
         <div className={wrap}>
           <h2 className={TITLE}>Programs At Hireginie</h2>
-          <div className="mt-12 grid gap-8 md:grid-cols-2 lg:mt-[64px] lg:gap-[85px]">
+          <div className="mt-12 grid gap-8 md:grid-cols-2 lg:mt-[40px] lg:gap-[85px]">
             {PROGRAMS.map((p, idx) => (
               <Reveal key={p.tag} delay={idx * 0.1}>
                 <div className={`${CARD} h-full p-9 transition-transform duration-300 hover:-translate-y-1.5`}>
@@ -46,9 +49,9 @@ export default function Programs() {
         </div>
       </section>
 
-      <section className="bg-gradient-to-b from-[#fddadf] to-[#fffbfc] pb-20 pt-14 lg:pb-[100px] lg:pt-[64px]">
+      <section className="bg-gradient-to-b from-[#fddadf] to-[#fffbfc] pb-20 pt-14 lg:pb-[72px] lg:pt-[56px]">
         <div className={wrap}>
-          <h2 className={TITLE}>What&rsquo;s Inside Each Program</h2>
+          <h2 className={TITLE}>What You Get</h2>
           <p className={SUB}>The same care in every program, from sourcing to results.</p>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {DETAILS.map((d, idx) => (
