@@ -152,12 +152,12 @@ export function HomeProof() {
     <section className="hm-sec bg-white pb-20 pt-12">
       <div className={WRAP}>
         <div className="mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
-          <div>
+          <div className="flex flex-col">
             <h2 style={hd} className="text-[clamp(22px,2.1vw,28px)] font-semibold leading-tight text-[#3b252a]">Why Companies Choose Hireginie</h2>
             <p className="mt-2 text-[14px] text-[#5a4a4d]">Domain recruiters, working remotely across India.</p>
-            <div className="mt-5 divide-y divide-[#f0e3e5] rounded-2xl border border-[#f0e3e5]">
+            <div className="mt-5 flex flex-1 flex-col divide-y divide-[#f0e3e5] rounded-2xl border border-[#f0e3e5]">
               {PROOF.map((x, k) => (
-                <motion.div key={x.t} {...rise(k)} className="flex items-center gap-4 px-5 py-3">
+                <motion.div key={x.t} {...rise(k)} className="flex flex-1 items-center gap-4 px-5 py-3">
                   <p style={hd} className="w-[88px] shrink-0 text-[24px] font-semibold leading-none text-[#b93743]"><CountUp value={x.n} /></p>
                   <div>
                     <p className="text-[14.5px] font-semibold text-[#3b252a]">{x.t}</p>
@@ -167,10 +167,10 @@ export function HomeProof() {
               ))}
             </div>
           </div>
-          <div>
+          <div className="flex flex-col">
             <h2 style={hd} className="text-[clamp(22px,2.1vw,28px)] font-semibold leading-tight text-[#3b252a]">What Our Clients Say</h2>
             <p className="mt-2 text-[14px] text-[#5a4a4d]">Hiring leaders on working with Hireginie</p>
-          <div className="mt-5 grid overflow-hidden rounded-2xl border border-[#f2d3d8] bg-[#fff8f8] sm:min-h-[220px] sm:grid-cols-[1fr_3fr]">
+          <div className="mt-5 grid flex-1 overflow-hidden rounded-2xl border border-[#f2d3d8] bg-[#fff8f8] sm:grid-cols-[1fr_3fr]">
             {/* TODO-CLEANUP: big initials panel until there is a real portrait of each person (swap for an image here) */}
             <motion.div key={`p-${q.n}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }} className="relative grid min-h-[120px] place-items-center bg-gradient-to-br from-[#fcd9df] to-[#fdecee] sm:min-h-0" aria-hidden>
               <span style={hd} className="text-[44px] font-semibold text-[#b93743]/80">{q.n.split(" ").map((w) => w[0]).join("")}</span>
