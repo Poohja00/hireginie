@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Domine } from "next/font/google";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight02Icon, Briefcase01Icon, Rocket01Icon, Shield01Icon, Target02Icon, Tick02Icon, UserCheck01Icon, UserGroupIcon, WorkflowSquare01Icon } from "@hugeicons/core-free-icons";
+import { ArrowRight02Icon, FileAttachmentIcon, Search01Icon, UserListIcon, Briefcase01Icon, Rocket01Icon, Shield01Icon, Target02Icon, Tick02Icon, UserCheck01Icon, UserGroupIcon, WorkflowSquare01Icon } from "@hugeicons/core-free-icons";
 import CountUp from "@/components/CountUp";
 
 const domine = Domine({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -29,10 +29,10 @@ const SERVICES = [
 ];
 
 const STEPS = [
-  { t: "Brief", d: "We sit with you to understand the role, your team and what a great hire looks like." },
-  { t: "Search", d: "We put recruiters who know your industry best on the role. They search wide and screen closely." },
-  { t: "Shortlist", d: "We pick only the best few profiles for you to evaluate, so you never have to go through many that do not fit." },
-  { t: "Join", d: "We stay in touch with you and the candidate until joining day, and make sure every step goes smoothly." },
+  { t: "Brief", i: FileAttachmentIcon, d: "We sit with you to understand the role, your team and what a great hire looks like." },
+  { t: "Search", i: Search01Icon, d: "We put recruiters who know your industry best on the role. They search wide and screen closely." },
+  { t: "Shortlist", i: UserListIcon, d: "We pick only the best few profiles for you to evaluate, so you never have to go through many that do not fit." },
+  { t: "Join", i: UserCheck01Icon, d: "We stay in touch with you and the candidate until joining day, and make sure every step goes smoothly." },
 ];
 
 const PROOF = [
@@ -67,7 +67,7 @@ const QUOTES = [
 const rise = (i: number) => ({
   initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
+  viewport: { once: true, margin: "0px 0px -20% 0px" },
   transition: { delay: i * 0.08, duration: 0.55 },
 });
 
@@ -100,9 +100,9 @@ export function HomeServices() {
 // Timeline: when it scrolls into view the line fills and each circle completes in turn, like finished tasks.
 export function HomeSteps() {
   const ref = useRef<HTMLOListElement>(null);
-  const seen = useInView(ref, { once: true, margin: "0px 0px -120px 0px" });
+  const seen = useInView(ref, { once: true, margin: "0px 0px -35% 0px" });
   const still = useReducedMotion();
-  const gap = still ? 0 : 0.9; // seconds between steps
+  const gap = still ? 0 : 1.6; // seconds between steps
   return (
     <section className="hm-sec bg-white pb-12 pt-12">
       <div className={WRAP}>
@@ -119,11 +119,12 @@ export function HomeSteps() {
               <motion.span
                 initial={{ backgroundColor: "#ffffff", borderColor: "#e7dfe1", color: "#8a7a7e" }}
                 animate={seen ? { backgroundColor: "#b93743", borderColor: "#b93743", color: "#ffffff", scale: [1, 1.18, 1] } : {}}
-                transition={{ duration: 0.5, delay: i * gap }}
+                transition={{ duration: 0.8, delay: i * gap }}
                 style={hd}
                 className="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-full border-2 text-[18px] font-semibold md:mx-auto"
               >
-                {seen ? <HugeiconsIcon icon={Tick02Icon} size={24} strokeWidth={2.5} /> : i + 1}
+                <HugeiconsIcon icon={s.i} size={24} strokeWidth={1.8} />
+                <motion.span initial={{ scale: 0 }} animate={{ scale: seen ? 1 : 0 }} transition={{ delay: i * gap + 0.3, type: "spring", stiffness: 400, damping: 14 }} className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full bg-white text-[#b93743] ring-2 ring-[#b93743]"><HugeiconsIcon icon={Tick02Icon} size={12} strokeWidth={3} /></motion.span>
               </motion.span>
               <div className="md:mt-5">
                 <h3 style={hd} className="text-[19px] font-semibold text-[#3b252a]">{s.t}</h3>
@@ -151,7 +152,7 @@ export function HomeProof() {
   return (
     <section className="hm-sec bg-white pb-20 pt-12">
       <div className={WRAP}>
-        <div className="mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+        <div className="mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <div>
             <h2 style={hd} className="text-[clamp(24px,2.6vw,32px)] font-semibold leading-tight text-[#3b252a]">Why Companies Choose Hireginie</h2>
             <p className="mt-3 text-[15px] text-[#5a4a4d]">Domain recruiters, working remotely across India.</p>
@@ -167,25 +168,28 @@ export function HomeProof() {
               ))}
             </div>
           </div>
-          <div onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} className="flex flex-col rounded-2xl border border-[#f2d3d8] bg-[#fff8f8] p-7 lg:p-9">
-            <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#b93743]">What our clients say</p>
-            <div aria-live="polite" className="mt-5 flex-1">
-              <motion.div key={q.n} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-                <p className="text-[17px] leading-relaxed text-[#3d2a2e]">{q.q}</p>
-                <div className="mt-6 flex items-center gap-3">
-                  {/* initials until there is a photo of each person */}
-                  <span style={hd} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#fcd9df] to-[#fdecee] text-[15px] font-semibold text-[#b93743]" aria-hidden>{q.n.split(" ").map((w) => w[0]).join("")}</span>
-                  <div className="min-w-0">
-                    <b className="block text-[15px] font-bold text-[#3b252a]">{q.n}</b>
-                    <p className="text-[12.5px] text-[#5a4a4d]">{q.r}</p>
+          <div onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} className="grid overflow-hidden rounded-2xl border border-[#f2d3d8] bg-[#fff8f8] sm:grid-cols-[2fr_3fr]">
+            {/* TODO-CLEANUP: big initials panel until there is a real portrait of each person (swap for an image here) */}
+            <motion.div key={`p-${q.n}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }} className="relative grid min-h-[200px] place-items-center bg-gradient-to-br from-[#fcd9df] to-[#fdecee] sm:min-h-[340px]" aria-hidden>
+              <span style={hd} className="text-[72px] font-semibold text-[#b93743]/80">{q.n.split(" ").map((w) => w[0]).join("")}</span>
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#b93743]/15 to-transparent px-5 pb-4 pt-10 text-[13px] font-medium text-[#7a2a33]">{q.r.split("-").pop()?.trim()}</span>
+            </motion.div>
+            <div className="flex flex-col p-7 lg:p-9">
+              <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#b93743]">What our clients say</p>
+              <div aria-live="polite" className="mt-5 flex-1">
+                <motion.div key={q.n} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+                  <p className="text-[16px] leading-relaxed text-[#3d2a2e]">{q.q}</p>
+                  <div className="mt-6">
+                    <b className="block text-[16px] font-bold text-[#3b252a]">{q.n}</b>
+                    <p className="text-[13px] text-[#5a4a4d]">{q.r}</p>
                   </div>
-                </div>
-              </motion.div>
-            </div>
-            <div className="mt-6 flex gap-2">
-              {QUOTES.map((x, k) => (
-                <button key={x.n} type="button" aria-label={`Show review ${k + 1}`} onClick={() => setI(k)} className={`h-2 rounded-full transition-all ${k === i ? "w-6 bg-[#b93743]" : "w-2 bg-[#e3c4ca]"}`} />
-              ))}
+                </motion.div>
+              </div>
+              <div className="mt-6 flex gap-2">
+                {QUOTES.map((x, k) => (
+                  <button key={x.n} type="button" aria-label={`Show review ${k + 1}`} onClick={() => setI(k)} className={`h-2 rounded-full transition-all ${k === i ? "w-6 bg-[#b93743]" : "w-2 bg-[#e3c4ca]"}`} />
+                ))}
+              </div>
             </div>
           </div>
         </div>

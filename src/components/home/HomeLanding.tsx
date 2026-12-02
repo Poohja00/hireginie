@@ -198,7 +198,7 @@ export default function HomeLanding() {
           <p className="hm-sub mt-3 text-[17px] text-[#5a4a4d]">24 industries, from fintech and BFSI to D2C, FMCG and manufacturing.</p>
           <div className="hm-pad mx-auto mt-10 flex flex-wrap justify-center gap-2.5">
             {INDUSTRIES.map((x, k) => (
-              <motion.span key={x.n} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (k % 8) * 0.04, duration: 0.45 }} className="inline-flex items-center gap-2 rounded-full border border-[#efe6e8] bg-white px-4 py-2 text-[14px] text-[#3a2c30] transition-colors duration-300 hover:border-[#b93743] hover:text-[#b93743]">
+              <motion.span key={x.n} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px 0px -15% 0px" }} transition={{ delay: (k % 8) * 0.04, duration: 0.45 }} className="inline-flex items-center gap-2 rounded-full border border-[#efe6e8] bg-white px-4 py-2 text-[14px] text-[#3a2c30] transition-colors duration-300 hover:border-[#b93743] hover:text-[#b93743]">
                 <HugeiconsIcon icon={x.i} size={16} className="text-[#b93743]" />{x.n}
               </motion.span>
             ))}
