@@ -108,7 +108,7 @@ export function HomeSteps() {
       <div className={WRAP}>
         <h2 style={hd} className={TITLE}>How It Works</h2>
         <p className={SUB}>From your first call to their first day, in four steps.</p>
-        <ol ref={ref} className="hm-pad relative mx-auto mt-12 grid max-w-[1000px] gap-8 md:grid-cols-4 md:gap-6">
+        <ol ref={ref} className="relative mx-auto mt-12 grid max-w-[1000px] gap-8 md:grid-cols-4 md:gap-6">
           {/* line behind the circles, grey track with a crimson fill */}
           <span aria-hidden className="absolute bottom-6 left-[27px] top-6 w-0.5 bg-[#efe6e8] md:hidden" />
           <span aria-hidden className="absolute left-[12.5%] right-[12.5%] top-[27px] hidden h-0.5 bg-[#efe6e8] md:block" />
@@ -151,7 +151,7 @@ export function HomeProof() {
   return (
     <section className="hm-sec bg-white pb-20 pt-12">
       <div className={WRAP}>
-        <div className="hm-pad mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+        <div className="mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <div>
             <h2 style={hd} className="text-[clamp(24px,2.6vw,32px)] font-semibold leading-tight text-[#3b252a]">Why Companies Choose Hireginie</h2>
             <p className="mt-3 text-[15px] text-[#5a4a4d]">Domain recruiters, working remotely across India.</p>
