@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Domine } from "next/font/google";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight02Icon, Briefcase01Icon, Linkedin01Icon, Rocket01Icon, Shield01Icon, Target02Icon, Tick02Icon, UserCheck01Icon, UserGroupIcon, WorkflowSquare01Icon } from "@hugeicons/core-free-icons";
+import { ArrowRight02Icon, Briefcase01Icon, Rocket01Icon, Shield01Icon, Target02Icon, Tick02Icon, UserCheck01Icon, UserGroupIcon, WorkflowSquare01Icon } from "@hugeicons/core-free-icons";
 import CountUp from "@/components/CountUp";
 
 const domine = Domine({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -137,21 +137,56 @@ export function HomeSteps() {
   );
 }
 
-export function HomeWhy() {
+// Why Hireginie (stats, left) and client reviews (auto-sliding, right) in one section.
+export function HomeProof() {
+  const [i, setI] = useState(0);
+  const [hold, setHold] = useState(false);
+  const still = useReducedMotion();
+  useEffect(() => {
+    if (hold || still) return;
+    const t = setInterval(() => setI((n) => (n + 1) % QUOTES.length), 6000);
+    return () => clearInterval(t);
+  }, [hold, still]);
+  const q = QUOTES[i];
   return (
-    <section className="hm-sec bg-white pb-12 pt-12">
+    <section className="hm-sec bg-white pb-20 pt-12">
       <div className={WRAP}>
-        <h2 style={hd} className={TITLE}>Why Companies Choose Hireginie</h2>
-        <p className={SUB}>Domain recruiters, working remotely across India.</p>
-        <div className="hm-pad mt-10">
-          <div className="grid overflow-hidden rounded-3xl border border-[#b93743]/10 bg-gradient-to-br from-[#fff2f3] to-[#fde3e6] md:grid-cols-3">
-            {PROOF.map((x, i) => (
-              <motion.div key={x.t} {...rise(i)} className={`px-8 py-10 text-center ${i ? "border-t border-[#b93743]/15 md:border-l md:border-t-0" : ""}`}>
-                <p style={hd} className="text-[42px] font-medium leading-none text-[#b93743]"><CountUp value={x.n} /></p>
-                <p className="mt-4 text-[17px] font-bold">{x.t}</p>
-                <p className="mx-auto mt-2 max-w-[260px] text-[15px] leading-relaxed text-[#6a5559]">{x.d}</p>
+        <div className="hm-pad mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+          <div>
+            <h2 style={hd} className="text-[clamp(24px,2.6vw,32px)] font-semibold leading-tight text-[#3b252a]">Why Companies Choose Hireginie</h2>
+            <p className="mt-3 text-[15px] text-[#5a4a4d]">Domain recruiters, working remotely across India.</p>
+            <div className="mt-7 divide-y divide-[#f0e3e5] rounded-2xl border border-[#f0e3e5]">
+              {PROOF.map((x, k) => (
+                <motion.div key={x.t} {...rise(k)} className="flex items-center gap-5 px-5 py-4">
+                  <p style={hd} className="w-[84px] shrink-0 text-[26px] font-semibold leading-none text-[#b93743]"><CountUp value={x.n} /></p>
+                  <div>
+                    <p className="text-[15px] font-semibold text-[#3b252a]">{x.t}</p>
+                    <p className="mt-0.5 text-[13px] leading-snug text-[#6a5559]">{x.d}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+          <div onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} className="flex flex-col rounded-2xl border border-[#f2d3d8] bg-[#fff8f8] p-7 lg:p-9">
+            <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#b93743]">What our clients say</p>
+            <div aria-live="polite" className="mt-5 flex-1">
+              <motion.div key={q.n} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+                <p className="text-[17px] leading-relaxed text-[#3d2a2e]">{q.q}</p>
+                <div className="mt-6 flex items-center gap-3">
+                  {/* initials until there is a photo of each person */}
+                  <span style={hd} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#fcd9df] to-[#fdecee] text-[15px] font-semibold text-[#b93743]" aria-hidden>{q.n.split(" ").map((w) => w[0]).join("")}</span>
+                  <div className="min-w-0">
+                    <b className="block text-[15px] font-bold text-[#3b252a]">{q.n}</b>
+                    <p className="text-[12.5px] text-[#5a4a4d]">{q.r}</p>
+                  </div>
+                </div>
               </motion.div>
-            ))}
+            </div>
+            <div className="mt-6 flex gap-2">
+              {QUOTES.map((x, k) => (
+                <button key={x.n} type="button" aria-label={`Show review ${k + 1}`} onClick={() => setI(k)} className={`h-2 rounded-full transition-all ${k === i ? "w-6 bg-[#b93743]" : "w-2 bg-[#e3c4ca]"}`} />
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -182,36 +217,6 @@ export function HomePrograms() {
                   </a>
                 </div>
               </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-
-export function HomeTestimonials() {
-  return (
-    <section className="hm-sec hm-test bg-white pb-24 pt-12">
-      <div className={WRAP}>
-        <div className="hm-test-head">
-          <h2 style={hd} className={TITLE}>What Our Clients Say</h2>
-        </div>
-        <p className={SUB}>Hiring leaders on working with Hireginie</p>
-        <div className="hm-quotes mt-14 grid gap-10 md:grid-cols-3">
-          {QUOTES.map((q, i) => (
-            <motion.div key={q.n} {...rise(i)} className="hm-quote">
-              {/* initials until there is a photo of each person */}
-              <span style={hd} className="hm-av grid h-[84px] w-[84px] shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#fcd9df] to-[#fdecee] text-[26px] font-semibold text-[#b93743]" aria-hidden>{q.n.split(" ").map((w) => w[0]).join("")}</span>
-              <div className="hm-q-name mt-4 flex items-center justify-between gap-2">
-                <div className="min-w-0">
-                  <b className="block truncate text-[15px] font-bold text-[#3b252a]">{q.n}</b>
-                  <p className="hm-q-role mt-0.5 text-[12px] text-[#222]">{q.r}</p>
-                </div>
-                <span className="grid h-[24px] w-[24px] shrink-0 place-items-center text-[#3b252a]" aria-hidden><HugeiconsIcon icon={Linkedin01Icon} size="100%" /></span>
-              </div>
-              <p className="hm-q-text mt-5 text-[15px] leading-relaxed text-[#3d2a2e]">{q.q}</p>
             </motion.div>
           ))}
         </div>

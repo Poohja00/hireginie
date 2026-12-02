@@ -3,19 +3,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { DM_Sans, Domine } from "next/font/google";
+import { Domine } from "next/font/google";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   BankIcon, Building03Icon, Car01Icon, CogIcon, Coins01Icon, ComputerProgramming01Icon, CorporateIcon, CrownIcon, Diamond02Icon, Factory02Icon, FlashIcon, Home01Icon, Hospital01Icon, Hotel01Icon, Location01Icon, MoneyBag02Icon, Package01Icon, PerfumeIcon, Rocket01Icon, Shield01Icon, ShoppingBag01Icon, ShoppingCart02Icon, StethoscopeIcon, TShirtIcon, TruckDeliveryIcon, UserCheck01Icon, UserGroupIcon, Wallet01Icon,
 } from "@hugeicons/core-free-icons";
-import { HomeServices, HomeSteps, HomeWhy, HomePrograms, HomeTestimonials } from "@/components/home/HomeSections";
+import { HomeServices, HomeSteps, HomeProof, HomePrograms } from "@/components/home/HomeSections";
 import { HomeInsights, HomeFaqs } from "@/components/home/HomeMore";
 import CountUp from "@/components/CountUp";
 
 const domine = Domine({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 type IconSvgObject = React.ComponentProps<typeof HugeiconsIcon>["icon"];
 
-const sans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600"] });
 
 const STATS = [
   // TODO-CLEANUP: 750+ is a stand-in number, replace with the real count before launch
@@ -131,7 +130,7 @@ const hd = { fontFamily: domine.style.fontFamily };
 
 export default function HomeLanding() {
   return (
-    <main className="bg-white text-[#3b252a] [&_h1]:[font-family:inherit] [&_h2]:[font-family:inherit] [&_h3]:[font-family:inherit]" style={{ fontFamily: `Satoshi, ${sans.style.fontFamily}` }}>
+    <main className="bg-white text-[#3b252a] [&_h1]:[font-family:inherit] [&_h2]:[font-family:inherit] [&_h3]:[font-family:inherit]" style={{ fontFamily: "Satoshi, sans-serif" }}>
       <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" precedence="default" />
       {/* Hero */}
       <section className="hm-hero relative overflow-hidden bg-gradient-to-b from-[#fcd9df] via-[#fde8ec] to-white">
@@ -189,8 +188,7 @@ export default function HomeLanding() {
 
       <HomeServices />
       <HomeSteps />
-      <HomeWhy />
-      <HomeTestimonials />
+      <HomeProof />
       <svg width="0" height="0" className="absolute" aria-hidden><defs><linearGradient id="indGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f2707f" /><stop offset="1" stopColor="#c9243f" /></linearGradient></defs></svg>
       {/* Industries */}
       <section id="industries" className="hm-sec hm-ind bg-[#fbf9f9] pb-12 pt-12">
