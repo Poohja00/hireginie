@@ -122,7 +122,7 @@ const INDUSTRIES: { n: string; i: IconSvgObject }[] = [
 ];
 
 const rise = {
-  hidden: { opacity: 0, y: 28 },
+  hidden: { opacity: 1, y: 14 }, // slide only: text stays visible so mobile LCP is not held back by a fade
   show: (i: number) => ({ opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.1 + i * 0.12, ease: [0.2, 0.7, 0.3, 1] as const } }),
 };
 
@@ -148,9 +148,9 @@ export default function HomeLanding() {
                 <Link href="/contact?for=join" className="hm-btn inline-block cursor-pointer rounded-lg border-[1.5px] border-[#b93743] bg-white/70 px-8 py-3.5 text-center text-[14px] font-semibold text-[#b93743] transition-colors hover:bg-[#b93743] hover:text-white">Join Us</Link>
               </motion.div>
             </div>
-            <motion.div className="hm-img" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.2 }}>
+            <div className="hm-img">
               <Image src="/hero-illustration-red-v4.webp" alt="Illustration of the Hireginie hiring process from sourcing to offer" width={816} height={673} priority sizes="(min-width:1024px) 50vw, 100vw" className="ml-auto h-auto max-h-[calc(100svh-150px)] w-full object-contain object-right [mask-image:radial-gradient(ellipse_at_center,#000_62%,transparent_100%)]" />
-            </motion.div>
+            </div>
           </div>
         </section>
 
