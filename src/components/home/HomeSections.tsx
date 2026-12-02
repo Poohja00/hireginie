@@ -154,7 +154,7 @@ export function HomeProof() {
         <div className="mx-auto grid max-w-[1200px] gap-10 px-6 lg:grid-cols-2 lg:gap-14 lg:px-8">
           <div className="flex flex-col">
             <h2 style={hd} className="text-[clamp(22px,2.1vw,28px)] font-semibold leading-tight text-[#3b252a]">Why Companies Choose Hireginie</h2>
-            <p className="mt-2 text-[14px] text-[#5a4a4d]">Domain recruiters, working remotely across India.</p>
+            <p className="mt-2 text-[17px] text-[#5a4a4d]">Domain recruiters, working remotely across India.</p>
             <div className="mt-5 flex flex-1 flex-col divide-y divide-[#f0e3e5] rounded-2xl border border-[#f0e3e5]">
               {PROOF.map((x, k) => (
                 <motion.div key={x.t} {...rise(k)} className="flex flex-1 items-center gap-4 px-5 py-3">
@@ -169,7 +169,7 @@ export function HomeProof() {
           </div>
           <div className="flex flex-col">
             <h2 style={hd} className="text-[clamp(22px,2.1vw,28px)] font-semibold leading-tight text-[#3b252a]">What Our Clients Say</h2>
-            <p className="mt-2 text-[14px] text-[#5a4a4d]">Hiring leaders on working with Hireginie</p>
+            <p className="mt-2 text-[17px] text-[#5a4a4d]">Hiring leaders on working with Hireginie</p>
           <div className="mt-5 grid flex-1 overflow-hidden rounded-2xl border border-[#f2d3d8] bg-[#fff8f8] sm:grid-cols-[1fr_3fr]">
             {/* TODO-CLEANUP: big initials panel until there is a real portrait of each person (swap for an image here) */}
             <motion.div key={`p-${q.n}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }} className="relative grid min-h-[120px] place-items-center bg-gradient-to-br from-[#fcd9df] to-[#fdecee] sm:min-h-0" aria-hidden>
