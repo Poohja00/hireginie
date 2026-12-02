@@ -158,10 +158,10 @@ export function HomeProof() {
             <div className="mt-5 flex flex-1 flex-col divide-y divide-[#f0e3e5] rounded-2xl border border-[#f0e3e5]">
               {PROOF.map((x, k) => (
                 <motion.div key={x.t} {...rise(k)} className="flex flex-1 items-center gap-4 px-5 py-3">
-                  <p style={hd} className="w-[88px] shrink-0 text-[24px] font-semibold leading-none text-[#b93743]"><CountUp value={x.n} /></p>
+                  <p style={hd} className="w-[120px] shrink-0 text-[34px] font-semibold leading-none text-[#b93743]"><CountUp value={x.n} /></p>
                   <div>
-                    <p className="text-[14.5px] font-semibold text-[#3b252a]">{x.t}</p>
-                    <p className="text-[12.5px] leading-snug text-[#6a5559]">{x.d}</p>
+                    <p className="text-[18px] font-semibold text-[#3b252a]">{x.t}</p>
+                    <p className="mt-0.5 text-[15px] leading-snug text-[#6a5559]">{x.d}</p>
                   </div>
                 </motion.div>
               ))}
@@ -181,10 +181,10 @@ export function HomeProof() {
               <div className="grid flex-1">
                 {QUOTES.map((x) => (
                   <div key={x.n} aria-hidden={x.n !== q.n} className={`col-start-1 row-start-1 flex flex-col justify-between gap-5 transition-opacity duration-500 ${x.n === q.n ? "opacity-100" : "pointer-events-none opacity-0"}`}>
-                    <p className="text-[18px] leading-[1.6] text-[#3d2a2e]">{x.q}</p>
+                    <p className="text-[18px] italic leading-[1.6] text-[#3d2a2e]">&ldquo;{x.q}&rdquo;</p>
                     <div className="border-t border-[#f2d3d8] pt-4">
-                      <b className="block text-[16px] font-bold text-[#3b252a]">{x.n}</b>
-                      <p className="text-[13px] text-[#5a4a4d]">{x.r}</p>
+                      <b className="block text-[17px] font-bold text-[#3b252a]">{x.n}</b>
+                      <p className="text-[14px] text-[#5a4a4d]">{x.r}</p>
                     </div>
                   </div>
                 ))}
