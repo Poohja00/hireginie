@@ -153,38 +153,38 @@ export function HomeProof() {
       <div className={WRAP}>
         <div className="mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <div>
-            <h2 style={hd} className="text-[clamp(24px,2.6vw,32px)] font-semibold leading-tight text-[#3b252a]">Why Companies Choose Hireginie</h2>
-            <p className="mt-3 text-[15px] text-[#5a4a4d]">Domain recruiters, working remotely across India.</p>
-            <div className="mt-7 divide-y divide-[#f0e3e5] rounded-2xl border border-[#f0e3e5]">
+            <h2 style={hd} className="text-[clamp(22px,2.1vw,28px)] font-semibold leading-tight text-[#3b252a]">Why Companies Choose Hireginie</h2>
+            <p className="mt-2 text-[14px] text-[#5a4a4d]">Domain recruiters, working remotely across India.</p>
+            <div className="mt-5 divide-y divide-[#f0e3e5] rounded-2xl border border-[#f0e3e5]">
               {PROOF.map((x, k) => (
-                <motion.div key={x.t} {...rise(k)} className="flex items-center gap-5 px-5 py-4">
-                  <p style={hd} className="w-[84px] shrink-0 text-[26px] font-semibold leading-none text-[#b93743]"><CountUp value={x.n} /></p>
+                <motion.div key={x.t} {...rise(k)} className="flex items-center gap-4 px-5 py-3">
+                  <p style={hd} className="w-[88px] shrink-0 text-[24px] font-semibold leading-none text-[#b93743]"><CountUp value={x.n} /></p>
                   <div>
-                    <p className="text-[15px] font-semibold text-[#3b252a]">{x.t}</p>
-                    <p className="mt-0.5 text-[13px] leading-snug text-[#6a5559]">{x.d}</p>
+                    <p className="text-[14.5px] font-semibold text-[#3b252a]">{x.t}</p>
+                    <p className="text-[12.5px] leading-snug text-[#6a5559]">{x.d}</p>
                   </div>
                 </motion.div>
               ))}
             </div>
           </div>
-          <div className="grid overflow-hidden rounded-2xl border border-[#f2d3d8] bg-[#fff8f8] sm:grid-cols-[2fr_3fr]">
+          <div className="grid overflow-hidden rounded-2xl border border-[#f2d3d8] bg-[#fff8f8] sm:grid-cols-[1fr_3fr]">
             {/* TODO-CLEANUP: big initials panel until there is a real portrait of each person (swap for an image here) */}
-            <motion.div key={`p-${q.n}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }} className="relative grid min-h-[200px] place-items-center bg-gradient-to-br from-[#fcd9df] to-[#fdecee] sm:min-h-[340px]" aria-hidden>
-              <span style={hd} className="text-[72px] font-semibold text-[#b93743]/80">{q.n.split(" ").map((w) => w[0]).join("")}</span>
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#b93743]/15 to-transparent px-5 pb-4 pt-10 text-[13px] font-medium text-[#7a2a33]">{q.r.split("-").pop()?.trim()}</span>
+            <motion.div key={`p-${q.n}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }} className="relative grid min-h-[120px] place-items-center bg-gradient-to-br from-[#fcd9df] to-[#fdecee] sm:min-h-0" aria-hidden>
+              <span style={hd} className="text-[44px] font-semibold text-[#b93743]/80">{q.n.split(" ").map((w) => w[0]).join("")}</span>
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#b93743]/15 to-transparent px-3 pb-3 pt-8 text-[12px] font-medium text-[#7a2a33]">{q.r.split("-").pop()?.trim()}</span>
             </motion.div>
-            <div className="flex flex-col p-7 lg:p-9">
+            <div className="flex flex-col p-6 lg:p-7">
               <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#b93743]">What our clients say</p>
-              <div aria-live="polite" className="mt-5 flex-1">
+              <div aria-live="polite" className="mt-3 flex-1">
                 <motion.div key={q.n} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-                  <p className="text-[16px] leading-relaxed text-[#3d2a2e]">{q.q}</p>
-                  <div className="mt-6">
+                  <p className="text-[15px] leading-relaxed text-[#3d2a2e]">{q.q}</p>
+                  <div className="mt-4">
                     <b className="block text-[16px] font-bold text-[#3b252a]">{q.n}</b>
                     <p className="text-[13px] text-[#5a4a4d]">{q.r}</p>
                   </div>
                 </motion.div>
               </div>
-              <div className="mt-6 flex gap-2">
+              <div className="mt-4 flex gap-2">
                 {QUOTES.map((x, k) => (
                   <button key={x.n} type="button" aria-label={`Show review ${k + 1}`} onClick={() => setI(k)} className={`h-2 rounded-full transition-all ${k === i ? "w-6 bg-[#b93743]" : "w-2 bg-[#e3c4ca]"}`} />
                 ))}
