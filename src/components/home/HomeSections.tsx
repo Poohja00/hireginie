@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { Domine } from "next/font/google";
+import { Domine, Quicksand } from "next/font/google";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight02Icon, Agreement01Icon, FileAttachmentIcon, Search01Icon, Briefcase01Icon, Rocket01Icon, Shield01Icon, Target02Icon, Tick02Icon, UserCheck01Icon, UserGroupIcon, WorkflowSquare01Icon } from "@hugeicons/core-free-icons";
 import CountUp from "@/components/CountUp";
 
+const quick = Quicksand({ subsets: ["latin"], weight: ["400", "700"] });
 const domine = Domine({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 const hd = { fontFamily: domine.style.fontFamily };
 
@@ -59,9 +60,9 @@ const PROGRAMS = [
 ];
 
 const QUOTES = [
-  { n: "Pawan Kumar", r: "HR Manager- Deconstruct", q: "Recruitment drained my bandwidth until Hireginie stepped in. They felt like part of our team and helped us with our best hires, who are now our backbone." },
-  { n: "Dipesh Jain", r: "Vice President TA- Elevation Capital", q: "Hireginie feels more like true partners in the hiring journey than an external agency. They take ownership, hustle with intent, and genuinely care about achieving the right outcomes." },
-  { n: "Anurag Dixit", r: "Co Founder & CEO- CompUp", q: "Every hire matters in an early stage startup. Hireginie respected our constraints, guided us with insights, and still delivered talent that exceeded expectations." },
+  { n: "Pawan Kumar", hl: "helped us with our best hires, who are now our backbone", li: "https://www.linkedin.com/in/pawanthewind/", img: "/people/pawan-kumar.jpg", r: "HR Manager- Deconstruct", q: "Recruitment drained my bandwidth until Hireginie stepped in. They felt like part of our team and helped us with our best hires, who are now our backbone." },
+  { n: "Dipesh Jain", hl: "true partners in the hiring journey", li: "https://www.linkedin.com/in/jaindipesh/", img: "/people/dipesh-jain.jpg", r: "Vice President TA- Elevation Capital", q: "Hireginie feels more like true partners in the hiring journey than an external agency. They take ownership, hustle with intent, and genuinely care about achieving the right outcomes." },
+  { n: "Anurag Dixit", hl: "delivered talent that exceeded expectations", li: "https://www.linkedin.com/in/anurag-dixit-131838a5/", img: "/people/anurag-dixit.jpg", r: "Co Founder & CEO- CompUp", q: "Every hire matters in an early stage startup. Hireginie respected our constraints, guided us with insights, and still delivered talent that exceeded expectations." },
 ];
 
 const rise = (i: number) => ({
@@ -144,7 +145,7 @@ export function HomeProof() {
   const still = useReducedMotion();
   useEffect(() => {
     if (still) return;
-    const t = setInterval(() => setI((n) => (n + 1) % QUOTES.length), 2000);
+    const t = setInterval(() => setI((n) => (n + 1) % QUOTES.length), 5000);
     return () => clearInterval(t);
   }, [still]);
   const q = QUOTES[i];
@@ -168,27 +169,33 @@ export function HomeProof() {
             </div>
           </div>
           <div className="flex flex-col">
-          <div className="grid flex-1 overflow-hidden rounded-2xl border border-[#f2d3d8] bg-[#fff8f8] sm:grid-cols-[1fr_3fr]">
-            {/* TODO-CLEANUP: big initials panel until there is a real portrait of each person (swap for an image here) */}
-            <motion.div key={`p-${q.n}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }} className="relative grid min-h-[120px] place-items-center bg-gradient-to-br from-[#fcd9df] to-[#fdecee] sm:min-h-0" aria-hidden>
-              <span style={hd} className="text-[44px] font-semibold text-[#b93743]/80">{q.n.split(" ").map((w) => w[0]).join("")}</span>
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#b93743]/15 to-transparent px-3 pb-3 pt-8 text-[12px] font-medium text-[#7a2a33]">{q.r.split("-").pop()?.trim()}</span>
-            </motion.div>
+          <h2 style={hd} className="text-[clamp(22px,2.1vw,28px)] font-semibold leading-tight text-[#3b252a]">What Our Clients Say</h2>
+          <p className="mt-2 text-[17px] text-[#5a4a4d]">Hiring leaders on working with Hireginie.</p>
+          <div className="mt-5 grid flex-1 overflow-hidden rounded-2xl border border-[#f2d3d8] bg-[#fff8f8]">
             <div className="flex flex-col p-6 lg:p-7">
-              <p className="mb-4 text-[13px] font-medium uppercase tracking-[0.12em] text-[#b93743]">What our clients say</p>
               {/* every review sits in the same cell, so the box is as tall as the longest one and never jumps */}
               <div className="grid flex-1">
                 {QUOTES.map((x) => (
-                  <div key={x.n} aria-hidden={x.n !== q.n} className={`col-start-1 row-start-1 flex flex-col justify-between gap-5 transition-opacity duration-500 ${x.n === q.n ? "opacity-100" : "pointer-events-none opacity-0"}`}>
-                    <p className="text-[16px] italic leading-[1.6] text-[#3d2a2e]">&ldquo;{x.q}&rdquo;</p>
-                    <div className="border-t border-[#f2d3d8] pt-4">
-                      <b className="block text-[17px] font-bold text-[#3b252a]">{x.n}</b>
-                      <p className="text-[14px] text-[#5a4a4d]">{x.r}</p>
+                  <div key={x.n} aria-hidden={x.n !== q.n} className={`col-start-1 row-start-1 flex flex-col gap-4 transition-opacity duration-500 ${x.n === q.n ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+                    <div className="flex items-center gap-4">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={x.img} alt="" className="h-[76px] w-[76px] shrink-0 rounded-full object-cover object-top ring-2 ring-white shadow-[0_6px_18px_rgba(120,30,50,0.22)]" />
+                      <div className="min-w-0 flex-1">
+                        <b className="block text-[18px] font-bold text-[#3b252a]">{x.n}</b>
+                        <p className="text-[14px] leading-snug text-[#5a4a4d]">{x.r}</p>
+                      </div>
+                      <a href={x.li} target="_blank" rel="noopener noreferrer" aria-label={`${x.n} on LinkedIn`} tabIndex={x.n === q.n ? 0 : -1} className="shrink-0 transition-transform hover:-translate-y-0.5">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/logo/brands/linkedin.png" alt="" className="h-7 w-7" />
+                      </a>
+                    </div>
+                    <div>
+<p style={{ fontFamily: quick.style.fontFamily }} className="text-[21px] font-normal italic leading-[1.6] text-[#3b252a]">&ldquo;{x.q.split(x.hl).map((part, k) => (k === 0 ? part : <span key={k}><mark className="bg-transparent font-bold text-[#3b252a]">{x.hl}</mark>{part}</span>))}&rdquo;</p>
                     </div>
                   </div>
                 ))}
               </div>
-              <div className="mt-4 flex gap-2">
+              <div className="mt-4 flex justify-end gap-2">
                 {QUOTES.map((x, k) => (
                   <button key={x.n} type="button" aria-label={`Show review ${k + 1}`} onClick={() => setI(k)} className={`h-2 rounded-full transition-all ${k === i ? "w-6 bg-[#b93743]" : "w-2 bg-[#e3c4ca]"}`} />
                 ))}
