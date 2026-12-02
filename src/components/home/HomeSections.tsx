@@ -168,15 +168,14 @@ export function HomeProof() {
             </div>
           </div>
           <div className="flex flex-col">
-            <h2 style={hd} className="text-[clamp(22px,2.1vw,28px)] font-semibold leading-tight text-[#3b252a]">What Our Clients Say</h2>
-            <p className="mt-2 text-[17px] text-[#5a4a4d]">Hiring leaders on working with Hireginie</p>
-          <div className="mt-5 grid flex-1 overflow-hidden rounded-2xl border border-[#f2d3d8] bg-[#fff8f8] sm:grid-cols-[1fr_3fr]">
+          <div className="grid flex-1 overflow-hidden rounded-2xl border border-[#f2d3d8] bg-[#fff8f8] sm:grid-cols-[1fr_3fr]">
             {/* TODO-CLEANUP: big initials panel until there is a real portrait of each person (swap for an image here) */}
             <motion.div key={`p-${q.n}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }} className="relative grid min-h-[120px] place-items-center bg-gradient-to-br from-[#fcd9df] to-[#fdecee] sm:min-h-0" aria-hidden>
               <span style={hd} className="text-[44px] font-semibold text-[#b93743]/80">{q.n.split(" ").map((w) => w[0]).join("")}</span>
               <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#b93743]/15 to-transparent px-3 pb-3 pt-8 text-[12px] font-medium text-[#7a2a33]">{q.r.split("-").pop()?.trim()}</span>
             </motion.div>
             <div className="flex flex-col p-6 lg:p-7">
+              <p className="mb-4 text-[13px] font-medium uppercase tracking-[0.12em] text-[#b93743]">What our clients say</p>
               {/* every review sits in the same cell, so the box is as tall as the longest one and never jumps */}
               <div className="grid flex-1">
                 {QUOTES.map((x) => (
