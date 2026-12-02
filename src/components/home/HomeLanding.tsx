@@ -193,18 +193,16 @@ export default function HomeLanding() {
       <HomeTestimonials />
       <svg width="0" height="0" className="absolute" aria-hidden><defs><linearGradient id="indGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f2707f" /><stop offset="1" stopColor="#c9243f" /></linearGradient></defs></svg>
       {/* Industries */}
-      <section id="industries" className="hm-sec hm-ind bg-white pb-12 pt-12">
-        <div className="hm-wrap mx-auto max-w-[88rem] px-6 text-center lg:px-0">
-          <h2 style={hd} className="hm-h2 mt-4 text-[clamp(26px,3vw,36px)] font-semibold">Industries We Hire For</h2>
-          <p className="hm-sub mt-3 text-[17px] text-[#5a4a4d]">IT, BFSI, fintech, healthcare, D2C, FMCG, e-commerce, manufacturing and more, across India.</p>
-          <div className="hm-ind-row mt-14 grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-8">
+      <section id="industries" className="hm-sec hm-ind bg-[#fbf9f9] pb-12 pt-12">
+        <div className="hm-wrap mx-auto max-w-[88rem] px-6 text-center pb-14 lg:px-0">
+          <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#b93743]">Industries</p>
+          <h2 style={hd} className="hm-h2 mt-3 text-[clamp(26px,3vw,36px)] font-semibold">Where we hire</h2>
+          <p className="hm-sub mt-3 text-[17px] text-[#5a4a4d]">24 industries, from fintech and BFSI to D2C, FMCG and manufacturing.</p>
+          <div className="hm-pad mx-auto mt-10 flex flex-wrap justify-center gap-2.5">
             {INDUSTRIES.map((x, k) => (
-              <motion.div key={x.n} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (k % 8) * 0.05, duration: 0.5 }} className="hm-ind-cell group">
-                <div className="hm-ind-circle mx-auto grid h-[68px] w-[68px] place-items-center rounded-full bg-[#fdf1f0] transition-all duration-300 group-hover:-translate-y-1.5">
-                  <HugeiconsIcon icon={x.i} size={34} className="ind-grad" />
-                </div>
-                <p className="hm-ind-label mt-3 text-center text-[14px] font-semibold text-[#3b252a]">{x.n}</p>
-              </motion.div>
+              <motion.span key={x.n} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (k % 8) * 0.04, duration: 0.45 }} className="inline-flex items-center gap-2 rounded-full border border-[#efe6e8] bg-white px-4 py-2 text-[14px] text-[#3a2c30] transition-colors duration-300 hover:border-[#b93743] hover:text-[#b93743]">
+                <HugeiconsIcon icon={x.i} size={16} className="text-[#b93743]" />{x.n}
+              </motion.span>
             ))}
           </div>
         </div>
