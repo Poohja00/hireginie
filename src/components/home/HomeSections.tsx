@@ -151,7 +151,7 @@ export function HomeProof() {
   return (
     <section className="hm-sec bg-white pb-20 pt-12">
       <div className={WRAP}>
-        <div className="mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+        <div className="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-2 lg:gap-14">
           <div className="flex flex-col">
             <h2 style={hd} className="text-[clamp(22px,2.1vw,28px)] font-semibold leading-tight text-[#3b252a]">Why Companies Choose Hireginie</h2>
             <p className="mt-2 text-[14px] text-[#5a4a4d]">Domain recruiters, working remotely across India.</p>
