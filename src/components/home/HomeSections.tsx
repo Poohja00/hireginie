@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Domine } from "next/font/google";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight02Icon, Briefcase01Icon, Linkedin01Icon, Rocket01Icon, Shield01Icon, Target02Icon, UserCheck01Icon, UserGroupIcon, WorkflowSquare01Icon } from "@hugeicons/core-free-icons";
+import { ArrowRight02Icon, Briefcase01Icon, Linkedin01Icon, Rocket01Icon, Shield01Icon, Target02Icon, Tick02Icon, UserCheck01Icon, UserGroupIcon, WorkflowSquare01Icon } from "@hugeicons/core-free-icons";
 import CountUp from "@/components/CountUp";
 
 const domine = Domine({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -28,10 +29,10 @@ const SERVICES = [
 ];
 
 const STEPS = [
-  { t: "Brief", d: "We learn the role, your team and what a great hire looks like." },
-  { t: "Search", d: "Recruiters who know your industry search wide and screen closely." },
-  { t: "Shortlist", d: "You get a small set of strong profiles, ready to interview." },
-  { t: "Join", d: "We support interviews and the offer until your new hire joins." },
+  { t: "Brief", d: "We sit with you to understand the role, your team and what a great hire looks like." },
+  { t: "Search", d: "We put recruiters who know your industry best on the role. They search wide and screen closely." },
+  { t: "Shortlist", d: "We pick only the best few profiles for you to evaluate, so you never have to go through many that do not fit." },
+  { t: "Join", d: "We stay in touch with you and the candidate until joining day, and make sure every step goes smoothly." },
 ];
 
 const PROOF = [
@@ -96,21 +97,41 @@ export function HomeServices() {
   );
 }
 
+// Timeline: when it scrolls into view the line fills and each circle completes in turn, like finished tasks.
 export function HomeSteps() {
+  const ref = useRef<HTMLOListElement>(null);
+  const seen = useInView(ref, { once: true, margin: "0px 0px -120px 0px" });
+  const still = useReducedMotion();
+  const gap = still ? 0 : 0.9; // seconds between steps
   return (
     <section className="hm-sec bg-white pb-12 pt-12">
       <div className={WRAP}>
         <h2 style={hd} className={TITLE}>How It Works</h2>
         <p className={SUB}>From your first call to their first day, in four steps.</p>
-        <div className="hm-pad mt-10 grid gap-5 rounded-3xl sm:grid-cols-2 lg:grid-cols-4">
+        <ol ref={ref} className="hm-pad relative mx-auto mt-12 grid max-w-[1000px] gap-8 md:grid-cols-4 md:gap-6">
+          {/* line behind the circles, grey track with a crimson fill */}
+          <span aria-hidden className="absolute bottom-6 left-[27px] top-6 w-0.5 bg-[#efe6e8] md:hidden" />
+          <span aria-hidden className="absolute left-[12.5%] right-[12.5%] top-[27px] hidden h-0.5 bg-[#efe6e8] md:block" />
+          <motion.span aria-hidden initial={{ scaleY: 0 }} animate={{ scaleY: seen ? 1 : 0 }} transition={{ duration: still ? 0 : gap * 3, ease: "linear" }} className="absolute bottom-6 left-[27px] top-6 w-0.5 origin-top bg-[#b93743] md:hidden" />
+          <motion.span aria-hidden initial={{ scaleX: 0 }} animate={{ scaleX: seen ? 1 : 0 }} transition={{ duration: still ? 0 : gap * 3, ease: "linear" }} className="absolute left-[12.5%] right-[12.5%] top-[27px] hidden h-0.5 origin-left bg-[#b93743] md:block" />
           {STEPS.map((s, i) => (
-            <motion.div key={s.t} {...rise(i)} className="relative rounded-2xl bg-gradient-to-b from-[#fdecee] to-[#fffafa] p-7">
-              <span style={hd} className="grid h-12 w-12 place-items-center rounded-full bg-white text-[18px] font-semibold text-[#b93743] shadow-[0_4px_14px_rgba(185,55,67,0.18)]">{i + 1}</span>
-              <h3 style={hd} className="mt-5 text-[20px] font-semibold text-[#3b252a]">{s.t}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-[#4a3a3d]">{s.d}</p>
-            </motion.div>
+            <li key={s.t} className="relative flex gap-5 md:block md:text-center">
+              <motion.span
+                initial={{ backgroundColor: "#ffffff", borderColor: "#e7dfe1", color: "#8a7a7e" }}
+                animate={seen ? { backgroundColor: "#b93743", borderColor: "#b93743", color: "#ffffff", scale: [1, 1.18, 1] } : {}}
+                transition={{ duration: 0.5, delay: i * gap }}
+                style={hd}
+                className="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-full border-2 text-[18px] font-semibold md:mx-auto"
+              >
+                {seen ? <HugeiconsIcon icon={Tick02Icon} size={24} strokeWidth={2.5} /> : i + 1}
+              </motion.span>
+              <div className="md:mt-5">
+                <h3 style={hd} className="text-[19px] font-semibold text-[#3b252a]">{s.t}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#6b5b5f]">{s.d}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
