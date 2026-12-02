@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Domine } from "next/font/google";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight02Icon, Linkedin01Icon } from "@hugeicons/core-free-icons";
+import { ArrowRight02Icon, Briefcase01Icon, Linkedin01Icon, Rocket01Icon, Shield01Icon, Target02Icon, UserGroupIcon, WorkflowSquare01Icon } from "@hugeicons/core-free-icons";
+import CountUp from "@/components/CountUp";
 
 const domine = Domine({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 const hd = { fontFamily: domine.style.fontFamily };
@@ -13,29 +13,46 @@ const hd = { fontFamily: domine.style.fontFamily };
 // Desktop (lg and up) sizes come from the .hm-* rules in globals.css (measured from the 1086px design).
 // The Tailwind classes here are the phone and tablet layout.
 const RED = "#b93743";
-const TITLE = "hm-h2 text-center text-[clamp(26px,3vw,36px)] font-semibold text-[#14070a]";
+const TITLE = "hm-h2 text-center text-[clamp(26px,3vw,36px)] font-semibold text-[#3b252a]";
 const SUB = "hm-sub mt-3 text-center text-[16px] text-[#5a4a4d]";
 const CARD = "rounded-2xl bg-white shadow-[0_10px_40px_rgba(120,30,50,0.09)] ring-1 ring-black/[0.04]";
 const WRAP = "hm-wrap mx-auto max-w-[88rem] px-6 lg:px-0";
 
 const SERVICES = [
-  { t: "Executive|Search", d: "Confidential CXO and leadership hiring for critical roles" },
-  { t: "Talent|Acquisition", d: "Permanent hiring for IT and non-IT roles at every experience level" },
-  { t: "Recruiter on|Demand (RPO)", d: "Dedicated recruiters for your hiring plan, without fixed costs" },
-  { t: "Employer of|Record", d: "Hire and pay people in India without setting up a local company" },
-  { t: "POSH|Compliance", d: "Building compliant, safe, and inclusive workplaces" },
+  { t: "Executive|Search", d: "Confidential CXO and leadership hiring for critical roles", i: Target02Icon },
+  { t: "Talent|Acquisition", d: "Permanent hiring for IT and non-IT roles at every experience level", i: UserGroupIcon },
+  { t: "Recruiter on|Demand (RPO)", d: "Dedicated recruiters for your hiring plan, without fixed costs", i: WorkflowSquare01Icon },
+  { t: "Employer of|Record", d: "Hire and pay people in India without setting up a local company", i: Briefcase01Icon },
+  { t: "POSH|Compliance", d: "Building compliant, safe, and inclusive workplaces", i: Shield01Icon },
+];
+
+const STEPS = [
+  { t: "Brief", d: "We learn the role, your team and what a great hire looks like." },
+  { t: "Search", d: "Recruiters who know your industry search wide and screen closely." },
+  { t: "Shortlist", d: "You get a small set of strong profiles, ready to interview." },
+  { t: "Join", d: "We support interviews and the offer until your new hire joins." },
+];
+
+const PROOF = [
+  { n: "80%", t: "Clients who hire again", d: "Most of our clients come back to us for their next hire." },
+  { n: "48 hrs", t: "To first shortlist", d: "Screened profiles quickly, without compromising on fit." },
+  { n: "1 day", t: "To reply", d: "Every enquiry gets a response within one working day." },
 ];
 
 const PROGRAMS = [
   {
+    id: "beyond-bias",
     tag: "Beyond Bias",
     t: "Beyond Bias Program",
     d: "3 months of free recruitment training and certification, then remote work as a Hireginie Talent Partner.",
+    i: UserGroupIcon,
   },
   {
+    id: "accelerator",
     tag: "Accelerator",
     t: "Accelerator Program",
     d: "Remote training and a paid internship in talent acquisition, with a full-time remote job offer on meeting targets.",
+    i: Rocket01Icon,
   },
 ];
 
@@ -61,15 +78,58 @@ export function HomeServices() {
         <div className="hm-svc-row mt-12 grid gap-5 sm:grid-cols-2">
           {SERVICES.map((s, i) => (
             <motion.div key={s.t} {...rise(i)} className="hm-svc-item">
-              <Link href="/services" className={`hm-svc group flex h-full min-h-[190px] flex-col justify-between p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_44px_rgba(179,32,63,0.18)] ${CARD}`}>
+              <Link href="/services" className={`hm-svc group flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_44px_rgba(179,32,63,0.18)] ${CARD}`}>
                 <div className="flex items-start justify-between gap-3">
-                  <h3 style={hd} className="text-[18px] font-semibold leading-snug text-[#14070a]">{s.t.split("|").map((l, k) => (k ? <span key={l}><br />{l}</span> : l))}</h3>
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-[#fceced] text-[#b93743]" aria-hidden><HugeiconsIcon icon={s.i} size={26} /></span>
                   <span style={{ color: RED }} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" aria-hidden><HugeiconsIcon icon={ArrowRight02Icon} size={20} /></span>
                 </div>
-                <p className="mt-8 text-[14px] leading-relaxed text-[#5a4a4d]">{s.d}</p>
+                <h3 style={hd} className="mt-4 text-[18px] font-semibold leading-snug text-[#3b252a]">{s.t.split("|").map((l, k) => (k ? <span key={l}><br />{l}</span> : l))}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-[#4a3a3d]">{s.d}</p>
               </Link>
             </motion.div>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function HomeSteps() {
+  return (
+    <section className="hm-sec bg-white pb-12 pt-12">
+      <div className={WRAP}>
+        <h2 style={hd} className={TITLE}>How It Works</h2>
+        <p className={SUB}>From your first call to their first day, in four steps.</p>
+        <div className="hm-pad mt-10 grid gap-5 rounded-3xl sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map((s, i) => (
+            <motion.div key={s.t} {...rise(i)} className="relative rounded-2xl bg-gradient-to-b from-[#fdecee] to-[#fffafa] p-7">
+              <span style={hd} className="grid h-12 w-12 place-items-center rounded-full bg-white text-[18px] font-semibold text-[#b93743] shadow-[0_4px_14px_rgba(185,55,67,0.18)]">{i + 1}</span>
+              <h3 style={hd} className="mt-5 text-[20px] font-semibold text-[#3b252a]">{s.t}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#4a3a3d]">{s.d}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function HomeWhy() {
+  return (
+    <section className="hm-sec bg-white pb-12 pt-12">
+      <div className={WRAP}>
+        <h2 style={hd} className={TITLE}>Why Companies Choose Hireginie</h2>
+        <p className={SUB}>Domain recruiters, working remotely across India.</p>
+        <div className="hm-pad mt-10">
+          <div className="grid overflow-hidden rounded-3xl border border-[#b93743]/10 bg-gradient-to-br from-[#fff2f3] to-[#fde3e6] md:grid-cols-3">
+            {PROOF.map((x, i) => (
+              <motion.div key={x.t} {...rise(i)} className={`px-8 py-10 text-center ${i ? "border-t border-[#b93743]/15 md:border-l md:border-t-0" : ""}`}>
+                <p style={hd} className="text-[42px] font-medium leading-none text-[#b93743]"><CountUp value={x.n} /></p>
+                <p className="mt-4 text-[17px] font-bold">{x.t}</p>
+                <p className="mx-auto mt-2 max-w-[260px] text-[15px] leading-relaxed text-[#6a5559]">{x.d}</p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -86,16 +146,17 @@ export function HomePrograms() {
           {PROGRAMS.map((p, i) => (
             <motion.div key={p.tag} {...rise(i)}>
               <div className={`hm-prog-card flex h-full overflow-hidden ${CARD}`}>
-                {/* TODO-CLEANUP: gray placeholder on purpose, swap for the program illustration */}
-                <div className="hm-prog-img hidden w-[38%] bg-[#e4e4e7] sm:block" aria-hidden />
+                {/* TODO-CLEANUP: icon panel until there is a real photo for each program */}
+                <div className="hm-prog-img hidden w-[38%] place-items-center rounded-xl bg-gradient-to-br from-[#fcd9df] to-[#fdf1f0] text-[#b93743] sm:grid" aria-hidden><HugeiconsIcon icon={p.i} size={56} /></div>
                 <div className="hm-prog-txt flex flex-1 flex-col justify-center p-7">
-                  <h3 style={hd} className="text-[24px] font-medium text-[#14070a]">{p.tag}</h3>
+                  <h3 style={hd} className="text-[24px] font-medium text-[#3b252a]">{p.tag}</h3>
                   <span className="hm-prog-rule mt-2 block h-[3px] w-[66px]" style={{ background: RED }} />
-                  <p className="hm-prog-t mt-5 text-[16px] font-bold text-[#14070a]">{p.t}</p>
+                  <p className="hm-prog-t mt-5 text-[16px] font-bold text-[#3b252a]">{p.t}</p>
                   <p className="hm-prog-d mt-3 text-[14px] leading-relaxed text-[#333]">{p.d}</p>
-                  <Link href="/programs" style={{ color: RED }} className="hm-prog-a mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium transition-all hover:gap-3">
+                  {/* plain link so the programs page opens at this section */}
+                  <a href={`/programs#${p.id}`} style={{ color: RED }} className="hm-prog-a mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium transition-all hover:gap-3">
                     Learn More <HugeiconsIcon icon={ArrowRight02Icon} size={18} aria-hidden />
-                  </Link>
+                  </a>
                 </div>
               </div>
             </motion.div>
@@ -118,14 +179,14 @@ export function HomeTestimonials() {
         <div className="hm-quotes mt-14 grid gap-10 md:grid-cols-3">
           {QUOTES.map((q, i) => (
             <motion.div key={q.n} {...rise(i)} className="hm-quote">
-              {/* TODO-CLEANUP: placeholder avatar from the design, swap for each person's photo */}
-              <Image src="/avatars/placeholder.png" alt={q.n} width={240} height={240} unoptimized className="hm-av h-[84px] w-[84px] shrink-0 rounded-full object-cover" />
+              {/* initials until there is a photo of each person */}
+              <span style={hd} className="hm-av grid h-[84px] w-[84px] shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#fcd9df] to-[#fdecee] text-[26px] font-semibold text-[#b93743]" aria-hidden>{q.n.split(" ").map((w) => w[0]).join("")}</span>
               <div className="hm-q-name mt-4 flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <b className="block truncate text-[15px] font-bold text-[#14070a]">{q.n}</b>
+                  <b className="block truncate text-[15px] font-bold text-[#3b252a]">{q.n}</b>
                   <p className="hm-q-role mt-0.5 text-[12px] text-[#222]">{q.r}</p>
                 </div>
-                <span className="grid h-[24px] w-[24px] shrink-0 place-items-center text-[#14070a]" aria-hidden><HugeiconsIcon icon={Linkedin01Icon} size="100%" /></span>
+                <span className="grid h-[24px] w-[24px] shrink-0 place-items-center text-[#3b252a]" aria-hidden><HugeiconsIcon icon={Linkedin01Icon} size="100%" /></span>
               </div>
               <p className="hm-q-text mt-5 text-[15px] leading-relaxed text-[#3d2a2e]">{q.q}</p>
             </motion.div>

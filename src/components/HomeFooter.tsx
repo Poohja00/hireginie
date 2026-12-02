@@ -20,7 +20,7 @@ const COLS: { h: string; items: { t: string; href: string }[] }[] = [
       { t: "Reference Check", href: "/services" },
     ],
   },
-  { h: "Programs", items: [{ t: "Beyond Bias", href: "/programs" }, { t: "Accelerator", href: "/programs" }, { t: "Industries we serve", href: "/#industries" }] },
+  { h: "Programs", items: [{ t: "Beyond Bias", href: "/programs#beyond-bias" }, { t: "Accelerator", href: "/programs#accelerator" }, { t: "Industries we serve", href: "/#industries" }] },
 ];
 
 
@@ -28,7 +28,7 @@ const COLS: { h: string; items: { t: string; href: string }[] }[] = [
 // Desktop sizes come from the .hm-foot rules in globals.css (measured from the 1086px design).
 export default function HomeFooter() {
   return (
-    <footer id="site-footer" className="hm-foot bg-gradient-to-b from-[#fedcde] to-white text-[#14070a]" style={{ fontFamily: "Satoshi, sans-serif" }}>
+    <footer id="site-footer" className="hm-foot bg-[#fbf9f9] text-[#3b252a]" style={{ fontFamily: "Satoshi, sans-serif" }}>
       <div className="mx-auto grid w-full max-w-[1100px] gap-10 px-6 pb-8 pt-14 lg:contents">
         <div className="lg:contents">
           <Image src="/logo/hireginiemasterlogos/logo-b.png" alt="Hireginie Talent Cloud" width={216} height={70} className="hm-foot-logo mb-5 h-[52px] w-auto" />
@@ -54,7 +54,7 @@ export default function HomeFooter() {
               <h4 className="text-[17px] font-medium">{c.h}</h4>
               <ul className="mt-4 space-y-2 text-[14px] text-[#222]">
                 {c.items.map((i) => (
-                  <li key={i.t}><Link href={i.href} className={LINK}>{i.t}</Link></li>
+                  <li key={i.t}>{i.href.includes("#") ? <a href={i.href} className={LINK}>{i.t}</a> : <Link href={i.href} className={LINK}>{i.t}</Link>}</li>
                 ))}
               </ul>
             </div>

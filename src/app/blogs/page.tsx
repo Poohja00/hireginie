@@ -6,10 +6,14 @@ import Image from "next/image";
 import SitePage, { CARD, wrap } from "@/components/SitePage";
 import Reveal from "@/components/Reveal";
 import { supabase, type Post } from "@/lib/supabase";
-import { SAMPLE_POSTS } from "@/data/posts";
+import { SAMPLE_POSTS, complete } from "@/data/posts";
+import { readTime } from "@/lib/reading";
 
 export default function Blogs() {
   const [posts, setPosts] = useState<Post[]>(SAMPLE_POSTS);
+  const [topic, setTopic] = useState("All");
+  const topics = ["All", ...new Set(posts.map((p) => p.tag).filter(Boolean) as string[])];
+  const shown = topic === "All" ? posts : posts.filter((p) => p.tag === topic);
 
   useEffect(() => {
     if (!supabase) return; // keep static fallback
@@ -19,7 +23,7 @@ export default function Blogs() {
       .eq("published", true)
       .order("created_at", { ascending: false })
       .then(({ data }) => {
-        if (data && data.length) setPosts(data as Post[]);
+        if (data && data.length) setPosts((data as Post[]).map(complete));
       });
   }, []);
 
@@ -27,8 +31,15 @@ export default function Blogs() {
     <SitePage crumb="Insights" title="Hiring Insights and Recruitment Guides" intro="Practical reading on IT and non-IT hiring, leadership search, inclusive hiring and careers after a break.">
       <section className="pb-24 pt-14 lg:pt-[48px]">
         <div className={wrap}>
+          <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter articles by topic">
+            {topics.map((t) => (
+              <button key={t} type="button" aria-pressed={topic === t} onClick={() => setTopic(t)} className={`rounded-full border-[1.5px] border-accent px-4 py-2 text-[14px] font-bold transition-colors ${topic === t ? "bg-accent text-white" : "text-accent hover:bg-soft"}`}>
+                {t}
+              </button>
+            ))}
+          </div>
           <div className="grid gap-8 md:grid-cols-3">
-            {posts.map((p, idx) => (
+            {shown.map((p, idx) => (
               <Reveal key={p.slug} delay={(idx % 3) * 0.08}>
                 <Link
                   href={`/blogs/${p.slug}`}
@@ -36,7 +47,7 @@ export default function Blogs() {
                 >
                   {p.image_url ? (
                     <div className="relative aspect-video">
-                      <Image src={p.image_url} alt={p.title} fill className="object-cover" unoptimized />
+                      <Image src={p.image_url} alt={p.image_alt || p.title} fill className="object-cover" unoptimized />
                     </div>
                   ) : (
                     <div className="aspect-video bg-gradient-to-br from-accent-soft to-accent-2" />
@@ -48,6 +59,7 @@ export default function Blogs() {
                     <p className="text-muted text-[12.5px] mt-3.5">
                       {p.author ?? "Hireginie Team"}
                       {p.created_at ? ` · ${new Date(p.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}` : ""}
+                      {` · ${readTime(p.content)}`}
                     </p>
                   </div>
                 </Link>

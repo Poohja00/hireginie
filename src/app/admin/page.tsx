@@ -254,10 +254,10 @@ export default function Admin() {
                 <p className="text-[13px] text-[#4d5156] line-clamp-2">{seo.excerpt || "Add a short summary to control what Google shows here."}</p>
               </div>
             </div>
-            <div><label className="block text-sm font-medium mb-1.5">Content</label><textarea name="content" rows={8} defaultValue={editing?.content} className={field} /></div>
+            <div><label className="block text-sm font-medium mb-1.5">Content <span className="font-normal text-muted">(leave a blank line between blocks. ## heading, - bullet)</span></label><textarea name="content" rows={8} defaultValue={editing?.content} className={field} /></div>
             <label className="flex items-center gap-2 text-sm"><input name="published" type="checkbox" defaultChecked={editing?.published} /> Published</label>
             <div className="flex gap-2.5 flex-wrap">
-              <button type="submit" className="bg-gradient-to-r from-accent via-accent-mid to-accent-gold text-white font-semibold text-[14px] px-6 py-3 rounded-xl shadow-[0_10px_25px_rgba(254,98,42,0.3)] hover:-translate-y-0.5 hover:shadow-lg transition-all">Save Article</button>
+              <button type="submit" className="bg-accent text-white font-semibold text-[14px] px-6 py-3 rounded-xl shadow-[0_10px_25px_rgba(254,98,42,0.3)] hover:-translate-y-0.5 hover:shadow-lg transition-all">Save Article</button>
               <button type="button" onClick={preview} className="border border-black/10 rounded-full px-6 py-3 font-semibold hover:bg-soft">Preview →</button>
               {editing && <button type="button" onClick={() => edit(null)} className="border border-black/10 rounded-full px-6 py-3">Cancel</button>}
             </div>

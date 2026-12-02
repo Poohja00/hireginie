@@ -8,10 +8,10 @@ export default function SiteChrome() {
   const pathname = usePathname();
   if (pathname?.startsWith("/admin") || pathname?.startsWith("/unauthorized")) return null;
 
-  // Same footer everywhere. Home, About and the policy page have no CTA box.
+  // Same footer everywhere. The contact form and policy pages need no closing box.
   return (
     <>
-      {pathname !== "/" && pathname !== "/about" && pathname !== "/legal" && <CtaBanner />}
+      {pathname !== "/legal" && pathname !== "/contact" && <CtaBanner />}
       <HomeFooter />
     </>
   );

@@ -2,16 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { DM_Sans, Domine } from "next/font/google";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  AiInnovation03Icon, AiSearch02Icon, BankIcon, CogIcon, ComputerProgramming01Icon, CorporateIcon, Diamond02Icon,
-  Factory02Icon, Home01Icon, Hospital01Icon, ShoppingCart02Icon,
-  StarIcon, TruckDeliveryIcon,  Wallet01Icon,
+  BankIcon, Building03Icon, Car01Icon, CogIcon, Coins01Icon, ComputerProgramming01Icon, CorporateIcon, CrownIcon, Diamond02Icon, Factory02Icon, FlashIcon, Home01Icon, Hospital01Icon, Hotel01Icon, Location01Icon, MoneyBag02Icon, Package01Icon, PerfumeIcon, Rocket01Icon, Shield01Icon, ShoppingBag01Icon, ShoppingCart02Icon, StethoscopeIcon, TShirtIcon, TruckDeliveryIcon, UserCheck01Icon, UserGroupIcon, Wallet01Icon,
 } from "@hugeicons/core-free-icons";
-import { HomeServices, HomePrograms, HomeTestimonials } from "@/components/home/HomeSections";
+import { HomeServices, HomeSteps, HomeWhy, HomePrograms, HomeTestimonials } from "@/components/home/HomeSections";
+import { HomeInsights, HomeFaqs } from "@/components/home/HomeMore";
+import CountUp from "@/components/CountUp";
 
 const domine = Domine({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 type IconSvgObject = React.ComponentProps<typeof HugeiconsIcon>["icon"];
@@ -19,10 +18,11 @@ type IconSvgObject = React.ComponentProps<typeof HugeiconsIcon>["icon"];
 const sans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600"] });
 
 const STATS = [
-  { n: "10+", l: "Successful Hires" },
-  { n: "25+", l: "Industries served" },
-  { n: "Pan India", l: "Talent network" },
-  { n: "48 Hours", l: "Turnaround time" },
+  // TODO-CLEANUP: 750+ is a stand-in number, replace with the real count before launch
+  { n: "750+", l: "Successful hires", i: UserCheck01Icon },
+  { n: "25+", l: "Industries served", i: CorporateIcon },
+  { n: "Pan India", l: "Talent network", i: Location01Icon },
+  { n: "50+", l: "Specialised recruiters", i: UserGroupIcon },
 ];
 
 // per-logo heights for the carousel: normalised so every logo has about the same visual area (scaled 0.88 from a 190px width / 64px height cap)
@@ -94,32 +94,32 @@ const LOGOS = [
   "mikelegal.png",
 ];
 
-// Hugeicons (free, stroke rounded) for each industry
-const IND_ICON: Record<string, IconSvgObject> = {
-  "SaaS & Tech": ComputerProgramming01Icon,
-  "Fintech": Wallet01Icon,
-  "BFSI": BankIcon,
-  "HealthTech": Hospital01Icon,
-  "E-commerce": ShoppingCart02Icon,
-  "FMCG": Factory02Icon,
-  "D2C & Jewellery": Diamond02Icon,
-  "Logistics": TruckDeliveryIcon,
-  "Startups": AiInnovation03Icon,
-  "Manufacturing": CogIcon,
-  "Real Estate": Home01Icon,
-};
-
-const INDUSTRIES = ["SaaS & Tech", "Fintech", "BFSI", "HealthTech", "E-commerce", "FMCG", "+ 5 more"];
-// industries from the pitch deck, the rest show on hover
-const MORE_INDUSTRIES = ["D2C & Jewellery", "Logistics", "Startups", "Manufacturing", "Real Estate"];
-
-// Why-section icons: AI search, corporate buildings, AI idea
-const WHY_ICON: IconSvgObject[] = [AiSearch02Icon, CorporateIcon, AiInnovation03Icon];
-
-const WHY = [
-  { t: "Smarter Talent Access", d: "Technology and expertise|working together to|find the right talent." },
-  { t: "Domain Experts for Every Role", d: "Recruiters with industry|expertise for roles that|demand deeper context." },
-  { t: "Beyond Traditional Talent Pools", d: "Wider access to talent|beyond conventional|hiring channels." },
+// Hugeicons (free, stroke rounded) for each industry. List taken from the pitch deck.
+const INDUSTRIES: { n: string; i: IconSvgObject }[] = [
+  { n: "SaaS & Tech", i: ComputerProgramming01Icon },
+  { n: "Fintech", i: Wallet01Icon },
+  { n: "BFSI", i: BankIcon },
+  { n: "HealthTech", i: Hospital01Icon },
+  { n: "E-commerce", i: ShoppingCart02Icon },
+  { n: "FMCG", i: Factory02Icon },
+  { n: "Insurance", i: Shield01Icon },
+  { n: "WealthTech", i: MoneyBag02Icon },
+  { n: "NBFC", i: Coins01Icon },
+  { n: "MedTech", i: StethoscopeIcon },
+  { n: "D2C Brands", i: ShoppingBag01Icon },
+  { n: "Jewellery", i: Diamond02Icon },
+  { n: "Luxury Retail", i: CrownIcon },
+  { n: "Quick Commerce", i: FlashIcon },
+  { n: "Beauty & Care", i: PerfumeIcon },
+  { n: "Apparel", i: TShirtIcon },
+  { n: "Logistics", i: TruckDeliveryIcon },
+  { n: "Supply Chain", i: Package01Icon },
+  { n: "Startups", i: Rocket01Icon },
+  { n: "Manufacturing", i: CogIcon },
+  { n: "Automobile", i: Car01Icon },
+  { n: "Real Estate", i: Home01Icon },
+  { n: "Hospitality", i: Hotel01Icon },
+  { n: "Infrastructure", i: Building03Icon },
 ];
 
 const rise = {
@@ -130,43 +130,47 @@ const rise = {
 const hd = { fontFamily: domine.style.fontFamily };
 
 export default function HomeLanding() {
-  // industries: hovering "+ 18 more" opens the full grid, moving the mouse off the grid closes it
-  const [allInd, setAllInd] = useState(false);
-
   return (
-    <main className="bg-white text-[#14070a] [&_h1]:[font-family:inherit] [&_h2]:[font-family:inherit] [&_h3]:[font-family:inherit]" style={{ fontFamily: `Satoshi, ${sans.style.fontFamily}` }}>
+    <main className="bg-white text-[#3b252a] [&_h1]:[font-family:inherit] [&_h2]:[font-family:inherit] [&_h3]:[font-family:inherit]" style={{ fontFamily: `Satoshi, ${sans.style.fontFamily}` }}>
       <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" precedence="default" />
       {/* Hero */}
       <section className="hm-hero relative overflow-hidden bg-gradient-to-b from-[#fcd9df] via-[#fde8ec] to-white">
           <div className="hm-hero-in grid items-center gap-6 px-6 pb-4 pt-[84px]">
             <div className="hm-hero-text">
-              <motion.h1 variants={rise} custom={0} initial="hidden" animate="show" className="hm-tag text-[14px] font-semibold text-[#14070a]">IT and Non-IT Recruitment for Growing Teams</motion.h1>
-              <motion.p style={hd} variants={rise} custom={1} initial="hidden" animate="show" className="hm-h1 mt-0 text-[40px] font-semibold leading-[1.3] text-[#14070a]">
-                Hire Better.<br />Scale Faster.
+              <motion.h1 variants={rise} custom={0} initial="hidden" animate="show" className="hm-tag text-[14px] font-semibold text-[#3b252a]">IT and Non-IT Recruitment for Growing Teams</motion.h1>
+              <motion.p style={hd} variants={rise} custom={1} initial="hidden" animate="show" className="hm-h1 mt-0 text-[40px] font-semibold leading-[1.3] text-[#3b252a]">
+                Your Next Great Hire{" "}<br className="hidden lg:block" />Starts Here.
               </motion.p>
-              <motion.p variants={rise} custom={2} initial="hidden" animate="show" className="hm-p mt-6 text-[15px] leading-relaxed text-[#14070a]">
+              <motion.p variants={rise} custom={2} initial="hidden" animate="show" className="hm-p mt-6 text-[15px] leading-relaxed text-[#3b252a]">
                 We help startups and enterprises across India hire for IT, non-IT, leadership and volume roles, with recruiters who know your industry.
               </motion.p>
-              <motion.div variants={rise} custom={3} initial="hidden" animate="show" className="hm-btn-wrap mt-6">
-                <Link href="/contact" className="hm-btn block w-full max-w-[420px] cursor-pointer rounded-lg bg-gradient-to-r from-[#c0344f] to-[#ee6a76] py-3.5 text-center text-[14px] font-semibold text-white shadow-[0_10px_30px_rgba(192,52,79,0.35)] transition-transform hover:-translate-y-0.5">Book a Consultation</Link>
+              <motion.div variants={rise} custom={3} initial="hidden" animate="show" className="hm-btn-wrap mt-6 flex flex-wrap gap-3">
+                <Link href="/contact" className="hm-btn inline-block cursor-pointer rounded-lg bg-gradient-to-r from-[#c0344f] to-[#ee6a76] px-8 py-3.5 text-center text-[14px] font-semibold text-white shadow-[0_10px_30px_rgba(192,52,79,0.35)] transition-transform hover:-translate-y-0.5">Start Hiring</Link>
+                <Link href="/contact?for=job" className="hm-btn inline-block cursor-pointer rounded-lg border-[1.5px] border-[#b93743] bg-white/70 px-8 py-3.5 text-center text-[14px] font-semibold text-[#b93743] transition-colors hover:bg-[#b93743] hover:text-white">Find a Job</Link>
               </motion.div>
             </div>
             <motion.div className="hm-img" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.2 }}>
               <Image src="/hero-illustration-red-v4.webp" alt="Illustration of the Hireginie hiring process from sourcing to offer" width={816} height={673} priority sizes="(min-width:1024px) 50vw, 100vw" className="ml-auto h-auto max-h-[calc(100svh-150px)] w-full object-contain object-right [mask-image:radial-gradient(ellipse_at_center,#000_62%,transparent_100%)]" />
             </motion.div>
-            <motion.div variants={rise} custom={4} initial="hidden" animate="show" className="hm-stats flex flex-wrap items-start gap-x-12 gap-y-5 pb-5">
-              {STATS.map((x) => (
-                <div key={x.l} className="hm-stat flex items-center gap-3">
-                  <span className="hm-stat-ic grid h-7 w-7 place-items-center rounded-full bg-[#1a1a1a] text-white"><HugeiconsIcon icon={StarIcon} size="55%" /></span>
-                  <div className={domine.className}>
-                    <p className="hm-stat-n text-[19px] font-medium leading-none text-[#1a1a1a]">{x.n}</p>
-                    <p className="hm-stat-l mt-1 text-[12px] font-medium text-[#b3203f]">{x.l}</p>
-                  </div>
-                </div>
-              ))}
-            </motion.div>
           </div>
         </section>
+
+      {/* Numbers */}
+      <section className="hm-sec-strip relative z-10 bg-white px-6 pt-8 lg:px-0 lg:pt-0">
+        <div className="hm-wrap">
+          <div className="hm-strip grid grid-cols-2 gap-y-6 rounded-2xl bg-white py-6 shadow-[0_14px_44px_rgba(120,30,50,0.12)] md:grid-cols-4">
+            {STATS.map((x, i) => (
+              <div key={x.l} className={`flex items-center justify-center gap-3 px-3 ${i ? "md:border-l md:border-black/10" : ""}`}>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#fceced] text-[#b93743]"><HugeiconsIcon icon={x.i} size={22} /></span>
+                <div>
+                  <p style={hd} className="text-[22px] font-semibold leading-tight text-[#3b252a]"><CountUp value={x.n} /></p>
+                  <p className="text-[13px] font-medium text-[#b3203f]">{x.l}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Trusted by */}
       <section className="hm-trusted bg-[#fffafa] pb-12 pt-20">
@@ -184,54 +188,31 @@ export default function HomeLanding() {
       </section>
 
       <HomeServices />
-      <HomePrograms />
+      <HomeSteps />
+      <HomeWhy />
+      <HomeTestimonials />
       <svg width="0" height="0" className="absolute" aria-hidden><defs><linearGradient id="indGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f2707f" /><stop offset="1" stopColor="#c9243f" /></linearGradient></defs></svg>
       {/* Industries */}
       <section id="industries" className="hm-sec hm-ind bg-white pb-12 pt-12">
         <div className="hm-wrap mx-auto max-w-[88rem] px-6 text-center lg:px-0">
           <h2 style={hd} className="hm-h2 mt-4 text-[clamp(26px,3vw,36px)] font-semibold">Industries We Hire For</h2>
           <p className="hm-sub mt-3 text-[17px] text-[#5a4a4d]">IT, BFSI, fintech, healthcare, D2C, FMCG, e-commerce, manufacturing and more, across India.</p>
-          <div onMouseLeave={() => setAllInd(false)} className={`hm-ind-row mt-14 grid grid-cols-2 gap-8 sm:grid-cols-4 lg:grid-cols-8`}>
-            {(allInd ? [...INDUSTRIES.slice(0, -1), ...MORE_INDUSTRIES] : INDUSTRIES).map((n, i) => {
-              const path = IND_ICON[n];
-              return (
-              <motion.div key={n} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (i % 7) * 0.05, duration: 0.5 }} className="hm-ind-cell group">
-                {!path ? (
-                  <button type="button" onMouseEnter={() => setAllInd(true)} aria-expanded={allInd} className="hm-ind-more mt-6 cursor-pointer text-[#14070a] transition-colors hover:text-[#b3203f]" style={hd}><span className="text-[22px]">+ 5</span> <span className="text-[13px]">more</span></button>
-                ) : (
-                  <>
-                    <div className="hm-ind-circle mx-auto grid h-[76px] w-[76px] place-items-center rounded-full bg-[#fdf1f0] transition-all duration-300 group-hover:-translate-y-1.5">
-                      <HugeiconsIcon icon={path} size={40} className="ind-grad" />
-                    </div>
-                    <p className="hm-ind-label mt-4 text-[16px] font-semibold text-[#14070a]">{n}</p>
-                  </>
-                )}
-              </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Why */}
-      <section className="hm-sec hm-why bg-white pb-12 pt-12">
-        <div className="hm-wrap mx-auto max-w-[88rem] px-6 text-center lg:px-0">
-          <h2 style={hd} className="hm-h2 mt-4 text-[clamp(26px,3vw,36px)] font-semibold">Why Companies Choose Hireginie</h2>
-          <p className="hm-sub mt-3 text-[17px] text-[#5a4a4d]">A remote recruitment team working across India</p>
-          <div className="hm-why-row mt-16 grid gap-10 text-left md:grid-cols-3">
-            {WHY.map((w, i) => (
-              <motion.div key={w.t} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.12, duration: 0.6 }} className={`hm-why-col flex gap-5 ${i > 0 ? "md:border-l md:border-black/10 md:pl-8" : ""}`}>
-                <HugeiconsIcon icon={WHY_ICON[i]} size={38} color="#b93743" className="mt-0.5 shrink-0" />
-                <div>
-                  <h3 style={hd} className={`text-[23px] font-medium leading-snug`}>{w.t}</h3>
-                  <p className="mt-4 text-[16px] leading-relaxed text-[#5a4a4d]">{w.d.split("|").map((l, k) => (k ? <span key={l}><br className="hidden lg:inline" /> {l}</span> : l))}</p>
+          <div className="hm-ind-row mt-14 grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-8">
+            {INDUSTRIES.map((x, k) => (
+              <motion.div key={x.n} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (k % 8) * 0.05, duration: 0.5 }} className="hm-ind-cell group">
+                <div className="hm-ind-circle mx-auto grid h-[68px] w-[68px] place-items-center rounded-full bg-[#fdf1f0] transition-all duration-300 group-hover:-translate-y-1.5">
+                  <HugeiconsIcon icon={x.i} size={34} className="ind-grad" />
                 </div>
+                <p className="hm-ind-label mt-3 text-center text-[14px] font-semibold text-[#3b252a]">{x.n}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
-      <HomeTestimonials />
+
+      <HomePrograms />
+      <HomeInsights />
+      <HomeFaqs />
     </main>
   );
 }

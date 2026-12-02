@@ -16,9 +16,9 @@ const RED = "#b93743";
 const wrap = "pw";
 const TITLE = "text-center text-[28px] font-semibold leading-[44px] lg:text-[34px]";
 const SUB = "mt-[26px] text-center text-[17px] text-[#333] lg:text-[20px] lg:leading-[30px]";
-const CARD = "rounded-lg bg-[#fdfdfd] shadow-[0_6px_28px_rgba(120,30,50,0.10)]";
+const CARD = "rounded-2xl border border-[#efe6e8] bg-white";
 // TODO-CLEANUP: gray blocks are placeholders, swap for real company photos when they arrive
-const PLACEHOLDER = "bg-[#d9d9d9]";
+const PLACEHOLDER = "rounded-2xl bg-gradient-to-br from-[#fbe3e6] to-[#fbf9f9]";
 
 const STATS = [
   { b: "2021", s: "Year we started" },
@@ -65,39 +65,27 @@ const SMALL = "text-[14px] leading-[22px] text-[#333]";
 export default function About() {
   // Desktop (lg and up) sizes are measured from the 1440px design. Below lg the layout stacks with smaller type.
   return (
-    <div className="page-scale bg-white text-[#14070a]" style={{ fontFamily: "Satoshi, sans-serif" }}>
-      {/* Breadcrumb bar */}
-      <div style={{ background: RED }}>
-        <div className="pw flex h-[60px] items-center text-[17px] text-white lg:h-[56px] lg:text-[17px]">
-          <span>
-            <Link href="/" className="font-medium hover:underline">Home</Link> | <b className="font-bold">About us</b>
-          </span>
-        </div>
-      </div>
-
-      {/* Hero */}
-      <section>
-        <div className={`${wrap} grid items-start gap-10 pt-12 lg:grid-cols-[minmax(0,1fr)_611px] lg:gap-0 lg:pt-0`}>
-          <Reveal className="lg:pt-[48px]">
-            <h1 style={hd} className="relative z-10 text-[32px] font-semibold leading-[1.45] lg:whitespace-nowrap lg:text-[44px] lg:leading-[60px]">
-              We help India hire people <br className="hidden lg:block" />
-              who stay and grow.
+    <div className="page-scale bg-white text-[#3b252a]" style={{ fontFamily: "Satoshi, sans-serif" }}>
+      {/* Header, same as the other pages: soft glow, centred title, numbers in one bordered strip */}
+      <section className="relative overflow-hidden">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-[radial-gradient(60%_70%_at_50%_0%,#fde8eb_0%,rgba(255,255,255,0)_70%)]" />
+        <div className={`${wrap} relative pt-10 text-center`}>
+          <p className="text-[13px] text-[#8a7a7e]"><Link href="/" className="hover:text-[#b93743]">Home</Link> / <b className="font-medium text-[#b93743]">Company</b></p>
+          <Reveal>
+            <h1 className="mx-auto mt-5 max-w-[820px] text-[36px] font-semibold leading-[1.08] tracking-[-0.035em] lg:text-[52px]">
+              We help India hire people who stay and grow.
             </h1>
-            <p className="mt-5 max-w-[545px] text-[17px] leading-[1.6] lg:mt-[26px] lg:text-[20px] lg:leading-[30px]">
+            <p className="mx-auto mt-5 max-w-[620px] text-[17px] leading-[1.6] text-[#6b5b5f] lg:text-[18px]">
               Hireginie Talent Cloud pairs dedicated recruiters with smart technology to build teams for startups and
               enterprises across India. Our team works fully remote.
             </p>
           </Reveal>
-          <Reveal delay={0.1} className="lg:mt-[72px]">
-            <div className={`${CARD} flex flex-col gap-10 px-6 pb-[27px] pt-[31px] lg:min-h-[200px] lg:gap-[48px] lg:px-0`}>
-              {[STATS.slice(0, 2), STATS.slice(2)].map((row) => (
-                <div key={row[0].s} className="flex justify-center gap-8 lg:gap-[85px]">
-                  {row.map((st) => (
-                    <div key={st.s}>
-                      <b style={hd} className="block text-[22px] font-medium leading-[30px] lg:text-[26px]">{st.b}</b>
-                      <span style={{ ...hd, color: RED }} className="block text-[13px] leading-[20px] lg:whitespace-nowrap lg:text-[15px]">{st.s}</span>
-                    </div>
-                  ))}
+          <Reveal delay={0.1} className="mt-12">
+            <div className="grid grid-cols-2 divide-[#efe6e8] rounded-2xl border border-[#efe6e8] bg-white md:grid-cols-4 md:divide-x">
+              {STATS.map((st) => (
+                <div key={st.s} className="px-5 py-7">
+                  <b className="block text-[30px] font-semibold tracking-[-0.02em]">{st.b}</b>
+                  <span className="mt-1 block text-[14px] text-[#6b5b5f]">{st.s}</span>
                 </div>
               ))}
             </div>
@@ -129,7 +117,7 @@ export default function About() {
       </section>
 
       {/* Vision and mission */}
-      <section className="bg-gradient-to-b from-[#fddadf] to-[#fffbfc] pb-16 pt-12 lg:pb-[88px] lg:pt-[53px]">
+      <section className="bg-[#fbf9f9] pb-16 pt-12 lg:pb-[88px] lg:pt-[53px]">
         <div className="pw grid gap-8 lg:grid-cols-[1fr_minmax(0,388px)_minmax(0,388px)] lg:gap-[50px]">
           <Reveal>
             <span style={{ color: RED }} className="mt-[2px] block text-[11px] uppercase leading-[16px]">Vision and mission</span>
@@ -203,13 +191,13 @@ export default function About() {
       </section>
 
       {/* Our journey */}
-      <section className="pb-16 pt-[38px] text-white lg:pb-[93px]" style={{ background: RED }}>
+      <section className="bg-[#fbf9f9] pb-16 pt-[38px] lg:pb-[80px]">
         <div className={wrap}>
           <h2 style={hd} className="text-center text-[28px] font-medium leading-[44px] lg:text-[34px]">Our journey</h2>
           <div className="mt-12 grid grid-cols-2 gap-10 lg:mt-[67px] lg:flex lg:justify-between lg:gap-0">
             {JOURNEY.map((j, i) => (
               <Reveal key={j.y} delay={i * 0.08}>
-                <span className="grid h-[82px] w-[82px] place-items-center rounded-full bg-[#fceced]">
+                <span className="grid h-[82px] w-[82px] place-items-center rounded-full bg-white shadow-[0_6px_18px_rgba(185,55,67,0.14)]">
                   <HugeiconsIcon icon={SourceCodeSquareIcon} size={40} color={RED} />
                 </span>
                 <b style={hd} className="mt-[22px] block text-[19px] font-medium leading-[26px]">{j.y}</b>

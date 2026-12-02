@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Post } from "@/lib/supabase";
-import SitePage from "@/components/SitePage";
+import SitePage, { CARD } from "@/components/SitePage";
+import { readTime } from "@/lib/reading";
 
-export default function PostBody({ post, backHref = "/blogs" }: { post: Post; backHref?: string }) {
+export default function PostBody({ post, backHref = "/blogs", more = [] }: { post: Post; backHref?: string; more?: Post[] }) {
   return (
     <SitePage crumb="Insights">
     <article className="max-w-[760px] mx-auto px-6 pt-14">
@@ -13,17 +14,50 @@ export default function PostBody({ post, backHref = "/blogs" }: { post: Post; ba
       <p className="text-muted text-sm mb-7">
         By {post.author ?? "Hireginie Team"}
         {post.created_at ? ` · ${new Date(post.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}` : ""}
+        {` · ${readTime(post.content)}`}
       </p>
       {post.image_url ? (
-        <div className="relative aspect-[16/8] rounded-[18px] overflow-hidden mb-9">
+        <div className="relative aspect-video rounded-[18px] overflow-hidden mb-9">
           <Image src={post.image_url} alt={post.image_alt || post.title} fill className="object-cover" unoptimized />
         </div>
       ) : (
         <div className="aspect-[16/8] rounded-[18px] bg-gradient-to-br from-accent-soft to-accent-2 mb-9" />
       )}
-      <div className="text-[17px] leading-[1.75] text-[#333] whitespace-pre-wrap">{post.content}</div>
+      <Body text={post.content ?? ""} />
+      {more.length > 0 && (
+        <aside className="mt-14 border-t border-black/10 pt-10">
+          <h2 className="text-[24px] font-semibold">Read next</h2>
+          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+            {more.map((m) => (
+              <Link key={m.slug} href={`/blogs/${m.slug}`} className={`${CARD} block p-6 transition-transform duration-300 hover:-translate-y-1`}>
+                <span className="text-xs font-semibold uppercase tracking-wide text-accent">{m.tag ?? "Insights"} · {readTime(m.content)}</span>
+                <h3 className="mt-2 text-[18px] font-semibold leading-snug">{m.title}</h3>
+                <p className="mt-2 text-sm text-muted">{m.excerpt}</p>
+              </Link>
+            ))}
+          </div>
+        </aside>
+      )}
       <div className="h-16" />
     </article>
     </SitePage>
+  );
+}
+
+// Article text: blank line between blocks, "## " heading, "- " bullets, "![description](/path)" picture. Anything else is a paragraph.
+function Body({ text }: { text: string }) {
+  return (
+    <div className="space-y-5 text-[17px] leading-[1.75] text-[#43363a]">
+      {text.replace(/\r/g, "").split(/\n\s*\n/).map((block, i) => {
+        const b = block.trim();
+        const pic = b.match(/^!\[(.*)\]\(((?:\/|https:\/\/)[^)\s]+)\)$/);
+        // eslint-disable-next-line @next/next/no-img-element
+        if (pic) return <img key={i} src={pic[2]} alt={pic[1]} loading="lazy" className="!my-8 h-auto w-full" />;
+        if (b.startsWith("## ")) return <h2 key={i} className="!mt-10 text-[24px] font-semibold leading-snug">{b.slice(3)}</h2>;
+        const lines = b.split("\n");
+        if (lines.every((l) => l.startsWith("- "))) return <ul key={i} className="list-disc space-y-2 pl-6 marker:text-accent">{lines.map((l) => <li key={l}>{l.slice(2)}</li>)}</ul>;
+        return <p key={i} className="whitespace-pre-wrap">{b}</p>;
+      })}
+    </div>
   );
 }

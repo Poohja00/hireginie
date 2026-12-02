@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
 // One form, three paths. name, email, company, phone and looking_for have their own columns in
@@ -81,6 +81,18 @@ export default function EnquiryForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
   const p = PATHS[path];
+  const [role, setRole] = useState("");
+
+  // /contact?for=job (or hire, join) opens that form, &role= fills in the role
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    const want = query.get("for");
+    const timer = setTimeout(() => {
+      if (want && want in PATHS) setPath(want as Path);
+      setRole((query.get("role") ?? "").slice(0, 200));
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -144,7 +156,7 @@ export default function EnquiryForm() {
         <p role="status" className="mt-6 rounded-lg bg-soft p-5 text-[15px] leading-relaxed text-dark">{p.done}</p>
       ) : (
         // keyed by path so each one starts with empty fields
-        <div key={path}>
+        <div key={path + role}>
           <p className="mt-4 mb-3 text-[14px] text-warm-grey">{p.hint}</p>
           <div className="grid sm:grid-cols-2 gap-3">
             {p.fields.map((f) =>
@@ -156,7 +168,7 @@ export default function EnquiryForm() {
                   {f.options!.map((o) => <option key={o}>{o}</option>)}
                 </select>
               ) : (
-                <input key={f.name} name={f.name} type={f.type ?? "text"} required={f.need} maxLength={f.type === "tel" ? 40 : 200} placeholder={f.label} aria-label={f.label} className={field} />
+                <input key={f.name} name={f.name} defaultValue={f.name === "looking_for" ? role : undefined} type={f.type ?? "text"} required={f.need} maxLength={f.type === "tel" ? 40 : 200} placeholder={f.label} aria-label={f.label} className={field} />
               ),
             )}
           </div>

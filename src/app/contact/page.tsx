@@ -11,7 +11,7 @@ const FEATURES = [
         <path d="M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 0 1-3.06-.48L3 21l1.6-4.2A7.93 7.93 0 0 1 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8Z" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
-    bg: "bg-gradient-to-br from-accent via-accent-mid to-accent-gold",
+    bg: "bg-accent",
     t: "Quick Responses",
     d: "We reply within one working day",
   },
@@ -44,7 +44,7 @@ export default function Contact() {
   return (
     <SitePage crumb="Contact">
       {/* Hero + form */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#fddadf] to-white pb-0 pt-10 lg:pt-14">
+      <section className="relative overflow-hidden bg-white pb-0 pt-10 lg:pt-14">
         <div className={`${wrap} relative grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] gap-10 items-start`}>
           {/* Left */}
           <Reveal>

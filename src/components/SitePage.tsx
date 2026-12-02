@@ -7,10 +7,10 @@ const domine = Domine({ variable: "--font-domine", subsets: ["latin"], weight: [
 // Shared look for the inner pages, matching Home and About: Domine headings, Satoshi body,
 // the crimson breadcrumb bar and a large left-aligned intro. Styles live under .site-page in globals.css.
 export const wrap = "pw";
-export const TITLE = "text-center text-[28px] font-semibold leading-[44px] lg:text-[34px]";
+export const TITLE = "text-center text-[30px] font-semibold leading-[1.15] tracking-[-0.03em] lg:text-[40px]";
 export const SUB = "mx-auto mt-4 max-w-[720px] text-center text-[17px] text-[#333] lg:text-[20px] lg:leading-[30px]";
-export const CARD = "rounded-lg bg-[#fdfdfd] shadow-[0_6px_28px_rgba(120,30,50,0.10)]";
-export const ICON = "grid h-[64px] w-[64px] place-items-center rounded-full bg-[#fceced] text-accent";
+export const CARD = "rounded-2xl border border-[#efe6e8] bg-white transition-all duration-300 hover:border-[#e8c7cc] hover:shadow-[0_24px_50px_-30px_rgba(120,30,50,0.35)]";
+export const ICON = "grid h-12 w-12 place-items-center rounded-xl bg-[#fff1f3] text-accent [&_svg]:h-6 [&_svg]:w-6";
 
 export default function SitePage({
   crumb,
@@ -25,21 +25,21 @@ export default function SitePage({
 }) {
   return (
     <div className={`site-page ${domine.variable} bg-white text-dark`}>
-      <div className="bg-accent">
-        <div className="pw flex h-[60px] items-center text-[17px] text-white lg:h-[56px] lg:text-[17px]">
-          <span>
-            <Link href="/" className="font-medium hover:underline">Home</Link> | <b className="font-bold">{crumb}</b>
-          </span>
+      {/* page header: same soft glow and centred title as the home page */}
+      <div className="relative overflow-hidden">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[340px] bg-[radial-gradient(60%_70%_at_50%_0%,#fde8eb_0%,rgba(255,255,255,0)_70%)]" />
+        <div className="pw relative flex justify-center pt-10 text-[13px] text-[#8a7a7e]">
+          <span><Link href="/" className="hover:text-accent">Home</Link> / <b className="font-medium text-accent">{crumb}</b></span>
         </div>
+        {title && (
+          <section className={`${wrap} relative pt-5 text-center`}>
+            <Reveal>
+              <h1 className="mx-auto max-w-[820px] text-[36px] font-semibold leading-[1.08] tracking-[-0.035em] lg:text-[52px]">{title}</h1>
+              {intro && <p className="mx-auto mt-5 max-w-[620px] text-[17px] leading-[1.6] text-[#6b5b5f] lg:text-[18px]">{intro}</p>}
+            </Reveal>
+          </section>
+        )}
       </div>
-      {title && (
-        <section className={`${wrap} pt-12 lg:pt-[48px]`}>
-          <Reveal>
-            <h1 className="max-w-[760px] text-[32px] font-semibold leading-[1.45] lg:text-[44px] lg:leading-[1.3]">{title}</h1>
-            {intro && <p className="mt-5 max-w-[620px] text-[17px] leading-[1.6] lg:text-[18px] lg:leading-[28px]">{intro}</p>}
-          </Reveal>
-        </section>
-      )}
       {children}
     </div>
   );

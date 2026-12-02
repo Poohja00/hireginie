@@ -3,6 +3,8 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight02Icon, Chart02Icon, GraduationCapIcon, Rocket01Icon, UserGroupIcon } from "@hugeicons/core-free-icons";
 import SitePage, { CARD, ICON, SUB, TITLE, wrap } from "@/components/SitePage";
 import Reveal from "@/components/Reveal";
+import JumpToSection from "@/components/JumpToSection";
+import ProgramDetails from "./ProgramDetails";
 
 export const metadata = {
   title: "Women Returnship and Recruiter Training Programs | Hireginie",
@@ -10,8 +12,8 @@ export const metadata = {
 };
 
 const PROGRAMS = [
-  { tag: "Beyond Bias", t: "Beyond Bias Program", d: "3 months of free training and certification, then work from home as a Talent Partner with 60% revenue share.", cta: "Apply for Beyond Bias" },
-  { tag: "Accelerator", t: "Accelerator Program", d: "Remote training and a paid internship in talent acquisition, with a full-time remote job offer on meeting targets.", cta: "Apply Now" },
+  { id: "beyond-bias", tag: "Beyond Bias", t: "Beyond Bias Program", d: "3 months of free training and certification, then work from home as a Talent Partner with 60% revenue share.", cta: "Apply for Beyond Bias" },
+  { id: "accelerator", tag: "Accelerator", t: "Accelerator Program", d: "Remote training and a paid internship in talent acquisition, with a full-time remote job offer on meeting targets.", cta: "Apply Now" },
 ];
 
 const DETAILS = [
@@ -39,9 +41,12 @@ export default function Programs() {
                   <span className="mt-[9px] block h-[3px] w-[73px] bg-accent" />
                   <p className="mt-6 text-[18px] font-bold">{p.t}</p>
                   <p className="mt-3 max-w-[460px] text-[15px] leading-[24px] text-[#333]">{p.d}</p>
-                  <Link href="/contact" className="mt-6 inline-flex items-center gap-1.5 text-[17px] font-medium text-accent transition-all hover:gap-3">
-                    {p.cta} <HugeiconsIcon icon={ArrowRight02Icon} size={18} aria-hidden />
-                  </Link>
+                  <div className="mt-6 flex flex-wrap items-center gap-6">
+                    <a href={`#${p.id}`} className="inline-flex items-center gap-1.5 text-[17px] font-medium text-accent transition-all hover:gap-3">
+                      Find out more <HugeiconsIcon icon={ArrowRight02Icon} size={18} aria-hidden />
+                    </a>
+                    <Link href="/contact?for=job" className="text-[15px] font-medium text-dark underline underline-offset-4 hover:text-accent">{p.cta}</Link>
+                  </div>
                 </div>
               </Reveal>
             ))}
@@ -49,7 +54,10 @@ export default function Programs() {
         </div>
       </section>
 
-      <section className="bg-gradient-to-b from-[#fddadf] to-[#fffbfc] pb-20 pt-14 lg:pb-[72px] lg:pt-[56px]">
+      <JumpToSection />
+      <ProgramDetails />
+
+      <section className="bg-[#fbf9f9] pb-20 pt-14 lg:pb-[72px] lg:pt-[56px]">
         <div className={wrap}>
           <h2 className={TITLE}>What You Get</h2>
           <p className={SUB}>The same care in every program, from sourcing to results.</p>

@@ -48,12 +48,13 @@ export default function SiteNav() {
           </Link>
 
           <div className="hm-nav-gap flex items-center gap-20">
-            <nav className="hm-nav-links hidden gap-20 text-[16px] font-bold text-[#14070a] md:flex">
+            <nav className="hm-nav-links hidden gap-20 text-[16px] font-medium text-[#3b252a] md:flex">
               {LINKS.map((l) => (
                 <Link
                   key={l.href}
                   href={l.href}
-                  className={`transition-colors hover:text-[#b3203f]`}
+                  aria-current={pathname?.startsWith(l.href) ? "page" : undefined}
+                  className={`transition-colors hover:text-[#b3203f] ${pathname?.startsWith(l.href) ? "text-[#b3203f] underline decoration-2 underline-offset-8" : ""}`}
                 >
                   {l.label}
                 </Link>
@@ -61,22 +62,22 @@ export default function SiteNav() {
             </nav>
             <Link
               href="/contact"
-              className="hm-nav-cta hidden rounded-md border-[1.5px] border-black bg-black px-5 py-3 text-[15px] font-bold text-white shadow-[0_8px_24px_rgba(0,0,0,0.3)] transition-colors duration-200 hover:border-[#b93743] hover:bg-white hover:text-[#b93743] hover:shadow-none md:block"
+              className="hm-nav-cta hidden rounded-xl border-[1.5px] border-transparent bg-[#b93743] px-5 py-3 text-[15px] font-medium text-white transition-colors duration-200 hover:border-[#b93743] hover:bg-none hover:bg-white hover:text-[#b93743] hover:shadow-none md:block"
             >
               Book a Consultation
             </Link>
-            <button className="text-2xl leading-none text-[#14070a] md:hidden" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu">
+            <button className="text-2xl leading-none text-[#3b252a] md:hidden" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu">
               {open ? "✕" : "☰"}
             </button>
           </div>
         </div>
 
         {open && (
-          <div className="mx-auto mt-2 flex max-w-[88rem] flex-col gap-4 rounded-2xl bg-white px-6 py-5 text-[16px] font-bold text-[#14070a] shadow-lg md:hidden">
+          <div className="mx-auto mt-2 flex max-w-[88rem] flex-col gap-4 rounded-2xl bg-white px-6 py-5 text-[16px] font-bold text-[#3b252a] shadow-lg md:hidden">
             {LINKS.map((l) => (
               <Link key={l.href} href={l.href}>{l.label}</Link>
             ))}
-            <Link href="/contact" className="rounded-md bg-black px-5 py-3 text-center text-white">Book a Consultation</Link>
+            <Link href="/contact" className="rounded-md bg-[#b93743] px-5 py-3 text-center text-white">Book a Consultation</Link>
           </div>
         )}
       </header>

@@ -1,6 +1,6 @@
 import SitePage, { wrap } from "@/components/SitePage";
 import { LEGAL } from "@/data/legal";
-import JumpToSection from "./JumpToSection";
+import JumpToSection from "@/components/JumpToSection";
 
 // DRAFT wording: have it checked by a legal adviser before launch.
 export const metadata = {

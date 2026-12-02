@@ -90,7 +90,7 @@ export default function Login() {
         <form onSubmit={submit} className="space-y-4">
           <div><label className="block text-sm font-medium mb-1.5">Email</label><input name="email" type="email" required placeholder="you@company.com" className={field} /></div>
           <div><label className="block text-sm font-medium mb-1.5">Password</label><input name="password" type="password" required placeholder="••••••••" className={field} /></div>
-          <button type="submit" disabled={!SUPABASE_READY || busy || locked} className="w-full justify-center inline-flex items-center gap-2 bg-gradient-to-r from-accent via-accent-mid to-accent-gold text-white font-semibold text-[14px] px-7 py-3 rounded-xl shadow-[0_10px_25px_rgba(254,98,42,0.3)] hover:-translate-y-0.5 hover:shadow-lg transition-all disabled:opacity-50 disabled:translate-y-0">
+          <button type="submit" disabled={!SUPABASE_READY || busy || locked} className="w-full justify-center inline-flex items-center gap-2 bg-accent text-white font-semibold text-[14px] px-7 py-3 rounded-xl shadow-[0_10px_25px_rgba(254,98,42,0.3)] hover:-translate-y-0.5 hover:shadow-lg transition-all disabled:opacity-50 disabled:translate-y-0">
             {busy ? "Signing in…" : locked ? "Locked" : "Sign In →"}
           </button>
         </form>
