@@ -25,7 +25,7 @@ const STATS = [
 ];
 
 // per-logo heights for the carousel: normalised so every logo has about the same visual area (scaled 0.88 from a 190px width / 64px height cap)
-const LOGO_H: Record<string, string> = {
+export const LOGO_H: Record<string, string> = {
   "ACT-t.png": "h-[31px]",
   "ihx_logo.svg": "h-[43px]",
   "MyGate_new_logo_1-01-1-t.png": "h-[24px]",
@@ -48,7 +48,7 @@ const LOGO_H: Record<string, string> = {
 };
 
 // client names for the logo alt text
-const LOGO_NAME: Record<string, string> = {
+export const LOGO_NAME: Record<string, string> = {
   "ACT-t.png": "ACT Fibernet",
   "ihx_logo.svg": "IHX",
   "MyGate_new_logo_1-01-1-t.png": "MyGate",
@@ -70,7 +70,7 @@ const LOGO_NAME: Record<string, string> = {
   "mikelegal.png": "MikeLegal",
 };
 
-const LOGOS = [
+export const LOGOS = [
   "ACT-t.png",
   "ihx_logo.svg",
   "MyGate_new_logo_1-01-1-t.png",

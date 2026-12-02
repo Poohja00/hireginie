@@ -15,7 +15,8 @@ const EMAIL: Field = { name: "email", label: "Email", type: "email", need: true 
 
 const PATHS = {
   hire: {
-    tab: "I want to hire",
+    tab: "Hire talent",
+    primary: 5,
     hint: "Tell us about the role. It takes about a minute.",
     button: "Send my requirement",
     done: "Thank you. We have your requirement, and our team will contact you.",
@@ -33,7 +34,8 @@ const PATHS = {
     ] as Field[],
   },
   job: {
-    tab: "I want a job",
+    tab: "Find a job",
+    primary: 4,
     hint: "Share your profile. We read every one that fits our openings.",
     button: "Share my profile",
     done: "We have received your CV. If your profile matches a role, someone from our team will contact you personally.",
@@ -51,7 +53,8 @@ const PATHS = {
     ] as Field[],
   },
   join: {
-    tab: "I want to join Hireginie",
+    tab: "Join Hireginie",
+    primary: 4,
     hint: "Want to work with us? Tell us a little about you.",
     button: "Apply to Hireginie",
     done: "We have received your application. If there is a fit, someone from our team will contact you personally.",
@@ -74,14 +77,16 @@ type Path = keyof typeof PATHS;
 const COLUMNS = ["name", "email", "company", "phone", "looking_for"];
 const MAX_CV = 5 * 1024 * 1024;
 const field =
-  "w-full px-4 py-3.5 bg-soft rounded-lg text-[14px] outline-none transition-all placeholder:text-warm-grey/70 focus:ring-2 focus:ring-accent/40";
+  "w-full rounded-xl border border-[#e7dfe1] bg-white px-5 py-3.5 text-[16px] text-dark outline-none transition-all placeholder:text-[#8a7a7e] focus:border-accent focus:ring-4 focus:ring-accent/15";
 
-export default function EnquiryForm() {
+export default function EnquiryForm({ onPath }: { onPath?: (p: "hire" | "job" | "join") => void }) {
   const [path, setPath] = useState<Path>("hire");
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
   const p = PATHS[path];
   const [role, setRole] = useState("");
+  const [more, setMore] = useState(false);
+  useEffect(() => { onPath?.(path); }, [path, onPath]);
 
   // /contact?for=job (or hire, join) opens that form, &role= fills in the role
   useEffect(() => {
@@ -135,17 +140,17 @@ export default function EnquiryForm() {
     setStatus("sent");
   }
 
+  const shown = more ? p.fields : p.fields.slice(0, p.primary);
   return (
-    <form onSubmit={submit} className="bg-white rounded-lg p-6 lg:p-7 shadow-[0_20px_60px_rgba(20,19,26,0.08)]">
-      <h2 className="text-[26px] font-medium text-dark mb-4">What brings you here?</h2>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Choose what you need">
+    <form onSubmit={submit} className="rounded-2xl border border-[#efe6e8] bg-white p-7 shadow-[0_28px_70px_-28px_rgba(120,30,50,0.30)] lg:p-9">
+      <div className="grid grid-cols-3 gap-1 rounded-xl bg-[#f7f1f2] p-1.5" role="group" aria-label="Choose what you need">
         {(Object.keys(PATHS) as Path[]).map((k) => (
           <button
             key={k}
             type="button"
             aria-pressed={path === k}
-            onClick={() => { setPath(k); setStatus("idle"); setError(""); }}
-            className={`rounded-full border-[1.5px] border-accent px-4 py-2 text-[13px] font-bold transition-colors ${path === k ? "bg-accent text-white" : "text-accent hover:bg-soft"}`}
+            onClick={() => { setPath(k); setStatus("idle"); setError(""); setMore(false); }}
+            className={`rounded-lg px-2 py-3 text-[15px] font-semibold transition-all ${path === k ? "bg-white text-accent shadow-sm" : "text-[#6b5b5f] hover:text-dark"}`}
           >
             {PATHS[k].tab}
           </button>
@@ -153,43 +158,49 @@ export default function EnquiryForm() {
       </div>
 
       {status === "sent" ? (
-        <p role="status" className="mt-6 rounded-lg bg-soft p-5 text-[15px] leading-relaxed text-dark">{p.done}</p>
+        <p role="status" className="mt-6 rounded-xl bg-[#fff5f6] p-5 text-[16px] leading-relaxed text-dark">{p.done}</p>
       ) : (
         // keyed by path so each one starts with empty fields
         <div key={path + role}>
-          <p className="mt-4 mb-3 text-[14px] text-warm-grey">{p.hint}</p>
-          <div className="grid sm:grid-cols-2 gap-3">
-            {p.fields.map((f) =>
+          <p className="mb-5 mt-5 text-[16px] text-[#6b5b5f]">{p.hint}</p>
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            {shown.map((f, i) =>
               f.type === "area" ? (
-                <textarea key={f.name} name={f.name} rows={3} maxLength={2000} placeholder={f.label} aria-label={f.label} className={`${field} sm:col-span-2 resize-none`} />
+                <textarea key={f.name} name={f.name} rows={4} maxLength={2000} placeholder={f.label} aria-label={f.label} className={`${field} resize-none sm:col-span-2`} />
               ) : f.type === "select" ? (
                 <select key={f.name} name={f.name} aria-label={f.label} defaultValue="" className={field}>
                   <option value="">{f.label}</option>
                   {f.options!.map((o) => <option key={o}>{o}</option>)}
                 </select>
               ) : (
-                <input key={f.name} name={f.name} defaultValue={f.name === "looking_for" ? role : undefined} type={f.type ?? "text"} required={f.need} maxLength={f.type === "tel" ? 40 : 200} placeholder={f.label} aria-label={f.label} className={field} />
+                <input key={f.name} name={f.name} defaultValue={f.name === "looking_for" ? role : undefined} type={f.type ?? "text"} required={f.need} maxLength={f.type === "tel" ? 40 : 200} placeholder={f.label} aria-label={f.label} className={`${field} ${f.name === "looking_for" || (p.primary === 5 && i === 4) ? "sm:col-span-2" : ""}`} />
               ),
             )}
           </div>
 
+          {!more && p.fields.length > p.primary && (
+            <button type="button" onClick={() => setMore(true)} className="mt-3 text-[14px] font-semibold text-accent underline underline-offset-4">
+              Add more details (optional)
+            </button>
+          )}
+
           {p.cv && (
-            <label className="mt-3 block rounded-lg bg-soft px-4 py-3 text-[13px] text-warm-grey">
+            <label className="mt-4 block rounded-xl border border-dashed border-[#e3c4ca] bg-[#fffafa] px-4 py-3 text-[14px] text-[#6b5b5f]">
               Upload your CV (PDF or Word, up to 5 MB)
-              <input name="cv" type="file" required accept=".pdf,.doc,.docx" className="mt-2 block w-full text-[13px] text-dark file:mr-3 file:rounded-full file:border-0 file:bg-accent file:px-4 file:py-1.5 file:font-bold file:text-white" />
+              <input name="cv" type="file" required accept=".pdf,.doc,.docx" className="mt-2 block w-full text-[13px] text-dark file:mr-3 file:rounded-full file:border-0 file:bg-accent file:px-4 file:py-1.5 file:font-semibold file:text-white" />
             </label>
           )}
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 
-          <label className="flex items-start gap-2.5 mt-4 text-[13px] text-warm-grey cursor-pointer">
-            <input type="checkbox" required className="mt-0.5 w-4 h-4 accent-accent rounded" />
+          <label className="mt-5 flex cursor-pointer items-start gap-3 text-[14px] text-[#6b5b5f]">
+            <input type="checkbox" required className="mt-0.5 h-4 w-4 rounded accent-accent" />
             I agree that Hireginie may store these details to respond to me.
           </label>
 
           <button
             type="submit"
             disabled={status === "sending"}
-            className="w-full mt-4 bg-accent text-white font-bold text-[14px] px-7 py-3 rounded-lg shadow-[0_10px_25px_rgba(185,55,67,0.3)] hover:-translate-y-0.5 transition-all disabled:opacity-60"
+            className="mt-6 w-full rounded-xl bg-accent px-7 py-4 text-[17px] font-semibold text-white transition-colors hover:bg-[#a52f3a] disabled:opacity-60"
           >
             {status === "sending" ? "Sending..." : p.button}
           </button>

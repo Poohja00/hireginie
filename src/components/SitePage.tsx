@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Domine } from "next/font/google";
 import Reveal from "@/components/Reveal";
 
@@ -13,12 +12,11 @@ export const CARD = "rounded-2xl border border-[#efe6e8] bg-white transition-all
 export const ICON = "grid h-12 w-12 place-items-center rounded-xl bg-[#fff1f3] text-accent [&_svg]:h-6 [&_svg]:w-6";
 
 export default function SitePage({
-  crumb,
   title,
   intro,
   children,
 }: {
-  crumb: string;
+  crumb?: string; // no longer shown, kept so existing pages still compile
   title?: React.ReactNode;
   intro?: string;
   children: React.ReactNode;
@@ -26,20 +24,18 @@ export default function SitePage({
   return (
     <div className={`site-page ${domine.variable} bg-white text-dark`}>
       {/* page header: same soft glow and centred title as the home page */}
-      <div className="relative overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[340px] bg-[radial-gradient(60%_70%_at_50%_0%,#fde8eb_0%,rgba(255,255,255,0)_70%)]" />
-        <div className="pw relative flex justify-center pt-10 text-[13px] text-[#8a7a7e]">
-          <span><Link href="/" className="hover:text-accent">Home</Link> / <b className="font-medium text-accent">{crumb}</b></span>
-        </div>
-        {title && (
+      {title && (
+        <div className="relative overflow-hidden">
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[340px] bg-[radial-gradient(60%_70%_at_50%_0%,#fde8eb_0%,rgba(255,255,255,0)_70%)]" />
+          <div aria-hidden className="pt-10" />
           <section className={`${wrap} relative pt-5 text-center`}>
             <Reveal>
               <h1 className="mx-auto max-w-[820px] text-[36px] font-semibold leading-[1.08] tracking-[-0.035em] lg:text-[52px]">{title}</h1>
               {intro && <p className="mx-auto mt-5 max-w-[620px] text-[17px] leading-[1.6] text-[#6b5b5f] lg:text-[18px]">{intro}</p>}
             </Reveal>
           </section>
-        )}
-      </div>
+        </div>
+      )}
       {children}
     </div>
   );

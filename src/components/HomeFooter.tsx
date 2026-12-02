@@ -1,10 +1,28 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { Facebook01Icon, InstagramIcon, Linkedin01Icon } from "@hugeicons/core-free-icons";
 import { LEGAL } from "@/data/legal";
 
-const SOCIAL = "grid h-[42px] w-[42px] place-items-center rounded-full bg-gradient-to-br from-[#cf4a5a] to-[#b93743] text-white shadow-[0_6px_16px_rgba(185,55,67,0.28)] transition-transform hover:-translate-y-0.5";
+const SOCIAL = "block h-[24px] w-[24px] overflow-hidden rounded-[10px] transition-transform hover:-translate-y-0.5";
+const RATE = "flex w-fit shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl border border-[#eadfe1] bg-white px-4 py-2 text-[14px] text-[#222] transition-colors hover:border-[#e8c7cc]";
+function Cap({ r }: { r: (typeof RATINGS)[number] }) {
+  return (
+    <a href={r.href} target="_blank" rel="noopener noreferrer" className={`hm-cap ${RATE}`}>
+      <span className="flex items-center gap-1.5">
+        <Image src={`/logo/brands/${r.n}.png`} alt="" width={18} height={18} className="h-[18px] w-[18px]" />
+        <b className="font-bold">{r.t}</b>
+        <b className="font-bold">{r.v}</b>
+        {r.star && <span className="text-[#f5b301]" aria-hidden>★</span>}
+      </span>
+      {r.l && <span className="text-[#8a7a7e]">{r.l}</span>}
+    </a>
+  );
+}
+// public numbers copied by hand on 2 Dec 2026, same as the Contact page
+const RATINGS = [
+  { n: "linkedin", t: "LinkedIn", v: "281k", l: "Followers", star: false, href: "https://www.linkedin.com/company/hireginie-pvt-ltd/" },
+  { n: "ambitionbox", t: "AmbitionBox", v: "4.8", l: "", star: true, href: "https://www.ambitionbox.com/overview/hireginie-talent-cloud-overview" },
+  { n: "glassdoor", t: "Glassdoor", v: "4.9", l: "", star: true, href: "https://www.glassdoor.co.in/Overview/Working-at-Hireginie-Talent-Cloud-EI_IE8635305.11,33.htm" },
+];
 const LINK = "transition-colors hover:text-[#b93743]";
 
 const COLS: { h: string; items: { t: string; href: string }[] }[] = [
@@ -35,16 +53,17 @@ export default function HomeFooter() {
           <p className="hm-foot-about max-w-[360px] text-[16px] leading-relaxed text-[#555]">
             Pan India IT and non-IT recruitment, run by a fully remote team.
           </p>
-          <div className="hm-foot-soc mt-6 flex gap-4">
-            <a href="#" aria-label="Facebook" className={SOCIAL}>
-              <HugeiconsIcon icon={Facebook01Icon} size="46%" />
+          <div className="hm-foot-soc mt-6 flex items-center gap-4">
+            <a href="https://www.facebook.com/Hireginietalentcloud/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className={SOCIAL}>
+              <Image src="/logo/brands/facebook.png" alt="" width={42} height={42} className="h-full w-full" />
             </a>
-            <a href="#" aria-label="LinkedIn" className={SOCIAL}>
-              <HugeiconsIcon icon={Linkedin01Icon} size="46%" />
+            <a href="https://www.instagram.com/hireginie_india/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={SOCIAL}>
+              <Image src="/logo/brands/instagram.png" alt="" width={42} height={42} className="h-full w-full" />
             </a>
-            <a href="#" aria-label="Instagram" className={SOCIAL}>
-              <HugeiconsIcon icon={InstagramIcon} size="46%" />
-            </a>
+            <Cap r={RATINGS[0]} />
+          </div>
+          <div className="hm-foot-rate mt-4 flex flex-wrap items-start gap-2">
+            {RATINGS.filter((r) => r.n !== "linkedin").map((r) => <Cap key={r.n} r={r} />)}
           </div>
         </div>
 
@@ -64,7 +83,8 @@ export default function HomeFooter() {
             <ul className="mt-4 space-y-2 text-[14px] text-[#222]">
               <li><a href="tel:+919415088702" className={LINK}>+91 9415088702</a></li>
               <li><a href="mailto:contactus@hireginie.com" className={LINK}>contactus@hireginie.com</a></li>
-              <li className="hm-foot-addr leading-snug">Fully remote,<br />serving all of India</li>
+              <li className="hm-foot-addr leading-snug"><a href="https://www.google.com/maps/place/WeWork/@12.8872455,77.5968355,19.56z/data=!4m6!3m5!1s0x3bae15480ec31b5b:0x2ee906dd2ca3768!8m2!3d12.8872251!4d77.5971658!16s%2Fg%2F11g4g131c7" target="_blank" rel="noopener noreferrer" className={LINK}>Wework, Opp: BPL Technologies,<br />Arekere, Bangalore</a></li>
+              <li className="leading-snug">Fully remote team,<br />serving all of India</li>
             </ul>
           </div>
         </div>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { AiSearch02Icon, SourceCodeSquareIcon } from "@hugeicons/core-free-icons";
 import { Domine } from "next/font/google";
@@ -70,9 +69,8 @@ export default function About() {
       <section className="relative overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-[radial-gradient(60%_70%_at_50%_0%,#fde8eb_0%,rgba(255,255,255,0)_70%)]" />
         <div className={`${wrap} relative pt-10 text-center`}>
-          <p className="text-[13px] text-[#8a7a7e]"><Link href="/" className="hover:text-[#b93743]">Home</Link> / <b className="font-medium text-[#b93743]">Company</b></p>
           <Reveal>
-            <h1 className="mx-auto mt-5 max-w-[820px] text-[36px] font-semibold leading-[1.08] tracking-[-0.035em] lg:text-[52px]">
+            <h1 className="mx-auto max-w-[820px] text-[36px] font-semibold leading-[1.08] tracking-[-0.035em] lg:text-[52px]">
               We help India hire people who stay and grow.
             </h1>
             <p className="mx-auto mt-5 max-w-[620px] text-[17px] leading-[1.6] text-[#6b5b5f] lg:text-[18px]">

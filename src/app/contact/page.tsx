@@ -1,145 +1,118 @@
 "use client";
 
+import { useState } from "react";
+import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import SitePage from "@/components/SitePage";
 import EnquiryForm from "@/components/EnquiryForm";
-
-const FEATURES = [
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <path d="M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 0 1-3.06-.48L3 21l1.6-4.2A7.93 7.93 0 0 1 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8Z" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-    bg: "bg-accent",
-    t: "Quick Responses",
-    d: "We reply within one working day",
-  },
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <path d="M7 22V11M2 13v7a2 2 0 0 0 2 2h12.5a2 2 0 0 0 2-1.6l1.4-7A2 2 0 0 0 18 11h-5l1-5a2 2 0 0 0-2-2.4L11 4l-4 7H2Z" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-    bg: "bg-slate",
-    t: "Expert Guidance",
-    d: "Get advice from our talent experts",
-  },
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="m9 12 2 2 4-4" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-    bg: "bg-dark",
-    t: "Confidential",
-    d: "Your information is always protected",
-  },
-];
+import LogoMarquee from "@/components/LogoMarquee";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Add01Icon, Call02Icon, Mail02Icon } from "@hugeicons/core-free-icons";
 
 const wrap = "pw";
 
+
+
+const FAQS = [
+  { h: "How quickly will I hear back?", p: "Every enquiry gets a reply within one working day, from someone on our team and not an automated message." },
+  { h: "What kind of roles do you hire for?", p: "IT and non-IT roles at every level, plus leadership and volume hiring. Tell us the role in the form and we will confirm how we can help." },
+  { h: "How can you help me hire?", p: "Through Talent Acquisition for permanent roles, Executive Search for leadership, Recruiter on Demand for a dedicated recruiter, and Employer of Record to hire in India without a local company." },
+  { h: "Is the information I share confidential?", p: "Yes. We store your details only to respond to you, and we never share a requirement or a CV without your permission." },
+  { h: "I am looking for a job. What should I do?", p: "Choose Find a job on the form, add your details and attach your CV. If your profile matches an opening, someone from our team will contact you." },
+  { h: "Can I join Hireginie?", p: "Yes. Choose Join Hireginie on the form and tell us the role you want. We also run a Recruiter Academy for people starting a remote career in recruitment." },
+];
+
+const COPY = {
+  hire: { eyebrow: "Talk to our experts today", a: "Make a hiring wish.", b: "Hireginie does the rest.", sub: "One step away from your perfect hire." },
+  job: { eyebrow: "Looking for a change?", a: "Drop your resume.", b: "We find your fit.", sub: "A real recruiter reads every profile and looks for roles that match your skills and goals." },
+  join: { eyebrow: "Build a career with us", a: "Life has changed?", b: "Your career can too.", sub: "Work should fit your life, not the other way around. Join our remote team or partner with us as a freelancer." },
+};
+
 export default function Contact() {
+  const [path, setPath] = useState<"hire" | "job" | "join">("hire");
+  const c = COPY[path];
   return (
     <SitePage crumb="Contact">
-      {/* Hero + form */}
-      <section className="relative overflow-hidden bg-white pb-0 pt-10 lg:pt-14">
-        <div className={`${wrap} relative grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] gap-10 items-start`}>
-          {/* Left */}
+      <section className="relative bg-white pb-4 pt-10 lg:pt-14">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(55%_60%_at_20%_30%,#fde8eb_0%,rgba(255,255,255,0)_70%)]" />
+        <div className={`${wrap} relative z-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14`}>
+          {/* Left: a clear promise, then proof */}
           <Reveal>
-            <h1 className="text-[13px] font-bold uppercase tracking-wide text-accent" style={{ fontFamily: "Satoshi, sans-serif" }}>
-              Hire With Us, Find a Job or Join Our Team
+            <p className="lg:pt-10 text-[14px] font-semibold uppercase tracking-[0.16em] text-accent">{c.eyebrow}</p>
+            <h1 className="mt-3 text-[38px] font-semibold leading-[1.06] tracking-[-0.04em] text-dark lg:text-[52px]">
+              {c.a}<br />
+              <span className="text-accent">{c.b}</span>
             </h1>
-            <p className="mt-4 text-[34px] font-semibold leading-[1.45] text-dark lg:text-[48px]" style={{ fontFamily: "var(--font-domine), Georgia, serif" }}>
-              Let&apos;s Build
-              <br />
-              What&apos;s Next, <span className="text-accent">Together.</span>
-            </p>
-            <p className="text-[#333] text-[18px] lg:text-[20px] leading-relaxed mt-6 max-w-[460px]">
-              Hiring, looking for a job, or want to work with us? Pick an option and
-              our team will get back to you.
-            </p>
+            <p className="mt-4 text-[18px] text-[#5a4a4d] lg:text-[20px]">{c.sub}</p>
+            {path === "hire" && (
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[16px] font-semibold text-accent">
+                <a href="/services" className="underline underline-offset-4">Explore our services</a>
+                <Link href="/#industries" className="underline underline-offset-4">Industries we serve</Link>
+              </div>
+            )}
+            {path === "join" && (
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[16px] font-semibold text-accent">
+                <a href="/programs#beyond-bias" className="underline underline-offset-4">Explore Beyond Bias</a>
+                <a href="/programs#accelerator" className="underline underline-offset-4">Explore Accelerator</a>
+                <a href="/contact?for=join&role=Freelance%20recruiter" className="underline underline-offset-4">Partner with us as a freelancer</a>
+              </div>
+            )}
 
-            <div className="flex flex-wrap gap-6 mt-14">
-              {FEATURES.map((f) => (
-                <div key={f.t} className="flex items-start gap-3 min-w-0">
-                  <div className={`w-[52px] h-[52px] rounded-full grid place-items-center shrink-0 ${f.bg}`}>
-                    {f.icon}
-                  </div>
-                  <div className="min-w-0">
-                    <b className="block text-dark text-[16px] mb-1 whitespace-nowrap">{f.t}</b>
-                    <p className="text-warm-grey text-[14px] leading-snug">{f.d}</p>
-                  </div>
-                </div>
+            {/* Public numbers copied by hand on 2 Dec 2026. Update when they change. */}
+            <div className="mt-8 flex flex-wrap gap-2 xl:flex-nowrap">
+              {[
+                { n: "LinkedIn", v: "281k", l: "Followers", href: "https://www.linkedin.com/company/hireginie-pvt-ltd/", star: "" },
+                { n: "AmbitionBox", v: "4.8 / 5", l: "", href: "https://www.ambitionbox.com/overview/hireginie-talent-cloud-overview", star: "text-[#f08a24]" },
+                { n: "Glassdoor", v: "4.9 / 5", l: "", href: "https://www.glassdoor.co.in/Overview/Working-at-Hireginie-Talent-Cloud-EI_IE8635305.11,33.htm", star: "text-[#0caa41]" },
+              ].map((r) => (
+                <a key={r.n} href={r.href} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-x-2 whitespace-nowrap rounded-full bg-[#f7f3f4] px-3.5 py-2.5 text-center text-[13px] font-medium leading-tight text-[#5a4a4d] transition-colors hover:bg-[#f2e9eb]">
+                  <b className="flex items-center gap-1.5 text-[14px] font-bold text-dark">
+                    
+                    {/* eslint-disable-next-line @next/next/no-img-element */ <img src={`/logo/brands/${r.n.toLowerCase()}.png`} alt="" width={18} height={18} className="h-[18px] w-[18px]" />}
+                    {r.n}
+                  </b>
+                  <span><b className="text-[15px] font-bold text-dark">{r.v}</b> {r.l}</span>
+                </a>
               ))}
             </div>
 
-            <a
-              href="https://www.google.com/maps/place/WeWork/@12.8872455,77.5968355,19.56z/data=!3m1!5s0x3bae152f1be5855d:0x7ff72c10d66be50!4m6!3m5!1s0x3bae15480ec31b5b:0x2ee906dd2ca3768!8m2!3d12.8872251!4d77.5971658!16s%2Fg%2F11g4g131c7!5m1!1e2?entry=ttu&g_ep=EgoyMDI2MDcxNS4wIKXMDSoASAFQAw%3D%3D"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative block rounded-3xl overflow-hidden h-[260px] border border-black/8 mt-8"
-            >
-              <iframe
-                title="Hireginie location"
-                src="https://www.google.com/maps?q=12.8872251,77.5971658&z=19&output=embed"
-                className="w-full h-full border-0 grayscale-[45%] contrast-[1.05] brightness-[1.1] saturate-[0.6] pointer-events-none"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                <div className="flex flex-col items-center -translate-y-6">
-                  <span className="w-9 h-9 rounded-full bg-accent grid place-items-center shadow-[0_4px_14px_rgba(185,55,67,0.5)] ring-4 ring-white">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                      <path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z" fill="white" />
-                      <circle cx="12" cy="10" r="2.5" fill="var(--color-accent)" />
-                    </svg>
-                  </span>
-                  <div className="mt-2 bg-white rounded-xl px-4 py-2.5 shadow-[0_10px_30px_rgba(20,19,26,0.14)] max-w-[220px] text-center">
-                    <b className="block text-dark text-[13px]">Hireginie Talent Cloud Pvt Ltd</b>
-                    <span className="text-warm-grey text-[11px] leading-snug">Wework, Opp: BPL Technologies, Arekere, Bangalore</span>
-                  </div>
-                </div>
+            <div className="mt-7">
+              <p className="text-[14px] font-semibold uppercase tracking-[0.16em] text-[#8a7a7e]">Or reach us directly</p>
+              <div className="mt-3 flex flex-wrap gap-2.5 text-[15px] font-semibold text-dark">
+                <a href="tel:+919415088702" className="flex items-center gap-2 rounded-full border border-[#efe6e8] px-4 py-2 hover:border-[#e8c7cc]"><span className="text-accent"><HugeiconsIcon icon={Call02Icon} size={20} /></span>+91 9415088702</a>
+                <a href="mailto:contactus@hireginie.com" className="flex items-center gap-2 rounded-full border border-[#efe6e8] px-4 py-2 hover:border-[#e8c7cc]"><span className="text-accent"><HugeiconsIcon icon={Mail02Icon} size={20} /></span>contactus@hireginie.com</a>
               </div>
-            </a>
+            </div>
           </Reveal>
 
-          {/* Right - form card */}
+          {/* Right: the form */}
           <Reveal delay={0.1}>
-            <EnquiryForm />
-
-            <div className="mt-8">
-              <h3 className="text-[26px] font-medium text-dark mb-6">Other Ways to Reach Us</h3>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-              <div className="flex items-center gap-3">
-                <span className="w-[46px] h-[46px] rounded-full bg-slate grid place-items-center shrink-0">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92Z" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-                <div>
-                  <b className="block text-dark text-[16px]">Call Us</b>
-                  <a href="tel:+919415088702" className="text-warm-grey text-sm hover:text-accent transition-colors">+91 9415088702</a>
-                </div>
-              </div>
-
-              <div className="hidden w-px self-stretch bg-black/10 sm:block" />
-
-              <div className="flex items-center gap-3">
-                <span className="w-[46px] h-[46px] rounded-full bg-slate grid place-items-center shrink-0">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <rect x="2" y="4" width="20" height="16" rx="2" stroke="white" strokeWidth="1.8" />
-                    <path d="m2 7 10 6 10-6" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-                <div>
-                  <b className="block text-dark text-[16px]">Email Us</b>
-                  <a href="mailto:contactus@hireginie.com" className="text-warm-grey text-sm hover:text-accent transition-colors">contactus@hireginie.com</a>
-                </div>
-              </div>
-            </div>
-            </div>
+            <EnquiryForm onPath={setPath} />
           </Reveal>
+        </div>
+      </section>
+
+      {/* Trusted by */}
+      <section className="bg-white pb-4 pt-10">
+        <p className="text-center text-[15px] font-medium text-[#8a7a7e]">Trusted by growing businesses across India</p>
+        <div className="mt-4"><LogoMarquee /></div>
+      </section>
+
+      {/* FAQ */}
+      <section className="bg-white pb-20 pt-12">
+        <div className={wrap}>
+          <h2 className="text-center text-[28px] font-semibold tracking-[-0.03em] text-dark lg:text-[34px]">Frequently asked questions</h2>
+          <div className="mx-auto mt-8 max-w-[820px] space-y-3">
+            {FAQS.map((f) => (
+              <details key={f.h} name="faq" className="group rounded-xl border border-[#efe6e8] bg-white px-6 open:border-[#e8c7cc] open:shadow-[0_12px_34px_rgba(120,30,50,0.08)]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[16px] font-semibold text-dark [&::-webkit-details-marker]:hidden">
+                  {f.h}
+                  <span className="shrink-0 text-accent transition-transform duration-300 group-open:rotate-45" aria-hidden><HugeiconsIcon icon={Add01Icon} size={20} /></span>
+                </summary>
+                <p className="pb-5 text-[15px] leading-relaxed text-[#4a3a3d]">{f.p}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     </SitePage>
