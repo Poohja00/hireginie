@@ -141,13 +141,12 @@ export function HomeSteps() {
 // Why Hireginie (stats, left) and client reviews (auto-sliding, right) in one section.
 export function HomeProof() {
   const [i, setI] = useState(0);
-  const [hold, setHold] = useState(false);
   const still = useReducedMotion();
   useEffect(() => {
-    if (hold || still) return;
+    if (still) return;
     const t = setInterval(() => setI((n) => (n + 1) % QUOTES.length), 6000);
     return () => clearInterval(t);
-  }, [hold, still]);
+  }, [still]);
   const q = QUOTES[i];
   return (
     <section className="hm-sec bg-white pb-20 pt-12">
@@ -168,7 +167,7 @@ export function HomeProof() {
               ))}
             </div>
           </div>
-          <div onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} className="grid overflow-hidden rounded-2xl border border-[#f2d3d8] bg-[#fff8f8] sm:grid-cols-[2fr_3fr]">
+          <div className="grid overflow-hidden rounded-2xl border border-[#f2d3d8] bg-[#fff8f8] sm:grid-cols-[2fr_3fr]">
             {/* TODO-CLEANUP: big initials panel until there is a real portrait of each person (swap for an image here) */}
             <motion.div key={`p-${q.n}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }} className="relative grid min-h-[200px] place-items-center bg-gradient-to-br from-[#fcd9df] to-[#fdecee] sm:min-h-[340px]" aria-hidden>
               <span style={hd} className="text-[72px] font-semibold text-[#b93743]/80">{q.n.split(" ").map((w) => w[0]).join("")}</span>
