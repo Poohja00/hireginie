@@ -145,7 +145,7 @@ export default function HomeLanding() {
               </motion.p>
               <motion.div variants={rise} custom={3} initial="hidden" animate="show" className="hm-btn-wrap mt-6 flex flex-wrap gap-3">
                 <Link href="/contact" className="hm-btn inline-block cursor-pointer rounded-lg bg-gradient-to-r from-[#c0344f] to-[#ee6a76] px-8 py-3.5 text-center text-[14px] font-semibold text-white shadow-[0_10px_30px_rgba(192,52,79,0.35)] transition-transform hover:-translate-y-0.5">Start Hiring</Link>
-                <Link href="/contact" className="hm-btn inline-block cursor-pointer rounded-lg border-[1.5px] border-[#b93743] bg-white/70 px-8 py-3.5 text-center text-[14px] font-semibold text-[#b93743] transition-colors hover:bg-[#b93743] hover:text-white">Partner with Us</Link>
+                <Link href="/contact?for=join" className="hm-btn inline-block cursor-pointer rounded-lg border-[1.5px] border-[#b93743] bg-white/70 px-8 py-3.5 text-center text-[14px] font-semibold text-[#b93743] transition-colors hover:bg-[#b93743] hover:text-white">Join Us</Link>
               </motion.div>
             </div>
             <motion.div className="hm-img" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.2 }}>
