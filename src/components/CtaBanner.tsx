@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Domine } from "next/font/google";
 import Reveal from "@/components/Reveal";
 
-const domine = Domine({ subsets: ["latin"], weight: ["500", "600"] });
+const domine = Domine({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
 // Closing banner on every page except Contact and Legal: a slim, colourful call to action with two doors, hire or join.
 export default function CtaBanner() {
