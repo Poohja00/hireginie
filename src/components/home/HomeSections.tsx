@@ -178,9 +178,9 @@ export function HomeProof() {
             </motion.div>
             <div className="flex flex-col p-6 lg:p-7">
               <div aria-live="polite" className="flex-1">
-                <motion.div key={q.n} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-                  <p className="text-[15px] leading-relaxed text-[#3d2a2e]">{q.q}</p>
-                  <div className="mt-4">
+                <motion.div key={q.n} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="flex h-full flex-col justify-between gap-5">
+                  <p className="text-[18px] leading-[1.6] text-[#3d2a2e]">{q.q}</p>
+                  <div className="border-t border-[#f2d3d8] pt-4">
                     <b className="block text-[16px] font-bold text-[#3b252a]">{q.n}</b>
                     <p className="text-[13px] text-[#5a4a4d]">{q.r}</p>
                   </div>
