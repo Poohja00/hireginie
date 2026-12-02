@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Domine } from "next/font/google";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight02Icon, Briefcase01Icon, Linkedin01Icon, Rocket01Icon, Shield01Icon, Target02Icon, UserGroupIcon, WorkflowSquare01Icon } from "@hugeicons/core-free-icons";
+import { ArrowRight02Icon, Briefcase01Icon, Linkedin01Icon, Rocket01Icon, Shield01Icon, Target02Icon, UserCheck01Icon, UserGroupIcon, WorkflowSquare01Icon } from "@hugeicons/core-free-icons";
 import CountUp from "@/components/CountUp";
 
 const domine = Domine({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -19,11 +19,12 @@ const CARD = "rounded-2xl bg-white shadow-[0_10px_40px_rgba(120,30,50,0.09)] rin
 const WRAP = "hm-wrap mx-auto max-w-[88rem] px-6 lg:px-0";
 
 const SERVICES = [
-  { t: "Executive|Search", d: "Confidential CXO and leadership hiring for critical roles", i: Target02Icon },
-  { t: "Talent|Acquisition", d: "Permanent hiring for IT and non-IT roles at every experience level", i: UserGroupIcon },
-  { t: "Recruiter on|Demand (RPO)", d: "Dedicated recruiters for your hiring plan, without fixed costs", i: WorkflowSquare01Icon },
-  { t: "Employer of|Record", d: "Hire and pay people in India without setting up a local company", i: Briefcase01Icon },
-  { t: "POSH|Compliance", d: "Building compliant, safe, and inclusive workplaces", i: Shield01Icon },
+  { t: "Executive Search", d: "Confidential CXO and leadership hiring for critical roles.", i: Target02Icon },
+  { t: "Talent Acquisition", d: "Permanent hiring for IT and non-IT roles at every level.", i: UserGroupIcon },
+  { t: "Recruiter on Demand", d: "Dedicated recruiters for your hiring plan, without fixed costs.", i: WorkflowSquare01Icon },
+  { t: "Employer of Record", d: "Hire and pay people in India without a local company.", i: Briefcase01Icon },
+  { t: "Reference Check", d: "Honest, confidential feedback before key hires.", i: UserCheck01Icon },
+  { t: "POSH Compliance", d: "Building compliant, safe and inclusive workplaces.", i: Shield01Icon },
 ];
 
 const STEPS = [
@@ -71,20 +72,21 @@ const rise = (i: number) => ({
 
 export function HomeServices() {
   return (
-    <section className="hm-sec hm-how bg-white pb-12 pt-12">
+    <section className="hm-sec bg-white pb-12 pt-12">
       <div className={WRAP}>
-        <h2 style={hd} className={TITLE}>Recruitment Services for IT and Non-IT Roles</h2>
-        <p className={SUB}>Executive search, permanent hiring, recruiters on demand and employer of record, handled by one team.</p>
-        <div className="hm-svc-row mt-12 grid gap-5 sm:grid-cols-2">
+        <p className="text-center text-[13px] font-medium uppercase tracking-[0.14em] text-[#b93743]">What we do</p>
+        <h2 style={hd} className={`${TITLE} mt-3`}>One team for every kind of hire</h2>
+        <p className={SUB}>Pick a service, or tell us the role and we will suggest the right way to hire it.</p>
+        <div className="hm-pad mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
-            <motion.div key={s.t} {...rise(i)} className="hm-svc-item">
-              <Link href="/services" className={`hm-svc group flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_44px_rgba(179,32,63,0.18)] ${CARD}`}>
-                <div className="flex items-start justify-between gap-3">
-                  <span className="grid h-12 w-12 place-items-center rounded-full bg-[#fceced] text-[#b93743]" aria-hidden><HugeiconsIcon icon={s.i} size={26} /></span>
-                  <span style={{ color: RED }} className="shrink-0 transition-transform duration-300 group-hover:translate-x-1" aria-hidden><HugeiconsIcon icon={ArrowRight02Icon} size={20} /></span>
-                </div>
-                <h3 style={hd} className="mt-4 text-[18px] font-semibold leading-snug text-[#3b252a]">{s.t.split("|").map((l, k) => (k ? <span key={l}><br />{l}</span> : l))}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-[#4a3a3d]">{s.d}</p>
+            <motion.div key={s.t} {...rise(i)}>
+              <Link href="/services" className="group block h-full rounded-2xl border border-[#efe6e8] bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#e8c7cc] hover:shadow-[0_24px_50px_-30px_rgba(120,30,50,0.35)]">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#fff1f3] text-[#b93743]" aria-hidden><HugeiconsIcon icon={s.i} size={22} /></span>
+                <h3 style={hd} className="mt-5 flex items-center justify-between text-[19px] font-semibold tracking-[-0.01em] text-[#3b252a]">
+                  {s.t}
+                  <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="text-[#b93743] opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#6b5b5f]">{s.d}</p>
               </Link>
             </motion.div>
           ))}
