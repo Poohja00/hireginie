@@ -138,14 +138,14 @@ export default function HomeLanding() {
             <div className="hm-hero-text">
               <motion.h1 variants={rise} custom={0} initial="hidden" animate="show" className="hm-tag text-[14px] font-semibold text-[#3b252a]">IT and Non-IT Recruitment for Growing Teams</motion.h1>
               <motion.p style={hd} variants={rise} custom={1} initial="hidden" animate="show" className="hm-h1 mt-0 text-[40px] font-semibold leading-[1.3] text-[#3b252a]">
-                Your Next Great Hire{" "}<br className="hidden lg:block" />Starts Here.
+                Your Next Great Hire{" "}<br className="hidden lg:block" /><span className="text-[#b93743]">Starts Here.</span>
               </motion.p>
               <motion.p variants={rise} custom={2} initial="hidden" animate="show" className="hm-p mt-6 text-[15px] leading-relaxed text-[#3b252a]">
                 We help startups and enterprises across India hire for IT, non-IT, leadership and volume roles, with recruiters who know your industry.
               </motion.p>
               <motion.div variants={rise} custom={3} initial="hidden" animate="show" className="hm-btn-wrap mt-6 flex flex-wrap gap-3">
                 <Link href="/contact" className="hm-btn inline-block cursor-pointer rounded-lg bg-gradient-to-r from-[#c0344f] to-[#ee6a76] px-8 py-3.5 text-center text-[14px] font-semibold text-white shadow-[0_10px_30px_rgba(192,52,79,0.35)] transition-transform hover:-translate-y-0.5">Start Hiring</Link>
-                <Link href="/contact?for=job" className="hm-btn inline-block cursor-pointer rounded-lg border-[1.5px] border-[#b93743] bg-white/70 px-8 py-3.5 text-center text-[14px] font-semibold text-[#b93743] transition-colors hover:bg-[#b93743] hover:text-white">Find a Job</Link>
+                <Link href="/contact" className="hm-btn inline-block cursor-pointer rounded-lg border-[1.5px] border-[#b93743] bg-white/70 px-8 py-3.5 text-center text-[14px] font-semibold text-[#b93743] transition-colors hover:bg-[#b93743] hover:text-white">Partner with Us</Link>
               </motion.div>
             </div>
             <motion.div className="hm-img" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.2 }}>

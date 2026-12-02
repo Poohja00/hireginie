@@ -94,9 +94,9 @@ h1, h2, h3, h4 { letter-spacing: -0.025em; color: #2a1d21; }
   .hm-hero-in { display: block !important; padding: 0 !important; position: relative; width: var(--w); height: 100%; margin: 0 auto; }
   .hm-hero-text { display: contents; }
   .hm-tag { position: absolute; left: calc(56 * var(--u)); top: calc(120 * var(--u)); font-size: calc(16 * var(--u)) !important; line-height: calc(24 * var(--u)) !important; }
-  .hm-h1 { position: absolute; left: calc(56 * var(--u)); top: calc(158 * var(--u)); font-size: calc(42 * var(--u)) !important; line-height: calc(58 * var(--u)) !important; margin: 0 !important; white-space: nowrap; }
-  .hm-p { position: absolute; left: calc(56 * var(--u)); top: calc(308 * var(--u)); width: calc(450 * var(--u)); font-size: calc(16 * var(--u)) !important; line-height: calc(25 * var(--u)) !important; margin: 0 !important; }
-  .hm-btn-wrap { position: absolute; left: calc(56 * var(--u)); top: calc(408 * var(--u)); margin: 0 !important; gap: calc(14 * var(--u)) !important; }
+  .hm-h1 { position: absolute; left: calc(56 * var(--u)); top: calc(156 * var(--u)); font-size: calc(44 * var(--u)) !important; line-height: calc(54 * var(--u)) !important; margin: 0 !important; white-space: nowrap; }
+  .hm-p { position: absolute; left: calc(56 * var(--u)); top: calc(288 * var(--u)); width: calc(450 * var(--u)); font-size: calc(16 * var(--u)) !important; line-height: calc(25 * var(--u)) !important; margin: 0 !important; }
+  .hm-btn-wrap { position: absolute; left: calc(56 * var(--u)); top: calc(392 * var(--u)); margin: 0 !important; gap: calc(14 * var(--u)) !important; }
   .hm-btn { width: calc(180 * var(--u)); height: calc(44 * var(--u)); border-radius: calc(7 * var(--u)) !important; font-size: calc(13.5 * var(--u)) !important; line-height: calc(41 * var(--u)) !important; padding: 0 !important; }
   .hm-img { position: absolute; right: calc(56 * var(--u)); top: calc(96 * var(--u)); width: min(calc(640 * var(--u)), calc(100% - calc(560 * var(--u)))); height: calc(450 * var(--u)); }
   .hm-img img { width: 100% !important; height: 100% !important; max-height: none !important; }
