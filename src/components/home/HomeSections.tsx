@@ -177,14 +177,17 @@ export function HomeProof() {
               <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#b93743]/15 to-transparent px-3 pb-3 pt-8 text-[12px] font-medium text-[#7a2a33]">{q.r.split("-").pop()?.trim()}</span>
             </motion.div>
             <div className="flex flex-col p-6 lg:p-7">
-              <div aria-live="polite" className="flex-1">
-                <motion.div key={q.n} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="flex h-full flex-col justify-between gap-5">
-                  <p className="text-[18px] leading-[1.6] text-[#3d2a2e]">{q.q}</p>
-                  <div className="border-t border-[#f2d3d8] pt-4">
-                    <b className="block text-[16px] font-bold text-[#3b252a]">{q.n}</b>
-                    <p className="text-[13px] text-[#5a4a4d]">{q.r}</p>
+              {/* every review sits in the same cell, so the box is as tall as the longest one and never jumps */}
+              <div className="grid flex-1">
+                {QUOTES.map((x) => (
+                  <div key={x.n} aria-hidden={x.n !== q.n} className={`col-start-1 row-start-1 flex flex-col justify-between gap-5 transition-opacity duration-500 ${x.n === q.n ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+                    <p className="text-[18px] leading-[1.6] text-[#3d2a2e]">{x.q}</p>
+                    <div className="border-t border-[#f2d3d8] pt-4">
+                      <b className="block text-[16px] font-bold text-[#3b252a]">{x.n}</b>
+                      <p className="text-[13px] text-[#5a4a4d]">{x.r}</p>
+                    </div>
                   </div>
-                </motion.div>
+                ))}
               </div>
               <div className="mt-4 flex gap-2">
                 {QUOTES.map((x, k) => (
