@@ -181,7 +181,7 @@ export function HomeProof() {
               <div className="grid flex-1">
                 {QUOTES.map((x) => (
                   <div key={x.n} aria-hidden={x.n !== q.n} className={`col-start-1 row-start-1 flex flex-col justify-between gap-5 transition-opacity duration-500 ${x.n === q.n ? "opacity-100" : "pointer-events-none opacity-0"}`}>
-                    <p className="text-[18px] italic leading-[1.6] text-[#3d2a2e]">&ldquo;{x.q}&rdquo;</p>
+                    <p className="text-[16px] italic leading-[1.6] text-[#3d2a2e]">&ldquo;{x.q}&rdquo;</p>
                     <div className="border-t border-[#f2d3d8] pt-4">
                       <b className="block text-[17px] font-bold text-[#3b252a]">{x.n}</b>
                       <p className="text-[14px] text-[#5a4a4d]">{x.r}</p>
