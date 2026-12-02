@@ -145,7 +145,7 @@ export function HomeProof() {
   const still = useReducedMotion();
   useEffect(() => {
     if (still) return;
-    const t = setInterval(() => setI((n) => (n + 1) % QUOTES.length), 5000);
+    const t = setInterval(() => setI((n) => (n + 1) % QUOTES.length), 3000);
     return () => clearInterval(t);
   }, [still]);
   const q = QUOTES[i];
