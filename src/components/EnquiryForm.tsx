@@ -63,7 +63,7 @@ const PATHS = {
       NAME,
       EMAIL,
       PHONE,
-      { name: "looking_for", label: "Role you want here", need: true },
+      { name: "looking_for", label: "Choose a mode", type: "select", need: true, options: ["Beyond Bias Program", "Accelerator Program", "Freelance recruiter"] },
       { name: "current", label: "Current role" },
       { name: "experience", label: "Years of experience" },
       { name: "city", label: "Preferred city" },
@@ -168,9 +168,10 @@ export default function EnquiryForm({ onPath }: { onPath?: (p: "hire" | "job" | 
               f.type === "area" ? (
                 <textarea key={f.name} name={f.name} rows={4} maxLength={2000} placeholder={f.label} aria-label={f.label} className={`${field} resize-none sm:col-span-2`} />
               ) : f.type === "select" ? (
-                <select key={f.name} name={f.name} aria-label={f.label} defaultValue="" className={field}>
+                <select key={f.name} name={f.name} aria-label={f.label} required={f.need} defaultValue={f.name === "looking_for" ? role : ""} className={`${field} [&:has(option[value='']:checked)]:text-[#8a7a7e] [&>option]:text-dark ${f.name === "looking_for" ? "sm:col-span-2" : ""}`}>
                   <option value="">{f.label}</option>
                   {f.options!.map((o) => <option key={o}>{o}</option>)}
+                  {f.name === "looking_for" && role && !f.options!.includes(role) && <option>{role}</option>}
                 </select>
               ) : (
                 <input key={f.name} name={f.name} defaultValue={f.name === "looking_for" ? role : undefined} type={f.type ?? "text"} required={f.need} maxLength={f.type === "tel" ? 40 : 200} placeholder={f.label} aria-label={f.label} className={`${field} ${f.name === "looking_for" || (p.primary === 5 && i === 4) ? "sm:col-span-2" : ""}`} />

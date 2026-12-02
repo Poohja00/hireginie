@@ -11,8 +11,10 @@ type Program = {
   id: "beyond-bias" | "accelerator";
   tab: string;
   name: string;
-  line: string;
-  stats: { v: string; l: string }[];
+  title: string;
+  body: string;
+  chips: string[];
+  tag: string;
   who: string[];
   steps: { when: string; t: string; d: string }[];
   extras: { h: string; list: string[] }[];
@@ -24,13 +26,10 @@ const PROGRAMS: Program[] = [
     id: "beyond-bias",
     tab: "Beyond Bias",
     name: "Beyond Bias Program",
-    line: "Free recruitment training and certification, followed by remote work as a Hireginie Talent Partner.",
-    stats: [
-      { v: "3 months", l: "Virtual classroom training" },
-      { v: "Free", l: "Training and certification" },
-      { v: "Work from home", l: "Flexible hours" },
-      { v: "60%", l: "Revenue share as Talent Partner" },
-    ],
+    title: "Your potential has no expiry date.",
+    body: "Rediscover your professional side through free remote recruitment training and explore working as a Talent Partner.",
+    chips: ["Free remote training", "Certification", "Work from home pathway", "Flexible hours", "Revenue share partnership"],
+    tag: "A fresh start, with room for life.",
     who: ["Homemakers", "Women returning after a long career break", "Freshers", "Specially abled people"],
     steps: [
       { when: "Months 1 to 3", t: "Virtual classroom training", d: "Comprehensive recruitment training and practice sessions with industry experts." },
@@ -38,7 +37,7 @@ const PROGRAMS: Program[] = [
       { when: "After certification", t: "Elite Talent Partner", d: "Work with us from home on a 60% revenue sharing model, with the recruitment tools provided." },
     ],
     extras: [
-      { h: "Earn while you learn", list: ["15% payout on successful closures you collaborate on during training", "30% payout on closures you handle end to end during training"] },
+      { h: "Earn while you learn", list: ["15% payout on successful closures you collaborate on during training", "30% payout on closures you handle end to end during training", "After training, 60% on every closure you handle end to end"] },
       { h: "How you work", list: ["Fully from home", "Flexible hours that fit around your life", "You bring your skills, we provide training and tools"] },
     ],
     cta: "Apply for Beyond Bias",
@@ -47,13 +46,10 @@ const PROGRAMS: Program[] = [
     id: "accelerator",
     tab: "Accelerator",
     name: "Accelerator Program",
-    line: "A six month remote internship in talent acquisition and HR, with a full time job offer for those who meet the targets.",
-    stats: [
-      { v: "6 months", l: "Remote internship" },
-      { v: "Work from home", l: "Fully remote program" },
-      { v: "Mentor", l: "With you throughout" },
-      { v: "Full time", l: "Remote job on meeting targets" },
-    ],
+    title: "Turn curiosity into a career.",
+    body: "Learn recruitment through practical experience, work with a mentor and explore a path towards full-time remote employment.",
+    chips: ["Remote internship", "Mentor guidance", "Practical experience", "Certification", "Conditional employment pathway"],
+    tag: "Learn by doing. Grow through experience.",
     who: ["People who want a full time career in talent acquisition", "Those ready to commit six days a week"],
     steps: [
       { when: "Month 1", t: "Virtual classroom training", d: "The skills and knowledge needed for recruitment and HR work, including technical, communication and soft skills." },
@@ -62,29 +58,15 @@ const PROGRAMS: Program[] = [
       { when: "After month 6", t: "Full time remote job", d: "For those who meet the billing targets, with a fixed salary and incentives, subject to statutory deductions." },
     ],
     extras: [
-      { h: "Support", list: ["A mentor for the whole program", "Regular performance reviews"] },
-      {
-        h: "What we expect",
-        list: [
-          "Full time, six days a week, with Sundays and company holidays off",
-          "Daily attendance, with the stipend adjusted to attendance",
-          "Our code of conduct. Poor performance or misconduct can end the internship, with 7 days notice for performance",
-          "The certificate is given only to those who complete all six months",
-        ],
-      },
+      { h: "Support along the way", list: ["A mentor with you for the whole program", "Regular performance reviews to keep you growing", "A certificate when you complete all six months"] },
+      { h: "Your rhythm", list: ["Full time, six days a week, with Sundays and company holidays off", "Daily attendance, so you build real momentum", "Live recruitment mandates from the first practical weeks"] },
     ],
     cta: "Apply for Accelerator",
   },
 ];
 
-const QUIZ: { q: string; o: { t: string; id: Program["id"] }[] }[] = [
-  { q: "How much time can you give?", o: [{ t: "Flexible hours around my life", id: "beyond-bias" }, { t: "Full time, six days a week", id: "accelerator" }] },
-  { q: "What are you looking for?", o: [{ t: "Learn first, then work as a partner", id: "beyond-bias" }, { t: "A full time remote career", id: "accelerator" }] },
-];
-
 export default function ProgramTabs() {
   const [which, setWhich] = useState<Program["id"]>("beyond-bias");
-  const [ans, setAns] = useState<(Program["id"] | null)[]>([null, null]);
 
   // links from other pages use #beyond-bias and #accelerator
   useEffect(() => {
@@ -112,23 +94,22 @@ export default function ProgramTabs() {
         </div>
 
         <div key={p.id} className="mt-10">
-          <h2 className="text-center text-[28px] font-semibold leading-[1.3] lg:text-[36px]">{p.name}</h2>
-          <p className="mx-auto mt-3 max-w-[720px] text-center text-[17px] leading-[1.6] text-[#5a4a4d] lg:text-[19px]">{p.line}</p>
-
-          {/* key facts strip */}
-          <dl className="mx-auto mt-9 grid max-w-[980px] grid-cols-2 divide-[#efe6e8] rounded-2xl border border-[#efe6e8] bg-[#fffafa] lg:grid-cols-4 lg:divide-x">
-            {p.stats.map((s) => (
-              <div key={s.l} className="px-5 py-5 text-center">
-                <dt className="text-[22px] font-semibold text-accent lg:text-[26px]" style={{ fontFamily: "var(--font-domine), Georgia, serif" }}>{s.v}</dt>
-                <dd className="mt-1 text-[13px] leading-snug text-[#6b5b5f] lg:text-[14px]">{s.l}</dd>
-              </div>
+          <p className="text-center text-[13px] font-semibold uppercase tracking-[0.14em] text-accent">{p.name}</p>
+          <h2 className="mt-2 text-center text-[28px] font-semibold leading-[1.25] lg:text-[38px]">{p.title}</h2>
+          <p className="mx-auto mt-3 max-w-[720px] text-center text-[17px] leading-[1.6] text-[#5a4a4d] lg:text-[19px]">{p.body}</p>
+          <ul className="mx-auto mt-6 flex flex-wrap justify-center gap-2 lg:flex-nowrap">
+            {p.chips.map((c) => (
+              <li key={c} className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#fceced] px-3.5 py-2 text-[14px] font-semibold text-accent">
+                <HugeiconsIcon icon={Tick02Icon} size={16} strokeWidth={2.6} />{c}
+              </li>
             ))}
-          </dl>
+          </ul>
+          <p className="mt-5 text-center text-[17px] italic text-[#6b5b5f]" style={{ fontFamily: "var(--font-domine), Georgia, serif" }}>{p.tag}</p>
 
           <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-12">
             {/* left: syllabus */}
             <div>
-              <h3 className="text-[22px] font-semibold lg:text-[26px]">Your journey, step by step</h3>
+              <h3 id="program-journey" className="scroll-mt-[100px] text-[22px] font-semibold lg:text-[26px]">Your journey, step by step</h3>
               <ol className="mt-5 space-y-3">
                 {p.steps.map((s, i) => (
                   <li key={s.t}>
@@ -165,7 +146,7 @@ export default function ProgramTabs() {
             </div>
 
             {/* right: who + apply, stays in view while reading */}
-            <aside className="lg:sticky lg:top-[100px] lg:self-start">
+            <aside className="lg:sticky lg:top-[100px] lg:mt-[59px] lg:self-start">
               <div className="rounded-2xl border border-[#efe6e8] bg-white p-6 shadow-[0_24px_50px_-34px_rgba(120,30,50,0.35)]">
                 <h3 className="text-[19px] font-semibold">Who can join</h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
@@ -180,32 +161,6 @@ export default function ProgramTabs() {
           </div>
         </div>
 
-        {/* which one is for me, kept low so the first screen stays on the programs */}
-        <div className="mx-auto mt-16 max-w-[760px] rounded-2xl border border-[#efe6e8] bg-[#fffafa] p-6">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent">Not sure which one? Two quick questions</p>
-          {QUIZ.map((q, qi) => (
-            <div key={q.q} className="mt-4">
-              <p className="text-[16px] font-semibold text-dark">{q.q}</p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {q.o.map((o) => (
-                  <button key={o.t} onClick={() => setAns((a) => a.map((v, i) => (i === qi ? o.id : v)))} className={`rounded-full border px-4 py-2 text-[14px] font-medium transition-colors ${ans[qi] === o.id ? "border-accent bg-accent text-white" : "border-[#e8c7cc] bg-white text-[#5a4a4d] hover:border-accent"}`}>{o.t}</button>
-                ))}
-              </div>
-            </div>
-          ))}
-          {ans.every(Boolean) && (
-            <div className="mt-5 flex flex-wrap items-center gap-3 rounded-xl bg-white px-4 py-3 ring-1 ring-[#efe6e8]">
-              {ans[0] === ans[1] ? (
-                <>
-                  <p className="text-[15px] text-dark"><b>{PROGRAMS.find((x) => x.id === ans[0])!.tab}</b> looks like your fit.</p>
-                  <button onClick={() => { setWhich(ans[0]!); document.getElementById("programs-tabs")?.scrollIntoView({ behavior: "smooth" }); }} className="rounded-lg bg-accent px-4 py-2 text-[14px] font-bold text-white">Show me</button>
-                </>
-              ) : (
-                <p className="text-[15px] text-dark">Either could work for you. Compare both above, or talk to us and we will help you choose.</p>
-              )}
-            </div>
-          )}
-        </div>
       </div>
     </section>
   );
