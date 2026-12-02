@@ -77,7 +77,7 @@ export function HomeServices() {
     <section className="hm-sec bg-white pb-12 pt-12">
       <div className={WRAP}>
         <p className="text-center text-[13px] font-medium uppercase tracking-[0.14em] text-[#b93743]">What we do</p>
-        <h2 style={hd} className={`${TITLE} mt-3`}>One team for every kind of hire</h2>
+        <h2 style={{ ...hd, color: "#2f3236" }} className={`${TITLE} mt-3`}>One team for every kind of hire</h2>
         <p className={SUB}>Pick a service, or tell us the role and we will suggest the right way to hire it.</p>
         <div className="hm-pad mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
@@ -107,7 +107,7 @@ export function HomeSteps() {
   return (
     <section className="hm-sec bg-white pb-12 pt-12">
       <div className={WRAP}>
-        <h2 style={hd} className={TITLE}>How It Works</h2>
+        <h2 style={{ ...hd, color: "#2f3236" }} className={TITLE}>How It Works</h2>
         <p className={SUB}>From your first call to their first day, in four steps.</p>
         <ol ref={ref} className="relative mx-auto mt-12 grid max-w-[1000px] gap-8 md:grid-cols-4 md:gap-6">
           {/* line behind the circles, grey track with a crimson fill */}
@@ -154,7 +154,7 @@ export function HomeProof() {
       <div className={WRAP}>
         <div className="mx-auto grid max-w-[1200px] gap-10 px-6 lg:grid-cols-2 lg:gap-14 lg:px-8">
           <div className="flex flex-col">
-            <h2 style={hd} className="text-[clamp(22px,2.1vw,28px)] font-semibold leading-tight text-[#3b252a]">Why Companies Choose Hireginie</h2>
+            <h2 style={{ ...hd, color: "#2f3236" }} className="text-[clamp(22px,2.1vw,28px)] font-semibold leading-tight text-[#3b252a]">Why Companies Choose Hireginie</h2>
             <p className="mt-2 text-[17px] text-[#5a4a4d]">Domain recruiters, working remotely across India.</p>
             <div className="mt-5 flex flex-1 flex-col divide-y divide-[#f0e3e5] rounded-2xl border border-[#f0e3e5]">
               {PROOF.map((x, k) => (
@@ -169,7 +169,7 @@ export function HomeProof() {
             </div>
           </div>
           <div className="flex flex-col">
-          <h2 style={hd} className="text-[clamp(22px,2.1vw,28px)] font-semibold leading-tight text-[#3b252a]">What Our Clients Say</h2>
+          <h2 style={{ ...hd, color: "#2f3236" }} className="text-[clamp(22px,2.1vw,28px)] font-semibold leading-tight text-[#3b252a]">What Our Clients Say</h2>
           <p className="mt-2 text-[17px] text-[#5a4a4d]">Hiring leaders on working with Hireginie.</p>
           <div className="mt-5 grid flex-1 overflow-hidden rounded-2xl border border-[#f2d3d8] bg-[#fff8f8]">
             <div className="flex flex-col p-6 lg:p-7">
@@ -213,7 +213,7 @@ export function HomePrograms() {
   return (
     <section className="hm-sec hm-prog bg-white pb-12 pt-12">
       <div className={WRAP}>
-        <h2 style={hd} className={TITLE}>Hireginie Recruiter Academy</h2>
+        <h2 style={{ ...hd, color: "#2f3236" }} className={TITLE}>Hireginie Recruiter Academy</h2>
         <p className={SUB}>Remote careers in recruitment for women returning to work, homemakers, freshers and specially abled people.</p>
         <div className="hm-prog-grid mx-auto mt-12 grid max-w-[1100px] gap-6 lg:grid-cols-2">
           {PROGRAMS.map((p, i) => (

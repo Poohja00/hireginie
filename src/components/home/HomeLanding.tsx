@@ -173,8 +173,8 @@ export default function HomeLanding() {
 
       {/* Trusted by */}
       <section className="hm-trusted bg-[#fffafa] pb-12 pt-20">
-        <h2 style={hd} className="hm-h2 text-center text-[clamp(26px,3vw,36px)] font-semibold">Trusted by Growing Businesses Across India</h2>
-        <div className="marquee marquee-mask mt-10 overflow-hidden">
+        <h2 style={{ ...hd, color: "#8a7a7e" }} className="text-center text-[clamp(16px,1.6vw,19px)] font-medium">Trusted by growing businesses across India</h2>
+        <div className="marquee marquee-mask mt-8 overflow-hidden">
           <div className="animate-marquee flex w-max">
             {[...LOGOS, ...LOGOS].map((f, i) => (
               <div key={i} className="flex h-[72px] shrink-0 items-center px-8">
@@ -194,7 +194,7 @@ export default function HomeLanding() {
       <section id="industries" className="hm-sec hm-ind bg-[#fbf9f9] pb-12 pt-12">
         <div className="hm-wrap mx-auto max-w-[88rem] px-6 text-center pb-14 lg:px-0">
           <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#b93743]">Industries</p>
-          <h2 style={hd} className="hm-h2 mt-3 text-[clamp(26px,3vw,36px)] font-semibold">Where we hire</h2>
+          <h2 style={{ ...hd, color: "#2f3236" }} className="hm-h2 mt-3 text-[clamp(26px,3vw,36px)] font-semibold">Where we hire</h2>
           <p className="hm-sub mt-3 text-[17px] text-[#5a4a4d]">24 industries, from fintech and BFSI to D2C, FMCG and manufacturing.</p>
           <div className="hm-pad mx-auto mt-10 flex flex-wrap justify-center gap-2.5">
             {INDUSTRIES.map((x, k) => (

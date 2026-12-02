@@ -1,23 +1,29 @@
 import Link from "next/link";
+import { Domine } from "next/font/google";
 import Reveal from "@/components/Reveal";
 
-// Closing box on every page: type the role and the hiring form opens with it filled in.
+const domine = Domine({ subsets: ["latin"], weight: ["500", "600"] });
+
+// Closing banner on every page except Contact and Legal: a slim, colourful call to action with two doors, hire or join.
 export default function CtaBanner() {
   return (
-    <section className="bg-white px-5 pb-14 pt-2 lg:px-8">
+    <section id="cta-banner" className="bg-white px-5 pb-14 pt-2 lg:px-8">
       <Reveal>
-        <div className="mx-auto flex max-w-[1136px] flex-col gap-5 rounded-2xl border border-[#f2d3d8] bg-[#fff5f6] px-6 py-7 lg:flex-row lg:items-center lg:justify-between lg:px-9">
-          <div className="text-center lg:text-left">
-            <h2 className="text-[22px] font-semibold leading-snug tracking-[-0.02em]">Tell us the role. We reply in a day.</h2>
-            <p className="mt-1 text-[14px] text-[#5a484d]">
-              Looking for a job? <Link href="/contact?for=job" className="font-medium text-[#a52f3a] underline underline-offset-4">Send us your CV</Link>
+        <div className="mx-auto flex max-w-[1136px] flex-col gap-4 rounded-[22px] bg-[#b93743] bg-[radial-gradient(50%_160%_at_92%_0%,rgba(255,170,150,0.30)_0%,transparent_60%),linear-gradient(120deg,#b93743,#c4414d)] px-6 py-4 text-center lg:flex-row lg:items-center lg:justify-between lg:px-10 lg:py-5 lg:text-left">
+          <div>
+            <h2 style={{ fontFamily: domine.style.fontFamily, color: "#fff" }} className="text-[26px] font-medium leading-snug text-white lg:text-[36px]">
+              Great teams aren&apos;t found. <span className="text-[#ffe3b8]">They&apos;re built.</span>
+            </h2>
+            <p className="mt-1 text-[16px] text-[#fde3e7] lg:text-[19px]">Your next great hire is one message away.</p>
+          </div>
+          <div className="flex w-fit flex-col items-stretch gap-2">
+            <Link href="/contact?for=hire" className="inline-flex h-[52px] w-full items-center justify-center rounded-xl bg-white px-10 text-[18px] font-semibold text-[#b93743] shadow-[0_8px_18px_-8px_rgba(0,0,0,0.35)] transition-colors hover:bg-[#ffe9ed]">Start hiring</Link>
+            <p className="whitespace-nowrap text-center text-[10.5px] text-[#fde3e7]">
+              Looking for a job? <Link href="/contact?for=job" className="font-medium text-white underline underline-offset-4">Send us your CV</Link>
+              <span className="mx-2 text-[#e8a0aa]">|</span>
+              Want to work with us? <Link href="/contact?for=join" className="font-medium text-white underline underline-offset-4">Join Hireginie</Link>
             </p>
           </div>
-          <form action="/contact" className="flex w-full flex-col gap-2 sm:flex-row lg:max-w-[480px]">
-            <input type="hidden" name="for" value="hire" />
-            <input name="role" maxLength={200} aria-label="Role you want to fill" placeholder="Which role are you hiring for?" className="min-w-0 flex-1 rounded-xl border border-[#e3c4ca] bg-white px-4 py-2.5 text-[15px] text-[#2a1d21] outline-none placeholder:text-[#6f5d62] focus:border-[#b93743] focus:ring-4 focus:ring-[#b93743]/15" />
-            <button type="submit" className="shrink-0 rounded-xl bg-[#b93743] px-5 py-2.5 text-[15px] font-medium text-white transition-colors hover:bg-[#a52f3a]">Start hiring</button>
-          </form>
         </div>
       </Reveal>
     </section>

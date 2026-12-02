@@ -46,7 +46,7 @@ const COLS: { h: string; items: { t: string; href: string }[] }[] = [
 // Desktop sizes come from the .hm-foot rules in globals.css (measured from the 1086px design).
 export default function HomeFooter() {
   return (
-    <footer id="site-footer" className="hm-foot bg-[#fbf9f9] text-[#3b252a]" style={{ fontFamily: "Satoshi, sans-serif" }}>
+    <footer id="site-footer" className="hm-foot bg-[#f8f4f4] text-[#3b252a]" style={{ fontFamily: "Satoshi, sans-serif" }}>
       <div className="mx-auto grid w-full max-w-[1100px] gap-10 px-6 pb-8 pt-14 lg:contents">
         <div className="lg:contents">
           <Image src="/logo/hireginiemasterlogos/logo-b.png" alt="Hireginie Talent Cloud" width={216} height={70} className="hm-foot-logo mb-5 h-[52px] w-auto" />
@@ -84,7 +84,7 @@ export default function HomeFooter() {
               <li><a href="tel:+919415088702" className={LINK}>+91 9415088702</a></li>
               <li><a href="mailto:contactus@hireginie.com" className={LINK}>contactus@hireginie.com</a></li>
               <li className="hm-foot-addr leading-snug"><a href="https://www.google.com/maps/place/WeWork/@12.8872455,77.5968355,19.56z/data=!4m6!3m5!1s0x3bae15480ec31b5b:0x2ee906dd2ca3768!8m2!3d12.8872251!4d77.5971658!16s%2Fg%2F11g4g131c7" target="_blank" rel="noopener noreferrer" className={LINK}>Wework, Opp: BPL Technologies,<br />Arekere, Bangalore</a></li>
-              <li className="leading-snug">Fully remote team,<br />serving all of India</li>
+              <li className="hm-foot-addr whitespace-nowrap leading-snug">Fully remote team, serving all of India</li>
             </ul>
           </div>
         </div>

@@ -28,7 +28,7 @@ export function HomeInsights() {
   return (
     <section className="hm-sec bg-white pb-12 pt-12">
       <div className={WRAP}>
-        <h2 style={hd} className={TITLE}>Latest Hiring Insights</h2>
+        <h2 style={{ ...hd, color: "#2f3236" }} className={TITLE}>Latest Hiring Insights</h2>
         <p className={SUB}>Short, practical reads for hiring teams and job seekers.</p>
         <div className="hm-pad mt-10 grid gap-5 md:grid-cols-3">
           {posts.map((p) => (
@@ -51,7 +51,7 @@ export function HomeFaqs() {
   return (
     <section className="hm-sec hm-end bg-white pb-12 pt-12">
       <div className={WRAP}>
-        <h2 style={hd} className={TITLE}>Common Questions</h2>
+        <h2 style={{ ...hd, color: "#2f3236" }} className={TITLE}>Common Questions</h2>
         <div className="mx-auto mt-10 max-w-[860px] space-y-3">
           {faqs.map((f) => (
             // native open and close, works without any script
