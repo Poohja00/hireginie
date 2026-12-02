@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Domine } from "next/font/google";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight02Icon, FileAttachmentIcon, Search01Icon, UserListIcon, Briefcase01Icon, Rocket01Icon, Shield01Icon, Target02Icon, Tick02Icon, UserCheck01Icon, UserGroupIcon, WorkflowSquare01Icon } from "@hugeicons/core-free-icons";
+import { ArrowRight02Icon, Agreement01Icon, FileAttachmentIcon, Search01Icon, Briefcase01Icon, Rocket01Icon, Shield01Icon, Target02Icon, Tick02Icon, UserCheck01Icon, UserGroupIcon, WorkflowSquare01Icon } from "@hugeicons/core-free-icons";
 import CountUp from "@/components/CountUp";
 
 const domine = Domine({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -31,8 +31,8 @@ const SERVICES = [
 const STEPS = [
   { t: "Brief", i: FileAttachmentIcon, d: "We sit with you to understand the role, your team and what a great hire looks like." },
   { t: "Search", i: Search01Icon, d: "We put recruiters who know your industry best on the role. They search wide and screen closely." },
-  { t: "Shortlist", i: UserListIcon, d: "We pick only the best few profiles for you to evaluate, so you never have to go through many that do not fit." },
-  { t: "Join", i: UserCheck01Icon, d: "We stay in touch with you and the candidate until joining day, and make sure every step goes smoothly." },
+  { t: "Shortlist", i: UserCheck01Icon, d: "We pick only the best few profiles for you to evaluate, so you never have to go through many that do not fit." },
+  { t: "Join", i: Agreement01Icon, d: "We stay in touch with you and the candidate until joining day, and make sure every step goes smoothly." },
 ];
 
 const PROOF = [
