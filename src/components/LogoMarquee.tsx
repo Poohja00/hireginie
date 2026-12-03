@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import { LOGOS, LOGO_H, LOGO_NAME } from "@/components/home/HomeLanding";
 
