@@ -149,10 +149,16 @@ export default function AboutNew() {
                   <span>ireginie began in 2021 with a simple conviction: <span className="kw">talent is everywhere</span>, but opportunity is not always within reach.</span>
                 </p>
               </Reveal>
-                            <Reveal delay={0.08}>
+              <Reveal delay={0.04}>
+                <p>Our founders understood this first-hand. Having experienced career breaks themselves, they recognised how often conventional hiring overlooks capable people because of their circumstances rather than their abilities.</p>
+              </Reveal>
+              <Reveal delay={0.08}>
                 <p>They set out to build a different kind of company. One where <span className="kw">geography would not limit opportunity</span>, career breaks would not define potential, and professional ambition could coexist with personal priorities.</p>
               </Reveal>
-                            <Reveal delay={0.16}>
+              <Reveal delay={0.12}>
+                <p>What began as a return to work has grown into a nationwide recruitment business with 80+ professionals, helping organisations build exceptional teams while creating meaningful career opportunities for others. Our beginnings continue to shape our beliefs, our decisions and the way we work.</p>
+              </Reveal>
+              <Reveal delay={0.16}>
                 <p className="kw !text-[22px] !leading-[1.4] lg:!text-[26px]">We believe where you come from should never limit where you can go.</p>
               </Reveal>
             </div>
@@ -170,6 +176,8 @@ export default function AboutNew() {
               <h2 style={hd} className={`${H2} mt-3`}>Building businesses. <span style={{ color: RED }}>Advancing careers.</span></h2>
               <div className="mt-6 space-y-5 text-[17px] leading-[28px] text-[#333] lg:text-[18px]">
                 <p>Hireginie Talent Cloud is a talent search and advisory company helping organisations find the people they need to grow, innovate and succeed.</p>
+                <p>We combine deep industry knowledge, collaborative recruitment and technology-enabled processes to deliver precise, scalable hiring solutions across industries, functions and geographies.</p>
+                <p>Whether you are building your first team, scaling an established business or searching for your next leader, we bring the expertise, perspective and commitment your hiring decisions deserve.</p>
               </div>
               <p style={hd} className="mt-6 text-[18px] italic leading-[28px] text-[#b93743]">For us, business growth and human progress are not separate ambitions. They are part of the same purpose.</p>
             </Reveal>
@@ -187,7 +195,15 @@ export default function AboutNew() {
               ))}
             </div>
           </div>
-                  </div>
+          <div className="mx-auto mt-8 grid max-w-[900px] gap-5 border-t border-[#b93743]/25 pt-7 text-center md:grid-cols-3 md:gap-8">
+            {[["Intelligence", "in how we hire."], ["Opportunity", "in what we create."], ["Impact", "in what we deliver."]].map(([w, r]) => (
+              <p key={w} className="text-[16px] leading-[24px] text-[#3b252a]">
+                <span className="kw block !text-[26px] !leading-[34px] lg:!text-[32px] lg:!leading-[40px]">{w}</span>
+                {r}
+              </p>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* 4. What we do */}
@@ -198,13 +214,17 @@ export default function AboutNew() {
               <p className={EYEBROW} style={{ color: RED }}>Our expertise</p>
               <h2 style={hd} className={`${H2} mt-3`}>The right talent <span style={{ color: RED }}>changes everything.</span></h2>
             </Reveal>
-                      </div>
+            <Reveal delay={0.05}>
+              <p className="text-[17px] leading-[27px] text-[#333] lg:text-[18px]">Every business has a different ambition. Every hiring requirement comes with its own challenges. We take the time to understand yours. From specialist recruitment to leadership search and workforce solutions, we help you make informed hiring decisions that support your long-term goals.</p>
+            </Reveal>
+          </div>
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {SERVICES.map((s, i) => (
               <Reveal key={s.t} delay={i * 0.04}>
                 <Link href="/services" className="group flex h-full flex-col rounded-2xl border border-[#efe6e8] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#b93743] hover:shadow-[0_18px_30px_-22px_rgba(185,55,67,0.5)]">
                   <span className="font-mono text-[12px] tracking-[0.16em] text-[#b89a60]">0{i + 1}</span>
                   <b style={hd} className="mt-3 block text-[18px] font-semibold leading-[24px]">{s.t}</b>
+                  <span className="mt-2 block text-[14px] leading-[21px] text-[#555]">{s.d}</span>
                 </Link>
               </Reveal>
             ))}
@@ -223,6 +243,7 @@ export default function AboutNew() {
         <div className="pw">
           <p className={`${EYEBROW} text-center`} style={{ color: RED }}>The Hireginie advantage</p>
           <h2 style={hd} className={`${H2} mt-3 text-center`}>Your ambition deserves the right people.</h2>
+          <p className="mx-auto mt-4 max-w-[700px] text-center text-[17px] leading-[27px] text-[#444]">We approach every hiring mandate as a partnership. Your business objectives become the foundation of our search, and your success becomes a shared responsibility.</p>
           <div className="mt-6 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-[56px]">
             <div>
               {DIFF.map((d, i) => (
@@ -231,6 +252,7 @@ export default function AboutNew() {
                     <span className="w-[40px] shrink-0 pt-1 font-mono text-[14px] tracking-[0.16em]" style={{ color: GOLD }}>0{i + 1}</span>
                     <div>
                       <h3 style={hd} className="text-[20px] font-semibold leading-[28px]">{d.t}</h3>
+                      <p className="mt-1.5 text-[15px] leading-[23px] text-[#444]">{d.d}</p>
                     </div>
                   </div>
                 </Reveal>
@@ -254,9 +276,10 @@ export default function AboutNew() {
         eyebrow="The people behind our purpose"
         className="bg-[#fffdfb] py-8 lg:py-[44px]"
         title={<>They returned to their careers. <span className="kw">Then built pathways for others.</span></>}
-        sub="Before leading Hireginie, Raziya, Saima, Susan and Silky had each taken a break from their professional careers."
+        sub="Before becoming the leaders of Hireginie, Raziya, Saima, Susan and Silky had each taken a break from their professional careers. Their return to work brought together experience, ambition and a renewed understanding of what opportunity truly means."
         footer={
           <div className="mx-auto mt-10 max-w-[760px] text-center">
+            <p className="text-[17px] leading-[28px] text-[#333]">Today, they lead a recruitment business that values professional excellence, recognises unconventional career journeys and creates space for people to pursue their ambitions. Their experiences are not simply part of our history. They continue to shape the company we are becoming.</p>
             <p className="kw mt-5 !text-[20px] !leading-[30px] lg:!text-[24px] lg:!leading-[34px]">Their stories remind us that ambition does not disappear when life takes a different direction.</p>
           </div>
         }
@@ -269,7 +292,7 @@ export default function AboutNew() {
         className="bg-white py-8 lg:py-[44px]"
         sides
         title="A team of 80+, working as one."
-        sub="Behind every search and every placement are people with stories of their own."
+        sub="Behind every search, every conversation and every successful placement are people with stories of their own. Some are beginning their professional journeys, some are returning after a career break, and others are building on years of experience."
         sideLeft={
           <div className="mt-5">
             <p className="text-[18px] font-semibold leading-[26px] text-black">Our office is</p>
@@ -297,6 +320,7 @@ export default function AboutNew() {
         }
         after={
           <div className="mx-auto mt-10 max-w-[760px] text-center">
+            <p className="text-[17px] leading-[28px] text-[#333]">From different homes and cities across India, we bring our individual strengths together to create meaningful outcomes for the businesses and people we serve. Different spaces, different perspectives and different journeys. What connects us is a shared commitment to doing exceptional work.</p>
             <p className="kw mt-5 !text-[20px] !leading-[30px] lg:!text-[24px] lg:!leading-[34px]">Here, you do not have to fit into someone else&rsquo;s idea of a career to build one of your own.</p>
             <Link href="/programs" className={`${btn} mt-7 inline-block`}>Explore Careers at Hireginie</Link>
           </div>
@@ -312,9 +336,13 @@ export default function AboutNew() {
               <Reveal>
                 <p className={EYEBROW} style={{ color: RED }}>What we stand for</p>
                 <h2 style={hd} className="mt-3 text-[34px] font-semibold leading-[1.08] lg:text-[64px]">Excellence in what we do. <span className="kw block !text-[34px] !font-medium lg:!text-[64px]">Integrity in how we do it.</span></h2>
+                <p className="mt-5 max-w-[520px] text-[18px] leading-[29px] text-[#444] lg:text-[22px] lg:leading-[34px]">Our culture is reflected in the way we treat people, honour our commitments and take responsibility for the outcomes we create.</p>
                 </Reveal>
               </div>
-                          </div>
+              <Reveal delay={0.1}>
+                <p className="kw max-w-[520px] !text-[21px] !leading-[31px] lg:!text-[30px] lg:!leading-[40px]">These are not simply the values we speak about. They are the standards we aspire to live by.</p>
+              </Reveal>
+            </div>
             <div className="border-t border-[#3b252a]/15">
               {CULTURE.map((c, i) => (
                 <Reveal key={c.t} delay={i * 0.04}>
@@ -322,6 +350,7 @@ export default function AboutNew() {
                     <span className="pt-2 font-mono text-[13px] tracking-[0.16em]" style={{ color: GOLD }}>0{i + 1}</span>
                     <div>
                       <h3 style={hd} className="text-[24px] font-semibold leading-[30px] transition-transform duration-300 group-hover:translate-x-1 lg:text-[28px] lg:leading-[34px]">{c.t}</h3>
+                      <p className="mt-1.5 text-[16px] leading-[25px] text-[#444]">{c.d}</p>
                     </div>
                   </div>
                 </Reveal>
@@ -385,7 +414,11 @@ export default function AboutNew() {
           <div className="mx-auto max-w-[760px] text-center">
             <p className={EYEBROW} style={{ color: RED }}>Built on trust</p>
             <h2 style={hd} className={`${H2} mt-3`}>Success is something we build together.</h2>
-                      </div>
+            <div className="mt-5 space-y-4 text-[17px] leading-[28px] text-[#333]">
+              <p>The strength of a partnership is reflected in the value it creates over time. Across industries and stages of growth, organisations trust Hireginie to support some of their most important business decisions: finding the right people.</p>
+              <p>We value every relationship as an opportunity to understand, contribute and grow together.</p>
+            </div>
+          </div>
           <p className={`${EYEBROW} mt-10 text-center`} style={{ color: GOLD }}>Trusted by businesses across industries</p>
           <div className="mt-4"><LogoMarquee /></div>
           <div className="mt-8 text-center">
@@ -400,7 +433,7 @@ export default function AboutNew() {
           <p className={`${EYEBROW} text-center`} style={{ color: GOLD }}>Get to know us better</p>
           <h2 style={hd} className={`${H2} mt-3 text-center`}>A little more about Hireginie.</h2>
           <div className="mx-auto mt-8 max-w-[850px]">
-            {FAQ.slice(0, 5).map((f, i) => (
+            {FAQ.map((f, i) => (
               <details key={f.q} open={i === 0} className="group border-t border-[#e6dadd] py-5 last:border-b">
                 <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-[18px] font-medium [&::-webkit-details-marker]:hidden">
                   <span style={hd}>{f.q}</span>
