@@ -1,0 +1,351 @@
+import Link from "next/link";
+import { Domine } from "next/font/google";
+import Reveal from "@/components/Reveal";
+import LogoMarquee from "@/components/LogoMarquee";
+import TeamMeeting from "@/components/about/TeamMeeting";
+import Leaders from "@/components/about/Leaders";
+
+// Preview of the new About page. The live /about page is untouched.
+export const metadata = {
+  title: "About Hireginie Talent Cloud | Recruitment Partner in India",
+  description:
+    "Hireginie Talent Cloud is a tech-enabled recruitment partner for growing companies in India. Specialist recruiters, domain experts and technology, working as one hiring team.",
+  robots: { index: false, follow: false }, // preview only. Remove when this replaces /about.
+};
+
+const domine = Domine({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const hd = { fontFamily: domine.style.fontFamily };
+
+const RED = "#b93743", TEAL = "#316B64", GOLD = "#b89a60";
+const EYEBROW = "font-mono text-[12px] uppercase tracking-[0.16em]";
+const H2 = "text-[30px] font-semibold leading-[40px] lg:text-[44px] lg:leading-[56px]";
+const SEC = "py-14 lg:py-[80px]";
+const CREAM = "bg-[#fbf7f3]";
+
+// TODO-VERIFY: 95% client retention is from the Recruiter Academy deck. Confirm before launch.
+const STEPS = [
+  { y: "2021", s: "Founded, remote from day one" },
+  { y: "2022", s: "Growing the recruiter network" },
+  { y: "2023", s: "Scaling across industries" },
+  { y: "Today", s: "Client retention" },
+];
+
+const MODEL = [
+  { t: "Domain experts", d: "Industry specialists review every profile for role fit before it reaches you, so more interviews turn into offers." },
+  { t: "Distributed recruiter network", d: "Recruiters across India work your mandate in parallel. Capacity scales with your hiring plan, without fixed cost." },
+  { t: "Hireginie platform", d: "Mandates, pipelines and shortlists in one place, with clear visibility at every stage." },
+];
+
+const SERVICES = [
+  { t: "Talent Search & Advisory", d: "Precision sourcing for IT and non-IT roles, led by domain experts." },
+  { t: "Executive Search", d: "Confidential search for CXO and leadership roles." },
+  { t: "Recruiter on Demand", d: "Dedicated, seasoned recruiters for your scale-up, without fixed cost commitments." },
+  { t: "Volume Hiring", d: "Build large teams quickly and consistently." },
+  { t: "Employer of Record", d: "We run payroll, compliance and benefits, so you can focus on outcomes." },
+  { t: "Reference Checks", d: "Discreet checks with former colleagues for key positions." },
+  { t: "POSH Compliance", d: "Policy, training and committee support for safer workplaces." },
+];
+
+const INDUSTRIES = [
+  "FinTech, WealthTech & InsurTech",
+  "Banking, NBFCs & Investment Advisory",
+  "SaaS & Digital Platforms",
+  "E-commerce & Quick Commerce",
+  "HealthTech & MedTech",
+  "D2C, Beauty & Luxury Retail",
+  "Lifestyle, Apparel & FMCG",
+  "Logistics & Supply Chain",
+  "Manufacturing & Automobile",
+  "Real Estate, Hospitality & Infrastructure",
+  "Startups",
+];
+
+// TODO: method copy is a draft, needs approval before going live.
+const METHOD = [
+  { t: "Understand the role", d: "We start with your business, the team and what success looks like, not just the job description." },
+  { t: "Search in parallel", d: "Our recruiter network sources across cities and channels at the same time." },
+  { t: "Expert screening", d: "Domain experts assess every profile, so you only meet people who fit." },
+  { t: "Close and follow through", d: "We manage offers and joining, and stay in touch through the first weeks." },
+];
+
+const FAQ = [
+  { q: "What is Hireginie Talent Cloud?", a: "Hireginie Talent Cloud is a tech-enabled recruitment partner in India, founded in 2021. We combine specialist recruiters, domain experts and our own hiring platform to help companies hire faster and better." },
+  { q: "What services does Hireginie offer?", a: "Talent search and advisory, executive search, recruiter on demand, volume hiring, employer of record, reference checks and POSH compliance support." },
+  { q: "Which industries do you hire for?", a: "We hire across fintech, banking, SaaS, e-commerce, healthtech, D2C and retail, FMCG, logistics, manufacturing, real estate and startups, among others." },
+  { q: "Do you hire across India?", a: "Yes. Our team is fully remote and distributed across cities, which lets us source and hire for roles anywhere in India." },
+  { q: "How is Recruiter on Demand different from an agency?", a: "You get dedicated recruiters working as part of your team for as long as you need them, without the fixed cost of hiring them in-house." },
+  { q: "Who leads Hireginie?", a: "Hireginie is led by Raziya Akhter and Saima Khan (Co-founders), Susan (CEO) and Silky (Director, CXO Hiring)." },
+  { q: "What is the Hireginie Recruiter Academy?", a: "Our academy trains homemakers, women on career breaks, freshers and specially abled professionals in talent acquisition through the Beyond Bias and Accelerator programs." },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "AboutPage", name: "About Hireginie Talent Cloud", inLanguage: "en-IN" },
+    { "@type": "Organization", name: "Hireginie Talent Cloud", foundingDate: "2021", areaServed: "IN", description: "A tech-enabled recruitment partner in India." },
+    { "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+  ],
+};
+
+const btn = "rounded-lg bg-[#b93743] px-6 py-3 text-[15px] font-medium text-white transition hover:bg-[#9c2d39]";
+const btnLine = "rounded-lg border border-[#b93743] px-6 py-3 text-[15px] font-medium text-[#b93743] transition hover:bg-[#fbe3e6]/50";
+
+function Head({ eyebrow, title, sub, center = true }: { eyebrow: string; title: string; sub?: string; center?: boolean }) {
+  return (
+    <div className={center ? "mx-auto max-w-[820px] text-center" : "max-w-[640px]"}>
+      <p className={EYEBROW} style={{ color: RED }}>{eyebrow}</p>
+      <h2 style={hd} className={`${H2} mt-3`}>{title}</h2>
+      {sub && <p className="mt-4 text-[17px] leading-[28px] text-[#5a4a4d] lg:text-[18px]">{sub}</p>}
+    </div>
+  );
+}
+
+export default function AboutNew() {
+  return (
+    <div className="ab page-scale bg-white text-[#3b252a]" style={{ fontFamily: "Satoshi, sans-serif" }}>
+      <style>{`.ab :is(h1,h2,h3,blockquote),.ab :is(h1,h2,h3) *,.ab [style*="font-family"]{font-family:${domine.style.fontFamily},Georgia,serif !important}`}</style>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      {/* 1. Hero: positioning, with the company's rise as a staircase that sits on the logo strip */}
+      <section className={CREAM}>
+        <div className="pw pt-10 lg:pt-[56px]">
+          <Reveal>
+            <p className={EYEBROW} style={{ color: RED }}>About Hireginie Talent Cloud</p>
+            <h1 style={hd} className="mt-4 max-w-[960px] text-[36px] font-semibold leading-[1.1] lg:text-[58px]">
+              We build the teams that build <span style={{ color: RED }}>India&rsquo;s companies.</span>
+            </h1>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="mt-5 flex flex-wrap items-end justify-between gap-5">
+              <p className="max-w-[600px] text-[16px] leading-[26px] text-[#5a4a4d] lg:text-[18px] lg:leading-[29px]">
+                A tech-enabled recruitment partner. Specialist recruiters, domain experts and our own hiring platform, working as one extension of your team.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/contact" className={btn}>Hire With Us</Link>
+                <Link href="/services" className={btnLine}>Explore Services</Link>
+              </div>
+            </div>
+          </Reveal>
+          <div aria-label="Hireginie journey" className="mt-8 grid grid-cols-2 items-end gap-x-[6px] gap-y-[6px] lg:mt-10 lg:grid-cols-4">
+            {STEPS.map((st, i) => {
+              const last = i === STEPS.length - 1;
+              return (
+                <Reveal key={st.y} delay={0.1 + i * 0.1}>
+                  <div
+                    style={{ ["--h" as string]: `${[92, 128, 164, 200][i]}px`, background: last ? `linear-gradient(180deg, ${RED}, #cf5f6a)` : ["#ffffff", "#fdf0f1", "#f8d9dd"][i] } as React.CSSProperties}
+                    className={`flex flex-col justify-end rounded-t-2xl border-t-[3px] px-5 pb-4 pt-4 lg:h-[var(--h)] ${last ? "border-[#b93743] text-white" : "border-[#b93743]/70"}`}
+                  >
+                    {last && <span style={hd} className="mb-1 text-[40px] font-semibold leading-none">95%</span>}
+                    <span style={hd} className="text-[20px] font-semibold leading-[24px]">{st.y}</span>
+                    <span className={`mt-0.5 text-[13px] leading-[18px] ${last ? "text-white/90" : "text-[#6b5b5f]"}`}>{st.s}</span>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+        <div className="bg-white py-5">
+          <p className="mb-1 text-center font-mono text-[11px] uppercase tracking-[0.16em] text-[#9a8a8e]">Trusted by hiring teams at</p>
+          <LogoMarquee />
+        </div>
+      </section>
+
+      {/* 2. Why we exist: the market insight behind the business */}
+      <section className={`bg-white ${SEC}`}>
+        <div className="pw">
+          <Head eyebrow="Why we exist" title="Two gaps in Indian hiring. One model that closes both." />
+          <div className="mt-10 grid gap-5 lg:mt-12 lg:grid-cols-2">
+            <Reveal className="rounded-2xl border border-[#efe6e8] p-8 lg:p-10">
+              <p className={EYEBROW} style={{ color: "#6b5b5f" }}>For companies</p>
+              <h3 style={hd} className="mt-3 text-[24px] font-semibold leading-[32px]">Hiring is slow, generalist and hard to scale.</h3>
+              <p className="mt-3 text-[16px] leading-[26px] text-[#555]">Agencies send volume instead of fit. Building an in-house team means fixed cost before you know the demand.</p>
+            </Reveal>
+            <Reveal delay={0.08} className="rounded-2xl border border-[#efe6e8] p-8 lg:p-10">
+              <p className={EYEBROW} style={{ color: "#6b5b5f" }}>For talent</p>
+              <h3 style={hd} className="mt-3 text-[24px] font-semibold leading-[32px]">Capable people are filtered out by a gap.</h3>
+              <p className="mt-3 text-[16px] leading-[26px] text-[#555]">Skilled professionals, many of them women after a career break, rarely get past the first screen. Their ability goes unused.</p>
+            </Reveal>
+          </div>
+          <Reveal delay={0.12}>
+            <div className="mt-5 rounded-2xl bg-[#fbe3e6] p-8 lg:flex lg:items-center lg:justify-between lg:gap-12 lg:p-10">
+              <p style={hd} className="max-w-[760px] text-[22px] font-medium leading-[33px] lg:text-[26px] lg:leading-[38px]">
+                We train overlooked talent into specialist recruiters, and put that capacity to work for our clients.
+              </p>
+              <p className="mt-4 shrink-0 text-[15px] font-medium lg:mt-0" style={{ color: RED }}>Better hiring. Real careers. One model.</p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 3. The model: how the talent cloud actually delivers */}
+      <section className={`${CREAM} ${SEC}`}>
+        <div className="pw">
+          <Head eyebrow="The Hireginie model" title="How the Talent Cloud works." sub="Three layers, working on every mandate together." />
+          <div className="mt-10 grid gap-4 lg:mt-12 lg:grid-cols-[1fr_1fr_1fr_0.9fr] lg:gap-0">
+            {MODEL.map((m, i) => (
+              <Reveal key={m.t} delay={i * 0.08}>
+                <div className="relative h-full rounded-2xl border border-[#e6dadd] bg-white p-7 lg:mr-4">
+                  <span className="font-mono text-[12px] tracking-[0.12em]" style={{ color: RED }}>LAYER 0{i + 1}</span>
+                  <h3 style={hd} className="mt-3 text-[21px] font-semibold leading-[28px]">{m.t}</h3>
+                  <p className="mt-3 text-[15px] leading-[24px] text-[#555]">{m.d}</p>
+                  <span aria-hidden className="absolute -right-[14px] top-1/2 hidden h-[2px] w-[12px] -translate-y-1/2 lg:block" style={{ background: RED }} />
+                </div>
+              </Reveal>
+            ))}
+            <Reveal delay={0.26}>
+              <div className="flex h-full flex-col justify-between rounded-2xl p-7 text-white" style={{ background: `linear-gradient(160deg, ${RED}, #cf5f6a)` }}>
+                <span className="font-mono text-[12px] tracking-[0.12em] text-white/80">THE RESULT</span>
+                <p style={hd} className="mt-3 text-[24px] font-semibold leading-[32px]">Interview-ready shortlists, at the pace your business moves.</p>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Services */}
+      <section className={`bg-white ${SEC}`}>
+        <div className="pw">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <Head center={false} eyebrow="What we do" title="Services for every stage of growth." />
+            <Link href="/services" className={btnLine}>View All Services</Link>
+          </div>
+          <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-[#efe6e8] bg-[#efe6e8] sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+            {SERVICES.map((s, i) => (
+              <Link key={s.t} href="/services" className="group bg-white p-7 transition hover:bg-[#fdf3f4]">
+                <span className="font-mono text-[12px] text-[#9a8a8e]">0{i + 1}</span>
+                <h3 style={hd} className="mt-4 text-[19px] font-semibold leading-[26px] group-hover:text-[#b93743]">{s.t}</h3>
+                <p className="mt-2 text-[14.5px] leading-[23px] text-[#555]">{s.d}</p>
+              </Link>
+            ))}
+            <Link href="/contact" className="flex flex-col justify-between bg-[#fbe3e6] p-7 transition hover:bg-[#f8d9dd]">
+              <h3 style={hd} className="text-[19px] font-semibold leading-[26px]">Not sure what you need?</h3>
+              <span className="mt-6 text-[15px] font-medium" style={{ color: RED }}>Talk to our team &rarr;</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Industries */}
+      <section className={`${CREAM} ${SEC}`}>
+        <div className="pw grid gap-10 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-[72px]">
+          <Head center={false} eyebrow="Industries" title="Depth across industries." sub="Recruiters and domain experts who know the roles, the market and the talent in your sector." />
+          <Reveal className="flex flex-wrap content-start gap-3">
+            {INDUSTRIES.map((n) => (
+              <span key={n} className="rounded-full border border-[#e6dadd] bg-white px-5 py-2.5 text-[15px]">{n}</span>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 6. How we hire */}
+      <section className={`bg-white ${SEC}`}>
+        <div className="pw">
+          <Head eyebrow="How we hire" title="A process built for fit, not volume." />
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+            {METHOD.map((m, i) => (
+              <Reveal key={m.t} delay={i * 0.08}>
+                <div className="h-full border-t-[3px] border-[#b93743] pt-5">
+                  <span style={{ ...hd, WebkitTextStroke: `1.5px ${RED}` }} className="block text-[44px] font-bold leading-none text-transparent">0{i + 1}</span>
+                  <h3 style={hd} className="mt-4 text-[20px] font-semibold leading-[28px]">{m.t}</h3>
+                  <p className="mt-2 text-[15px] leading-[23px] text-[#555]">{m.d}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Leadership and team */}
+      <Leaders
+        hd={hd}
+        eyebrow="Leadership"
+        className={`${CREAM} ${SEC}`}
+        title="Led by people who know talent from both sides."
+        sub="Our leaders have hired, been hired and rebuilt their own careers. That perspective shapes every search we run."
+      />
+      <TeamMeeting
+        hd={hd}
+        eyebrow="Our team"
+        className={`bg-white ${SEC}`}
+        sides
+        title="One team, working from across India."
+        sub="Recruiters, sourcers and specialists in different cities, working on your mandates every day."
+      />
+
+      {/* 8. Recruiter Academy: how we grow capacity, and why it matters */}
+      <section className={`${CREAM} ${SEC}`}>
+        <div className="pw">
+          <Head
+            eyebrow="Hireginie Recruiter Academy"
+            title="We build our own recruiters."
+            sub="Our academy trains homemakers, women on career breaks, freshers and specially abled professionals in end-to-end talent acquisition. It is how we grow our capacity, and how we open careers the market closed."
+          />
+          <div className="mt-10 grid gap-5 lg:mt-12 lg:grid-cols-2">
+            <Reveal className="rounded-2xl border border-[#e6dadd] bg-white p-8 lg:p-10">
+              <span className="font-mono text-[12px] tracking-[0.12em]" style={{ color: RED }}>3 MONTHS</span>
+              <h3 style={hd} className="mt-3 text-[28px] font-semibold">Beyond Bias</h3>
+              <p className="mt-3 text-[15.5px] leading-[25px] text-[#555]">Free virtual training and certification in recruitment, followed by guided projects and the chance to work with us as a Talent Partner.</p>
+              <Link href="/programs#beyond-bias" className="mt-6 inline-block text-[15px] font-medium" style={{ color: RED }}>Explore Beyond Bias &rarr;</Link>
+            </Reveal>
+            <Reveal delay={0.08} className="rounded-2xl border border-[#e6dadd] bg-white p-8 lg:p-10">
+              <span className="font-mono text-[12px] tracking-[0.12em]" style={{ color: TEAL }}>6 MONTHS</span>
+              <h3 style={hd} className="mt-3 text-[28px] font-semibold">Accelerator</h3>
+              <p className="mt-3 text-[15.5px] leading-[25px] text-[#555]">Remote training and a paid internship on live mandates, leading to a full-time role in talent acquisition.</p>
+              <Link href="/programs#accelerator" className="mt-6 inline-block text-[15px] font-medium" style={{ color: TEAL }}>Explore Accelerator &rarr;</Link>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Vision and mission */}
+      <section className={`bg-white ${SEC}`}>
+        <div className="pw grid gap-10 lg:grid-cols-2 lg:gap-[72px]">
+          <Reveal className="border-t-2 border-[#b93743] pt-6">
+            <p className={EYEBROW} style={{ color: RED }}>Vision</p>
+            <p style={hd} className="mt-4 text-[26px] font-semibold leading-[38px] lg:text-[32px] lg:leading-[46px]">
+              To be India&rsquo;s leading tech-enabled talent marketplace, redefining how companies and talent find each other.
+            </p>
+          </Reveal>
+          <Reveal delay={0.08} className="border-t-2 border-[#b89a60] pt-6">
+            <p className={EYEBROW} style={{ color: GOLD }}>Mission</p>
+            <p style={hd} className="mt-4 text-[26px] font-semibold leading-[38px] lg:text-[32px] lg:leading-[46px]">
+              To deliver high-impact talent solutions that help organisations grow, and open lasting careers to underrepresented talent.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 10. FAQ */}
+      <section className={`${CREAM} ${SEC}`}>
+        <div className="pw grid gap-10 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-[72px]">
+          <Head center={false} eyebrow="FAQ" title="Questions, answered." />
+          <div>
+            {FAQ.map((f, i) => (
+              <details key={f.q} open={i === 0} className="group border-t border-[#e6dadd] py-5 last:border-b">
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-[18px] font-medium [&::-webkit-details-marker]:hidden">
+                  <span style={hd}>{f.q}</span>
+                  <span className="text-[24px] leading-none text-[#b93743] transition group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 max-w-[720px] text-[16px] leading-[26px] text-[#555]">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 11. Closing call to action */}
+      <section className={`bg-white ${SEC}`}>
+        <div className="pw">
+          <div className="rounded-[24px] bg-[#fbe3e6] px-6 py-12 text-center lg:py-[64px]">
+            <h2 style={hd} className={`${H2} mx-auto max-w-[760px]`}>Let&rsquo;s build your next team.</h2>
+            <p className="mx-auto mt-4 max-w-[560px] text-[17px] leading-[27px] text-[#5a4a4d]">Tell us what you are hiring for. We will come back with a plan, a timeline and the right recruiters for it.</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Link href="/contact" className={btn}>Hire With Us</Link>
+              <Link href="/programs" className={btnLine}>Explore Careers</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
