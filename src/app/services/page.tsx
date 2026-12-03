@@ -190,20 +190,19 @@ export default function ServicesNew() {
       <section className="relative overflow-hidden bg-[#f3c4cb]">
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-[360px] w-[360px] rounded-full bg-[#fbe3e6]/70" />
         <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-20 h-[300px] w-[300px] rounded-full bg-[#fbe3e6]/50" />
-        <div className="pw relative py-10 text-center lg:py-[56px]">
+        <div className="pw relative py-7 text-center lg:py-[32px]">
           <Reveal>
             <p className={EYEBROW} style={{ color: RED }}>Hireginie talent search &amp; advisory</p>
-            <h1 style={hd} className="mx-auto mt-4 max-w-[900px] text-[40px] font-semibold leading-[1.06] lg:text-[68px]">The right talent. <span className="kw !text-[40px] !font-medium lg:!text-[68px]">The right direction.</span></h1>
-            <p className="mx-auto mt-5 max-w-[760px] text-[19px] font-medium leading-[28px] text-[#3b252a] lg:text-[22px] lg:leading-[32px]">Strategic recruitment services for IT and non-IT hiring across India.</p>
-            <div className="mx-auto mt-4 max-w-[760px] space-y-3 text-[16px] leading-[26px] text-[#3b252a]/80 lg:text-[17px]">
+            <h1 style={hd} className="mx-auto mt-4 max-w-[900px] text-[32px] font-semibold leading-[1.08] lg:text-[48px]">The right talent. <span className="kw !text-[32px] !font-medium lg:!text-[48px]">The right direction.</span></h1>
+            <p className="mx-auto mt-3 max-w-[760px] text-[17px] font-medium leading-[25px] text-[#3b252a] lg:text-[19px] lg:leading-[28px]">Strategic recruitment services for IT and non-IT hiring across India.</p>
+            <div className="mx-auto mt-3 max-w-[760px] space-y-2 text-[15px] leading-[24px] text-[#3b252a]/80">
               <p>Every business ambition begins with the people who bring it to life. At Hireginie, we bring together deep industry expertise, dedicated recruitment professionals and a nationwide talent network to help you make better hiring decisions.</p>
-              <p>From specialist positions and leadership mandates to building teams at scale, our recruitment solutions are designed around your business objectives, timelines and evolving workforce needs.</p>
             </div>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
               <Link href="/contact" className={btn}>Book a Consultation</Link>
               <a href="#solutions" className={btnLine}>Explore Our Solutions</a>
             </div>
-            <div className="mx-auto mt-8 grid max-w-[760px] grid-cols-1 gap-2 border-t border-[#b93743]/25 pt-5 sm:grid-cols-3">
+            <div className="mx-auto mt-5 grid max-w-[760px] grid-cols-1 gap-1 border-t border-[#b93743]/25 pt-4 sm:grid-cols-3">
               {["Precision in search.", "Expertise in selection.", "Partnership in growth."].map((w) => (
                 <p key={w} style={hd} className="text-[17px] font-semibold text-[#3b252a] lg:text-[19px]">{w}</p>
               ))}
@@ -221,8 +220,6 @@ export default function ServicesNew() {
               <h2 style={hd} className={`${H2} mt-3`}>We understand your business <span className="kw !text-[30px] !font-medium lg:!text-[44px]">before we search for your people.</span></h2>
               <div className="mt-6 space-y-4 text-[17px] leading-[27px] text-[#333]">
                 <p>Successful recruitment begins with understanding what your business is building, where it is headed and the kind of talent that can take it forward.</p>
-                <p>We look beyond qualifications and résumés to understand professional capabilities, industry experience, career aspirations and alignment with your organisational goals.</p>
-                <p>Our collaborative recruitment model brings together a nationwide sourcing network and experienced domain specialists, helping you access relevant talent while maintaining precision throughout the hiring process.</p>
               </div>
               <p className="kw mt-6 border-l-[3px] border-[#b93743] pl-5 !text-[20px] !leading-[30px] lg:!text-[24px] lg:!leading-[34px]">The objective is simple: fewer irrelevant profiles, better hiring conversations and more confident decisions.</p>
             </Reveal>
@@ -249,7 +246,6 @@ export default function ServicesNew() {
           <Reveal>
             <p className={`${EYEBROW} text-center`} style={{ color: RED }}>Expertise across the talent lifecycle</p>
             <h2 style={hd} className="mx-auto mt-3 max-w-[900px] text-center text-[34px] font-semibold leading-[1.1] lg:text-[52px]">Different hiring needs. <span className="kw !text-[34px] !font-medium lg:!text-[52px]">Dedicated solutions.</span></h2>
-            <p className="mx-auto mt-4 max-w-[740px] text-center text-[17px] leading-[27px] text-[#444] lg:text-[18px]">No two businesses hire the same way. Whether you need a specialist, an exceptional leader, an extended recruitment team or workforce administration support, we offer solutions aligned with your requirements.</p>
           </Reveal>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
             {SOLUTIONS.map((s, i) => (
@@ -259,26 +255,26 @@ export default function ServicesNew() {
             ))}
           </div>
 
-          <div className="mt-8 space-y-5">
+          <div className="mt-8 grid gap-5 lg:grid-cols-2">
             {SOLUTIONS.map((s, i) => (
-              <Reveal key={s.id}>
-                <article id={s.id} className="svc relative overflow-hidden rounded-[24px] bg-white p-6 shadow-[0_24px_50px_-36px_rgba(185,55,67,0.45)] lg:p-10">
+              <Reveal key={s.id} className="h-full">
+                <article id={s.id} className="svc relative flex h-full flex-col overflow-hidden rounded-[24px] bg-white p-6 shadow-[0_24px_50px_-36px_rgba(185,55,67,0.45)] lg:p-8">
                   <span aria-hidden style={hd} className="pointer-events-none absolute -right-2 -top-6 text-[130px] font-bold leading-none text-[#b93743] opacity-[0.06] lg:text-[190px]">0{i + 1}</span>
-                  <div className="relative grid gap-6 lg:grid-cols-[0.8fr_1.4fr] lg:gap-[56px]">
+                  <div className="relative flex flex-1 flex-col gap-4">
                     <div>
                       <span className="inline-block rounded-full border border-[#b93743]/40 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#b93743]">Solution 0{i + 1}</span>
-                      <h3 style={hd} className="mt-4 text-[30px] font-semibold leading-[1.1] lg:text-[40px]">{s.t}</h3>
-                      <p className="kw mt-3 !text-[19px] !leading-[28px] lg:!text-[22px] lg:!leading-[32px]">{s.tag}</p>
+                      <h3 style={hd} className="mt-3 text-[26px] font-semibold leading-[1.15] lg:text-[30px]">{s.t}</h3>
+                      <p className="kw mt-2 !text-[17px] !leading-[25px] lg:!text-[19px] lg:!leading-[28px]">{s.tag}</p>
                     </div>
-                    <div>
-                      <div className="space-y-3 text-[16px] leading-[26px] text-[#333] lg:text-[17px]">
-                        {s.paras.map((p) => <p key={p}>{p}</p>)}
+                    <div className="flex flex-1 flex-col">
+                      <div className="space-y-3 text-[15px] leading-[24px] text-[#333]">
+                        {s.paras.slice(0, 1).map((p) => <p key={p}>{p}</p>)}
                       </div>
                       {s.caps && (
                         <>
                           <p className={`${EYEBROW} mt-6`} style={{ color: GOLD }}>Our capabilities</p>
-                          <ul className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
-                            {s.caps.map((c) => (
+                          <ul className="mt-3 grid gap-y-2">
+                            {s.caps.slice(0, 4).map((c) => (
                               <li key={c} className="flex gap-2.5 text-[15px] leading-[23px] text-[#3b252a]/90">
                                 <span aria-hidden className="mt-[9px] h-[6px] w-[6px] shrink-0 rounded-full bg-[#b93743]" />
                                 {c}
@@ -288,11 +284,11 @@ export default function ServicesNew() {
                         </>
                       )}
                       {s.ideal && (
-                        <p className="mt-6 rounded-xl bg-[#fbe3e6]/70 px-5 py-4 text-[15px] leading-[24px] text-[#3b252a]">
+                        <p className="mt-5 rounded-xl bg-[#fbe3e6]/70 px-4 py-3 text-[14px] leading-[22px] text-[#3b252a]">
                           <b className="mr-1 font-semibold" style={{ color: RED }}>Ideal for:</b>{s.ideal}
                         </p>
                       )}
-                      <Link href="/contact" className={`${btn} mt-6 inline-block`}>{s.cta}</Link>
+                      <Link href="/contact" className={`${btn} mt-6 inline-block self-start`}>{s.cta}</Link>
                     </div>
                   </div>
                 </article>
@@ -313,9 +309,8 @@ export default function ServicesNew() {
             {NEEDS.map((n, i) => (
               <Reveal key={n.t} delay={i * 0.04}>
                 <a href={n.h} className="group flex h-full flex-col rounded-2xl border border-[#efe6e8] bg-[#fffdfb] p-6 transition hover:-translate-y-1 hover:border-[#b93743] hover:bg-[#fbe3e6]/50">
-                  <h3 style={hd} className="text-[21px] font-semibold leading-[28px]">{n.t}</h3>
-                  <p className="mt-2 flex-1 text-[15px] leading-[24px] text-[#555]">{n.d}</p>
-                  <span className="mt-4 text-[15px] font-medium text-[#b93743]">{n.l} <span aria-hidden className="inline-block transition group-hover:translate-x-1">&rarr;</span></span>
+                  <h3 style={hd} className="flex-1 text-[21px] font-semibold leading-[28px]">{n.t}</h3>
+                  <span className="mt-3 text-[15px] font-medium text-[#b93743]">{n.l} <span aria-hidden className="inline-block transition group-hover:translate-x-1">&rarr;</span></span>
                 </a>
               </Reveal>
             ))}
@@ -338,7 +333,6 @@ export default function ServicesNew() {
           <Reveal>
             <p className={`${EYEBROW} text-center`} style={{ color: RED }}>Depth of expertise. Breadth of reach.</p>
             <h2 style={hd} className={`${H2} mt-3 text-center`}>Every industry is different. <span className="kw !text-[30px] !font-medium lg:!text-[44px]">We hire accordingly.</span></h2>
-            <p className="mx-auto mt-4 max-w-[760px] text-center text-[17px] leading-[27px] text-[#444]">Effective recruitment requires an understanding of the environment in which talent operates. From established industries to emerging business models, our recruitment expertise spans diverse sectors, helping us understand the skills, experience and professional capabilities that matter within each market.</p>
           </Reveal>
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {INDUSTRIES.map((x, i) => (
@@ -346,7 +340,6 @@ export default function ServicesNew() {
                 <div className="h-full rounded-2xl border border-[#efe6e8] bg-white p-5 transition hover:-translate-y-1 hover:border-[#b93743]">
                   <span className="font-mono text-[12px] tracking-[0.16em] text-[#b89a60]">{String(i + 1).padStart(2, "0")}</span>
                   <h3 style={hd} className="mt-2 text-[17px] font-semibold leading-[23px]">{x.t}</h3>
-                  <p className="mt-2 text-[14px] leading-[21px] text-[#555]">{x.d}</p>
                 </div>
               </Reveal>
             ))}
@@ -362,10 +355,8 @@ export default function ServicesNew() {
           <Reveal>
             <p className={`${EYEBROW} text-center`} style={{ color: RED }}>Clarity at every step</p>
             <h2 style={hd} className={`${H2} mx-auto mt-3 max-w-[820px] text-center`}>From understanding your vision <span className="kw !text-[30px] !font-medium lg:!text-[44px]">to finding your people.</span></h2>
-            <p className="mx-auto mt-4 max-w-[720px] text-center text-[17px] leading-[27px] text-[#444]">Recruitment should be a structured, collaborative and transparent experience. Our hiring process is designed to keep your requirements at the centre of every decision, from the initial conversation to the candidate&rsquo;s joining.</p>
           </Reveal>
-          <div className="mt-9"><StepsTimeline items={STEPS} hd={hd} /></div>
-          <p className="kw mx-auto mt-8 max-w-[720px] text-center !text-[19px] !leading-[28px] lg:!text-[24px] lg:!leading-[34px]">A structured process. A dedicated team. A shared commitment to getting the hire right.</p>
+          <div className="mt-9"><StepsTimeline items={STEPS.map((x) => ({ ...x, d: "" }))} hd={hd} /></div>
           <div className="mt-6 text-center"><Link href="/contact" className={btn}>Start Your Hiring Journey</Link></div>
         </div>
       </section>
@@ -376,7 +367,6 @@ export default function ServicesNew() {
           <Reveal>
             <p className={`${EYEBROW} text-center`} style={{ color: RED }}>What makes us different</p>
             <h2 style={hd} className={`${H2} mx-auto mt-3 max-w-[900px] text-center`}>Greater reach. Deeper expertise. <span className="kw !text-[30px] !font-medium lg:!text-[44px]">Better hiring conversations.</span></h2>
-            <p className="mx-auto mt-4 max-w-[760px] text-center text-[17px] leading-[27px] text-[#444]">We believe recruitment works best when scale and personal attention complement each other. Our fully remote recruitment model brings together professionals across India, allowing us to combine the reach of a distributed network with the expertise and accountability of dedicated recruiters.</p>
           </Reveal>
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {ADVANTAGES.map((a, i) => (
@@ -391,7 +381,6 @@ export default function ServicesNew() {
               </Float>
             ))}
           </div>
-          <p className="kw mx-auto mt-8 max-w-[760px] text-center !text-[19px] !leading-[28px] lg:!text-[24px] lg:!leading-[34px]">Your recruitment challenges deserve more than a standard approach. They deserve a partner who understands what is at stake.</p>
         </div>
       </section>
 
@@ -409,12 +398,10 @@ export default function ServicesNew() {
                   <span aria-hidden style={{ ...hd, color: p.f }} className="pointer-events-none absolute -bottom-6 -right-2 text-[130px] font-bold leading-none opacity-[0.12]">0{i + 1}</span>
                   <h3 style={hd} className="relative text-[24px] font-semibold leading-[30px]">{p.t}</h3>
                   <p className="kw relative mt-1 !text-[16px]" style={{ color: p.f }}>{p.tag}</p>
-                  <p className="relative mt-3 text-[15px] leading-[24px] text-[#3b252a]/85">{p.d}</p>
                 </div>
               </Reveal>
             ))}
           </div>
-          <p className="kw mx-auto mt-8 max-w-[720px] text-center !text-[19px] !leading-[28px] lg:!text-[24px] lg:!leading-[34px]">Different stages of business. Different talent priorities. Recruitment solutions that evolve with you.</p>
         </div>
       </section>
 
@@ -424,10 +411,7 @@ export default function ServicesNew() {
           <Reveal>
             <p className={`${EYEBROW} text-center`} style={{ color: RED }}>Our work. Our relationships.</p>
             <h2 style={hd} className={`${H2} mt-3 text-center`}>Great partnerships are built <span className="kw !text-[30px] !font-medium lg:!text-[44px]">on shared success.</span></h2>
-            <div className="mx-auto mt-4 max-w-[740px] space-y-3 text-center text-[17px] leading-[27px] text-[#444]">
-              <p>We measure the value of our work not simply by the positions we help fill, but by the professional relationships we build and the long-term progress we help enable.</p>
-              <p>Across industries and stages of growth, businesses choose Hireginie to support their talent requirements with expertise, consistency and care.</p>
-            </div>
+            
           </Reveal>
           <div className="mx-auto mt-8 grid max-w-[900px] grid-cols-1 gap-6 rounded-[22px] border border-[#efe6e8] bg-white px-6 py-8 text-center sm:grid-cols-3">
             {[["80+", "Recruitment professionals"], ["Pan India", "Talent reach"], ["Since 2021", "Building recruitment partnerships"]].map(([n, l]) => (
@@ -453,8 +437,6 @@ export default function ServicesNew() {
             </Reveal>
             <Reveal delay={0.08}>
               <div className="space-y-4 text-[17px] leading-[27px] text-[#333]">
-                <p>We believe businesses benefit when they have access to a broader range of experiences, perspectives and professional capabilities.</p>
-                <p>Our approach to recruitment recognises talent beyond geographical limitations, career breaks and conventional backgrounds.</p>
                 <p>Through the Hireginie Recruiter Academy, we also invest in developing recruitment professionals from underrepresented backgrounds, creating meaningful career pathways while expanding the perspectives within our own talent network.</p>
               </div>
               <p className="kw mt-5 !text-[19px] !leading-[28px] lg:!text-[22px] lg:!leading-[32px]">It is part of our commitment to building a recruitment business where professional excellence and inclusive opportunity go hand in hand.</p>
@@ -470,7 +452,7 @@ export default function ServicesNew() {
           <p className={`${EYEBROW} text-center`} style={{ color: GOLD }}>Before we begin</p>
           <h2 style={hd} className={`${H2} mt-3 text-center`}>Everything you need to know about working with us.</h2>
           <div className="mx-auto mt-8 max-w-[850px]">
-            {FAQ.map((f, i) => (
+            {FAQ.slice(0, 6).map((f, i) => (
               <details key={f.q} open={i === 0} className="group border-t border-[#e6dadd] py-5 last:border-b">
                 <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-[18px] font-medium [&::-webkit-details-marker]:hidden">
                   <span style={hd}>{f.q}</span>
@@ -489,7 +471,6 @@ export default function ServicesNew() {
           <div className="rounded-[26px] bg-[#fbe3e6] px-6 py-12 text-center lg:py-[64px]">
             <p className={EYEBROW} style={{ color: RED }}>Your ambition. Our expertise.</p>
             <h2 style={hd} className="mx-auto mt-3 max-w-[820px] text-[32px] font-semibold leading-[1.1] lg:text-[52px]">The future of your business begins with <span className="kw !text-[32px] !font-medium lg:!text-[52px]">the people you hire today.</span></h2>
-            <p className="mx-auto mt-5 max-w-[700px] text-[17px] leading-[27px] text-[#3b252a]/85">Whether you are building your first team, expanding your workforce or searching for your next exceptional leader, we are here to help you find the people who can move your business forward. Let&rsquo;s understand what you are building and find the talent to help you get there.</p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <Link href="/contact" className={btn}>Book a Consultation</Link>
               <Link href="/contact" className={btnLine}>Share Your Hiring Requirements</Link>
