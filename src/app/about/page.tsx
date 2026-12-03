@@ -9,6 +9,7 @@ import { ScrollBar, Float } from "@/components/about/ScrollFx";
 import TalentVenn from "@/components/about/TalentVenn";
 import LogoMarquee from "@/components/LogoMarquee";
 
+// Preview of the About page built from the ChatGPT blueprint. The live /about page is untouched.
 export const metadata = {
   title: "About Hireginie Talent Cloud | Recruitment Firm in India",
   description:
@@ -91,7 +92,7 @@ const jsonLd = {
 const btn = "rounded-lg bg-[#b93743] px-6 py-3 text-[15px] font-medium text-white transition hover:bg-[#9c2d39]";
 const btnLine = "rounded-lg border border-[#b93743] px-6 py-3 text-[15px] font-medium text-[#b93743] transition hover:bg-white";
 
-export default function About() {
+export default function AboutNew() {
   return (
     <div className="page-scale bg-[#fffdfb] text-[#3b252a]" style={{ fontFamily: "Satoshi, sans-serif" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
