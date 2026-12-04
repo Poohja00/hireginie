@@ -1,3 +1,4 @@
+import { HomeFaqs } from "@/components/home/HomeMore";
 import Link from "next/link";
 import { Domine } from "next/font/google";
 import Reveal from "@/components/Reveal";
@@ -70,7 +71,7 @@ export default function About() {
   return (
     <div className="page-scale bg-white" style={{ fontFamily: "Satoshi, sans-serif", color: INK }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <style>{`.lift,.card{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease}.card{box-shadow:0 1px 2px rgba(59,37,42,.04),0 10px 30px -18px rgba(59,37,42,.16)}.lift:hover,.card:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(59,37,42,.05),0 24px 44px -22px rgba(59,37,42,.28)}.ttl{letter-spacing:-.015em}.eb{display:inline-flex;align-items:center;gap:10px}.eb::before{content:"";width:22px;height:1px;background:currentColor;opacity:.7}.text-center .eb::after,.eb.c::after{content:"";width:22px;height:1px;background:currentColor;opacity:.7}.hair{height:1px;background:linear-gradient(90deg,transparent,rgba(59,37,42,.12),transparent)}.kw{font-family:${domine.style.fontFamily} !important;font-style:italic;color:${RED};font-weight:400}`}</style>
+      <style>{`.lift,.card{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease,border-color .4s ease}.card{box-shadow:0 1px 2px rgba(59,37,42,.04),0 10px 30px -18px rgba(59,37,42,.16)}.lift:hover,.card:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(59,37,42,.05),0 24px 44px -22px rgba(59,37,42,.28)}.ttl{letter-spacing:-.015em}.eb{display:inline-flex;align-items:center;gap:10px}.hair{height:1px;background:linear-gradient(90deg,transparent,rgba(59,37,42,.12),transparent)}.kw{font-family:${domine.style.fontFamily} !important;font-style:italic;color:${RED};font-weight:400}`}</style>
 
       <WarmHero hd={hd} />
 
@@ -119,7 +120,7 @@ export default function About() {
             <div className="mt-8 flex flex-col items-center gap-5 text-center">
               <div className="flex flex-wrap justify-center gap-2">
                 {SERVICES.map((s) => (
-                  <span key={s} className="rounded-full border border-[#3b252a]/[0.08] bg-white px-4 py-2 text-[14px] shadow-[0_1px_2px_rgba(59,37,42,.04)] transition hover:border-[#b93743]/40 hover:text-[#b93743]">{s}</span>
+                  <span key={s} className="pm-chip rounded-full border border-[#3b252a]/[0.08] bg-white px-4 py-2 text-[14px] shadow-[0_1px_2px_rgba(59,37,42,.04)]">{s}</span>
                 ))}
               </div>
               <Link href="/services" className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[#b93743]">Explore our solutions <span className="transition group-hover:translate-x-1">&rarr;</span></Link>
@@ -174,20 +175,20 @@ export default function About() {
       />
 
       {/* Values */}
-      <section className={`${SOFTBG} ${SEC}`}>
-        <div className="pw">
+      <section className={`relative overflow-hidden ${SOFTBG} ${SEC}`}>
+        <span aria-hidden className="pm-blob right-[-120px] top-[10%] h-[300px] w-[380px] bg-[#f6e3bd] opacity-50" style={{ animationDelay: "-6s" }} />
+        <div className="pw relative">
           <Reveal>
             <div className="mx-auto max-w-[860px] text-center">
-              <p className={EYEBROW} style={{ color: GOLD }}>What we stand for</p>
+              <p className={EYEBROW} style={{ color: RED }}>What we stand for</p>
               <h2 style={hd} className={`${H2} mt-3`}>Excellence in what we&nbsp;do. <span className="kw block">Integrity in how we do&nbsp;it.</span></h2>
             </div>
           </Reveal>
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:mt-10 lg:grid-cols-5 lg:gap-4">
             {VALUES.map((v, i) => (
               <Reveal key={v.t} delay={i * 0.05} className="h-full">
-                <div className={`${CARD} group relative flex h-full gap-4 overflow-hidden p-5 lg:block lg:p-6`}>
-                  <span aria-hidden className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 transition duration-500 group-hover:scale-x-100" style={{ background: v.c }} />
-                  <span style={{ ...hd, color: v.c }} className="shrink-0 text-[22px] leading-none opacity-80 lg:text-[30px]">0{i + 1}</span>
+                <div className="pm-tile pm-glow group relative flex h-full gap-4 rounded-[20px] p-5 lg:block lg:p-6">
+                  <span style={hd} className="pm-num shrink-0 text-[24px] leading-none lg:text-[32px]">0{i + 1}</span>
                   <div className="hair my-4 hidden lg:block" />
                   <div>
                     <h3 style={hd} className="ttl text-[17px] font-medium leading-[1.3] lg:text-[18px]">{v.t}</h3>
@@ -242,24 +243,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className={SEC}>
-        <div className="pw">
-          <div className="text-center"><p className={EYEBROW} style={{ color: GOLD }}>Questions</p></div>
-          <h2 style={hd} className={`${H2} mt-3 text-center`}>A little more about Hireginie.</h2>
-          <div className="mx-auto mt-10 max-w-[820px] space-y-3">
-            {FAQ.map((f, i) => (
-              <details key={f.q} open={i === 0} className={`${CARD} group px-6 py-4 open:border-[#b93743]/20 lg:px-7`}>
-                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 text-[18px] font-medium [&::-webkit-details-marker]:hidden">
-                  <span style={hd}>{f.q}</span>
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#fdeef0] text-[20px] leading-none text-[#b93743] transition duration-300 group-open:rotate-45">+</span>
-                </summary>
-                <p className="mt-2 pb-2 text-[16px] leading-[26px]" style={{ color: SOFT }}>{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <HomeFaqs items={FAQ} />
     </div>
   );
 }

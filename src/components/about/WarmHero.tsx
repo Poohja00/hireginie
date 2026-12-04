@@ -5,15 +5,29 @@ import { useLayoutEffect, useState } from "react";
 
 const RED = "#b93743", GOLD = "#a8853f", TEAL = "#316B64", SOFT = "#6b5a5d";
 const WORDS = ["a small town.", "a career break.", "a home office.", "every corner of India."];
-const TILES = [
+export type Tile = { l: string; bg: string; c: string } & ({ to: number; from: number; s: string } | { text: string });
+const TILES: Tile[] = [
   { to: 2021, from: 2000, s: "", l: "Founded", bg: "#fdeef0", c: RED },
   { to: 80, from: 0, s: "+", l: "Recruiters and specialists", bg: "#faf3e4", c: GOLD },
   { to: 100, from: 0, s: "%", l: "Remote, always", bg: "#e9f3f1", c: TEAL },
   { text: "Pan India", l: "Hiring reach", bg: "#ffffff", c: RED },
-] as const;
+];
+const ABOUT = {
+  eyebrow: "About Hireginie",
+  lead: "Sometimes it lives in",
+  sub: "A fully remote, Pan India recruitment firm helping businesses hire well, and opening careers for people ready to return to work.",
+  primary: { href: "/contact", label: "Book a consultation" },
+  secondary: { href: "/programs", label: "Explore programs" },
+};
 
-// Small About hero: drifting brand-tint glows, a rotating line, and stat tiles that count up on load.
-export default function WarmHero({ hd }: { hd: React.CSSProperties }) {
+// Small warm hero: drifting brand-tint glows, a rotating line, and stat tiles that count up on load. Defaults are the About page's.: drifting brand-tint glows, a rotating line, and stat tiles that count up on load.
+export default function WarmHero({
+  hd, title, eyebrow = ABOUT.eyebrow, lead = ABOUT.lead, words = WORDS, sub = ABOUT.sub,
+  primary = ABOUT.primary, secondary = ABOUT.secondary, tiles = TILES,
+}: {
+  hd: React.CSSProperties; title?: React.ReactNode; eyebrow?: string; lead?: string; words?: string[]; sub?: string;
+  primary?: { href: string; label: string }; secondary?: { href: string; label: string }; tiles?: Tile[];
+}) {
   // Starts at the real numbers so server HTML and no-JS visitors see them; the browser replays the count-up before first paint.
   const [p, setP] = useState(1);
   const [w, setW] = useState(0);
@@ -29,9 +43,9 @@ export default function WarmHero({ hd }: { hd: React.CSSProperties }) {
       if (k < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    const id = setInterval(() => setW((x) => (x + 1) % WORDS.length), 2400);
+    const id = setInterval(() => setW((x) => (x + 1) % words.length), 2400);
     return () => { cancelAnimationFrame(raf); clearInterval(id); };
-  }, []);
+  }, [words.length]);
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#fdf1f2] to-white py-12 lg:py-[64px]">
@@ -56,25 +70,25 @@ export default function WarmHero({ hd }: { hd: React.CSSProperties }) {
       <div className="pw relative grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-[72px]">
         <div>
           <span className="wh-in inline-flex items-center gap-2 rounded-full border border-[#b93743]/20 bg-white/70 px-3.5 py-1.5 text-[13px] font-medium" style={{ color: RED }}>
-            <span className="wh-dot h-2 w-2 rounded-full" style={{ background: RED }} /> About Hireginie
+            <span className="wh-dot h-2 w-2 rounded-full" style={{ background: RED }} /> {eyebrow}
           </span>
           <h1 style={{ ...hd, animationDelay: ".1s" }} className="wh-in mt-5 text-[38px] font-medium leading-[1.1] lg:text-[56px]">
-            Talent has no single <span className="kw wh-line">address.</span>
+            {title ?? <>Talent has no single <span className="kw wh-line">address.</span></>}
           </h1>
           <p style={{ color: SOFT, animationDelay: ".2s" }} className="wh-in mt-4 text-[19px] lg:text-[22px]">
-            Sometimes it lives in <span key={w} className="wh-word font-medium" style={{ color: TEAL }}>{WORDS[w]}</span>
+            {lead} <span key={w} className="wh-word font-medium" style={{ color: TEAL }}>{words[w]}</span>
           </p>
           <p style={{ color: SOFT, animationDelay: ".3s" }} className="wh-in mt-4 max-w-[520px] text-[16px] leading-[1.7] lg:text-[17px]">
-            A fully remote, Pan India recruitment firm helping businesses hire well, and opening careers for people ready to return to work.
+            {sub}
           </p>
           <div style={{ animationDelay: ".4s" }} className="wh-in mt-7 flex flex-wrap gap-3">
-            <Link href="/contact" className="rounded-lg bg-[#b93743] px-6 py-3 text-[15px] font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#9c2d39]">Book a consultation</Link>
-            <Link href="/programs" className="rounded-lg border border-[#3b252a]/20 bg-white px-6 py-3 text-[15px] font-medium transition hover:-translate-y-0.5 hover:border-[#b93743] hover:text-[#b93743]">Explore programs</Link>
+            <Link href={primary.href} className="rounded-lg bg-[#b93743] px-6 py-3 text-[15px] font-medium text-white transition hover:-translate-y-0.5 hover:bg-[#9c2d39]">{primary.label}</Link>
+            <Link href={secondary.href} className="rounded-lg border border-[#3b252a]/20 bg-white px-6 py-3 text-[15px] font-medium transition hover:-translate-y-0.5 hover:border-[#b93743] hover:text-[#b93743]">{secondary.label}</Link>
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          {TILES.map((t, i) => (
+          {tiles.map((t, i) => (
             <div key={t.l} style={{ background: t.bg, animationDelay: `${0.2 + i * 0.1}s` }} className="wh-in wh-tile rounded-2xl border border-[#3b252a]/[0.06] p-5 lg:p-6">
               <p style={{ ...hd, color: t.c }} className="text-[30px] font-medium leading-none tabular-nums lg:text-[38px]">
                 {"to" in t ? Math.round(t.from + (t.to - t.from) * p) + t.s : t.text}

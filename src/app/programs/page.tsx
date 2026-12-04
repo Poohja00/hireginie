@@ -1,6 +1,6 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Certificate01Icon, Home01Icon, Rocket01Icon, UserGroup02Icon, UserMultiple02Icon, Video01Icon } from "@hugeicons/core-free-icons";
-import SitePage, { CARD, wrap } from "@/components/SitePage";
+import SitePage, { wrap } from "@/components/SitePage";
 import Reveal from "@/components/Reveal";
 import ProgramTabs from "./ProgramTabs";
 import ProgramQuiz from "./ProgramQuiz";
@@ -37,14 +37,15 @@ export default function Programs() {
 
       <ProgramTabs />
 
-      <section className="bg-[#fbf9f9] py-10 lg:py-12">
-        <div className={wrap}>
+      <section className="relative overflow-hidden bg-[#fbf9f9] py-10 lg:py-12">
+        <span aria-hidden className="pm-blob right-[-120px] top-[-80px] h-[300px] w-[420px] bg-[#f6e3bd] opacity-50" />
+        <div className={`${wrap} relative`}>
           <h2 className="text-center text-[26px] font-semibold leading-tight lg:text-[32px]">What you get with us</h2>
           <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {DETAILS.map((d, idx) => (
               <Reveal key={d.t} delay={idx * 0.05}>
-                <div className={`${CARD} flex h-full gap-4 p-5`}>
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#fff1f3] text-accent"><HugeiconsIcon icon={d.i} size={22} /></span>
+                <div className="pm-tile pm-glow flex h-full gap-4 rounded-2xl p-5">
+                  <span className="pm-ico grid h-11 w-11 shrink-0 place-items-center rounded-xl"><HugeiconsIcon icon={d.i} size={21} strokeWidth={1.6} /></span>
                   <div>
                     <h3 className="text-[17px] font-semibold leading-snug">{d.t}</h3>
                     <p className="mt-1 text-[14px] leading-[21px] text-[#4a3a3d]">{d.d}</p>

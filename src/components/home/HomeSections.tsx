@@ -82,8 +82,8 @@ export function HomeServices() {
         <div className="hm-pad mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
             <motion.div key={s.t} {...rise(i)}>
-              <Link href="/services" className="group block h-full rounded-2xl border border-[#efe6e8] bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#e8c7cc] hover:shadow-[0_24px_50px_-30px_rgba(120,30,50,0.35)]">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#fff1f3] text-[#b93743]" aria-hidden><HugeiconsIcon icon={s.i} size={22} /></span>
+              <Link href="/services" className="pm-tile pm-glow group block h-full rounded-2xl p-7">
+                <span className="pm-ico grid h-11 w-11 place-items-center rounded-xl" aria-hidden><HugeiconsIcon icon={s.i} size={22} strokeWidth={1.6} /></span>
                 <h3 style={hd} className="mt-5 flex items-center justify-between text-[19px] font-semibold tracking-[-0.01em] text-[#3b252a]">
                   {s.t}
                   <HugeiconsIcon icon={ArrowRight02Icon} size={18} className="text-[#b93743] opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
@@ -159,7 +159,7 @@ export function HomeProof() {
             <div className="mt-5 flex flex-1 flex-col divide-y divide-[#f0e3e5] rounded-2xl border border-[#f0e3e5]">
               {PROOF.map((x, k) => (
                 <motion.div key={x.t} {...rise(k)} className="flex flex-1 items-center gap-4 px-5 py-3">
-                  <p style={hd} className="w-[120px] shrink-0 text-[34px] font-semibold leading-none text-[#b93743]"><CountUp value={x.n} /></p>
+                  <p style={hd} className="pm-num w-[120px] shrink-0 text-[34px] font-semibold leading-none"><CountUp value={x.n} /></p>
                   <div>
                     <p className="text-[18px] font-semibold text-[#3b252a]">{x.t}</p>
                     <p className="mt-0.5 text-[15px] leading-snug text-[#6a5559]">{x.d}</p>
@@ -223,7 +223,6 @@ export function HomePrograms() {
                 <div className="hm-prog-img hidden w-[38%] place-items-center rounded-xl bg-gradient-to-br from-[#fcd9df] to-[#fdf1f0] text-[#b93743] sm:grid" aria-hidden><HugeiconsIcon icon={p.i} size={56} /></div>
                 <div className="hm-prog-txt flex flex-1 flex-col justify-center p-7">
                   <h3 style={hd} className="text-[24px] font-medium text-[#3b252a]">{p.tag}</h3>
-                  <span className="hm-prog-rule mt-2 block h-[3px] w-[66px]" style={{ background: RED }} />
                   <p className="hm-prog-t mt-5 text-[16px] font-bold text-[#3b252a]">{p.t}</p>
                   <p className="hm-prog-d mt-3 text-[14px] leading-relaxed text-[#333]">{p.d}</p>
                   {/* plain link so the programs page opens at this section */}

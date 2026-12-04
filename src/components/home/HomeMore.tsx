@@ -46,8 +46,9 @@ export function HomeInsights() {
   );
 }
 
-export function HomeFaqs() {
-  const faqs = LEGAL.find((s) => s.id === "faqs")?.blocks.slice(0, 6) ?? [];
+// Home's FAQ list; About and Solutions pass their own questions.
+export function HomeFaqs({ items }: { items?: { q: string; a: string }[] }) {
+  const faqs = items?.map((f) => ({ h: f.q, p: f.a })) ?? LEGAL.find((s) => s.id === "faqs")?.blocks.slice(0, 6) ?? [];
   return (
     <section className="hm-sec hm-end bg-white pb-12 pt-12">
       <div className={WRAP}>

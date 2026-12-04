@@ -16,6 +16,9 @@ const domine = Domine({ subsets: ["latin"], weight: ["400", "500", "600", "700"]
 type IconSvgObject = React.ComponentProps<typeof HugeiconsIcon>["icon"];
 
 
+// where each stage sits on the hero picture, in percent
+const HERO_STAGES = [["Brief", 21, 80], ["Search", 43, 64], ["Shortlist", 63, 50], ["Offer", 82, 37]] as const;
+
 const STATS = [
   // TODO-CLEANUP: 750+ is a stand-in number, replace with the real count before launch
   { n: "750+", l: "Successful hires", i: UserCheck01Icon },
@@ -132,39 +135,42 @@ export default function HomeLanding() {
   return (
     <main className="bg-white text-[#3b252a] [&_h1]:[font-family:inherit] [&_h2]:[font-family:inherit] [&_h3]:[font-family:inherit]" style={{ fontFamily: "Satoshi, sans-serif" }}>
       <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" precedence="default" />
-      {/* Hero */}
-      <section className="hm-hero relative overflow-hidden bg-gradient-to-b from-[#fcd9df] via-[#fde8ec] to-white">
-          <div className="hm-hero-in grid items-center gap-6 px-6 pb-4 pt-[84px]">
-            <div className="hm-hero-text">
-              <motion.h1 variants={rise} custom={0} initial="hidden" animate="show" className="hm-tag text-[14px] font-semibold text-[#3b252a]">IT and Non-IT Recruitment for Growing Teams</motion.h1>
-              <motion.p style={hd} variants={rise} custom={1} initial="hidden" animate="show" className="hm-h1 mt-0 text-[40px] font-semibold leading-[1.3] text-[#3b252a]">
-                Your Next Great Hire{" "}<br className="hidden lg:block" /><span className="text-[#b93743]">Starts Here.</span>
-              </motion.p>
-              <motion.p variants={rise} custom={2} initial="hidden" animate="show" className="hm-p mt-6 text-[15px] leading-relaxed text-[#3b252a]">
-                We help startups and enterprises across India hire for IT, non-IT, leadership and volume roles, with recruiters who know your industry.
-              </motion.p>
-              <motion.div variants={rise} custom={3} initial="hidden" animate="show" className="hm-btn-wrap mt-6 flex flex-wrap gap-3">
-                <Link href="/contact" className="hm-btn inline-block cursor-pointer rounded-lg bg-gradient-to-r from-[#c0344f] to-[#ee6a76] px-8 py-3.5 text-center text-[14px] font-semibold text-white shadow-[0_10px_30px_rgba(192,52,79,0.35)] transition-transform hover:-translate-y-0.5">Start Hiring</Link>
-                <Link href="/contact?for=join" className="hm-btn inline-block cursor-pointer rounded-lg border-[1.5px] border-[#b93743] bg-white/70 px-8 py-3.5 text-center text-[14px] font-semibold text-[#b93743] transition-colors hover:bg-[#b93743] hover:text-white">Join Us</Link>
-              </motion.div>
-            </div>
-            <div className="hm-img">
-              <Image src="/hero-illustration-red-v4.webp" alt="Illustration of the Hireginie hiring process from sourcing to offer" width={816} height={673} priority sizes="(min-width:1024px) 50vw, 100vw" className="ml-auto h-auto max-h-[calc(100svh-150px)] w-full object-contain object-right [mask-image:radial-gradient(ellipse_at_center,#000_62%,transparent_100%)]" />
-            </div>
+      {/* Hero: cinematic. Centred headline, the hiring journey wide underneath and blended into the background, numbers below */}
+      <section className="relative overflow-hidden bg-[#feedf0]">
+        <style>{`.hm-shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.9) 50%,transparent 70%);transform:translateX(-100%);animation:hm-shine 4s ease-in-out infinite}@keyframes hm-shine{60%,100%{transform:translateX(100%)}}@media (prefers-reduced-motion:reduce){.hm-shine::after{display:none}}`}</style>
+        <span aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(40% 40% at 78% 62%,rgba(255,226,170,.35) 0%,rgba(255,226,170,0) 70%),radial-gradient(45% 50% at 15% 10%,rgba(252,217,223,.9) 0%,rgba(252,217,223,0) 70%)" }} />
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />
+        <div className="pw relative pb-10 pt-[100px] lg:pb-12 lg:pt-[112px]">
+          <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-4">
+          <div>
+          <motion.h1 variants={rise} custom={0} initial="hidden" animate="show" className="hm-shine relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-[#c9a15a]/50 bg-white/75 px-4 py-2 text-[13px] font-semibold text-[#3b252a] lg:text-[14px]">
+            <span aria-hidden className="h-2 w-2 rounded-full bg-[#c9a15a] shadow-[0_0_10px_#ffd99a]" />IT and Non-IT Recruitment for Growing Teams
+          </motion.h1>
+          <motion.p variants={rise} custom={1} initial="hidden" animate="show" className="mt-6 text-[42px] font-bold leading-[1.05] tracking-[-0.04em] text-[#3b252a] sm:text-[56px] lg:text-[64px]">
+            Your next great hire <span style={{ whiteSpace: "nowrap", background: "linear-gradient(90deg,#b93743,#e06b62 55%,#c9a15a)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>starts here.</span>
+          </motion.p>
+          <motion.p variants={rise} custom={2} initial="hidden" animate="show" className="mt-6 max-w-[540px] text-[17px] leading-[1.6] text-[#4a3a3d] lg:text-[19px]">
+            We help startups and enterprises across India hire for IT, non-IT, leadership and volume roles, with recruiters who know your industry.
+          </motion.p>
+          <motion.div variants={rise} custom={3} initial="hidden" animate="show" className="mt-8 flex flex-wrap gap-3">
+            <Link href="/contact" className="rounded-full px-8 py-4 text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(185,55,67,.7)] transition-transform hover:-translate-y-0.5 lg:text-[16px]" style={{ background: "linear-gradient(135deg,#b93743,#e06b62)" }}>Start Hiring</Link>
+            <Link href="/contact?for=join" className="rounded-full border border-[#b93743]/40 bg-white/60 px-8 py-4 text-[15px] font-semibold text-[#b93743] transition-colors hover:border-[#b93743] hover:bg-white lg:text-[16px]">Join Us</Link>
+          </motion.div>
           </div>
-        </section>
-
-      {/* Numbers */}
-      <section className="hm-sec-strip relative z-10 bg-white px-6 pt-8 lg:px-0 lg:pt-0">
-        <div className="hm-wrap">
-          <div className="hm-strip grid grid-cols-2 gap-y-6 rounded-2xl bg-white py-6 shadow-[0_14px_44px_rgba(120,30,50,0.12)] md:grid-cols-4">
+          <div className="relative aspect-video w-full lg:scale-[1.12] lg:origin-left">
+            <div className="absolute inset-0" style={{ maskImage: "linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 16%,#000 82%,transparent)", maskComposite: "intersect", WebkitMaskComposite: "source-in" }}><Image src="/hero-journey.webp" alt="Professionals climb from a hiring brief, through search and shortlist, to a glowing gold door" fill priority unoptimized className="object-cover" /></div>
+            {HERO_STAGES.map(([t, x, y], i) => (
+              <span key={t} className="absolute flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/80 bg-white/85 px-2 py-0.5 text-[10px] font-semibold shadow-[0_10px_24px_-14px_rgba(120,30,50,.5)] sm:px-2.5 sm:py-1 sm:text-[12px]" style={{ left: `${x}%`, top: `${y + 9}%` }}>
+                <span className="pm-num font-bold">0{i + 1}</span>{t}
+              </span>
+            ))}
+          </div>
+          </div>
+          <div className="mt-8 grid grid-cols-2 gap-y-5 rounded-2xl border border-white/80 bg-white/70 py-5 text-left backdrop-blur md:grid-cols-4">
             {STATS.map((x, i) => (
-              <div key={x.l} className={`flex items-center justify-center gap-3 px-3 ${i ? "md:border-l md:border-black/10" : ""}`}>
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#fceced] text-[#b93743]"><HugeiconsIcon icon={x.i} size={22} /></span>
-                <div>
-                  <p style={hd} className="text-[22px] font-semibold leading-tight text-[#3b252a]"><CountUp value={x.n} /></p>
-                  <p className="text-[13px] font-medium text-[#b3203f]">{x.l}</p>
-                </div>
+              <div key={x.l} className={`px-5 lg:px-7 ${i % 2 ? "border-l border-[#3b252a]/10" : ""} ${i === 2 ? "md:border-l md:border-[#3b252a]/10" : ""}`}>
+                <p className="pm-num text-[26px] font-extrabold leading-none tracking-[-0.02em] lg:text-[32px]"><CountUp value={x.n} /></p>
+                <p className="mt-1.5 text-[13px] font-medium text-[#6b5a5d] lg:text-[14px]">{x.l}</p>
               </div>
             ))}
           </div>
@@ -173,7 +179,7 @@ export default function HomeLanding() {
 
       {/* Trusted by */}
       <section className="hm-trusted bg-[#fffafa] pb-12 pt-20">
-        <h2 style={{ ...hd, color: "#8a7a7e" }} className="text-center text-[clamp(16px,1.6vw,19px)] font-medium">Trusted by growing businesses across India</h2>
+        <h2 className="text-center text-[clamp(16px,1.6vw,19px)] font-semibold"><span className="pm-num">Trusted by growing businesses across India</span></h2>
         <div className="marquee marquee-mask mt-8 overflow-hidden">
           <div className="animate-marquee flex w-max">
             {[...LOGOS, ...LOGOS].map((f, i) => (
@@ -198,7 +204,7 @@ export default function HomeLanding() {
           <p className="hm-sub mt-3 text-[17px] text-[#5a4a4d]">24 industries, from fintech and BFSI to D2C, FMCG and manufacturing.</p>
           <div className="hm-pad mx-auto mt-10 flex flex-wrap justify-center gap-2.5">
             {INDUSTRIES.map((x, k) => (
-              <motion.span key={x.n} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px 0px -15% 0px" }} transition={{ delay: (k % 8) * 0.04, duration: 0.45 }} className="inline-flex items-center gap-2 rounded-full border border-[#efe6e8] bg-white px-4 py-2 text-[14px] text-[#3a2c30] transition-colors duration-300 hover:border-[#b93743] hover:text-[#b93743]">
+              <motion.span key={x.n} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px 0px -15% 0px" }} transition={{ delay: (k % 8) * 0.04, duration: 0.45 }} className="pm-chip inline-flex items-center gap-2 rounded-full border border-[#efe6e8] bg-white px-4 py-2 text-[14px] text-[#3a2c30]">
                 <HugeiconsIcon icon={x.i} size={16} className="text-[#b93743]" />{x.n}
               </motion.span>
             ))}
