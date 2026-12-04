@@ -72,7 +72,7 @@ function place(i: number) {
 }
 
 
-export default function TeamMeeting({ hd, title = "A team of 80+, working as one", sub = "Recruiters, sourcers and specialists across India, each with their own background and craft, bringing depth, discipline and care to every search.", sides = false, eyebrow, footer, after, sideLeft, className = "bg-white py-16 lg:py-[88px]" }: { hd: CSSProperties; footer?: ReactNode; after?: ReactNode; sideLeft?: ReactNode; className?: string; title?: string; sub?: string; sides?: boolean; eyebrow?: string }) {
+export default function TeamMeeting({ hd, title = "A team of 80+, working as one", sub = "Recruiters, sourcers and specialists across India, each with their own background and craft, bringing depth, discipline and care to every search.", sides = false, eyebrow, footer, after, sideLeft, className = "bg-white py-16 lg:py-[88px]", speaker = true }: { speaker?: boolean; hd: CSSProperties; footer?: ReactNode; after?: ReactNode; sideLeft?: ReactNode; className?: string; title?: string; sub?: string; sides?: boolean; eyebrow?: string }) {
   return (
     <section className={className}>
       <div className="pw">
@@ -91,7 +91,7 @@ export default function TeamMeeting({ hd, title = "A team of 80+, working as one
             <>
               <div className="absolute right-[calc(100%+24px)] top-1/2 hidden w-[190px] -translate-y-1/2 text-right min-[1200px]:block min-[1440px]:right-[calc(100%+36px)] min-[1440px]:w-[200px]">
                 <span className="ml-auto block h-px w-10 bg-[#b93743]" />
-                <p style={hd} className="mt-4 text-[22px] font-semibold leading-[30px] text-[#3b252a]">We work from different places.</p>
+                <p style={hd} className="mt-4 text-[24px] font-semibold leading-[34px] text-[#3b252a]">We work from different places.</p>
                 {sideLeft}
               </div>
               <div className="absolute left-[calc(100%+24px)] top-1/2 hidden w-[190px] -translate-y-1/2 min-[1200px]:block min-[1440px]:left-[calc(100%+36px)] min-[1440px]:w-[200px]">
@@ -114,7 +114,7 @@ export default function TeamMeeting({ hd, title = "A team of 80+, working as one
             {PEOPLE.map((p, i) => (
               <div key={p.n} tabIndex={0} aria-label={`${p.n}, ${p.r}, ${p.c}`} className="group/tile relative aspect-[16/9] outline-none hover:z-30 focus:z-30">
                 <div
-                  className={`absolute inset-0 overflow-hidden rounded-[4px] border [&_svg]:saturate-[.55] [&_svg]:brightness-[.97] transition-all duration-200 group-hover/tile:scale-[1.25] group-hover/tile:border-[#5f6877] group-hover/tile:shadow-[0_0_14px_rgba(95,104,119,0.55)] group-focus/tile:scale-[1.25] group-focus/tile:border-[#5f6877] ${i === 23 ? "border-[#5f6877] shadow-[0_0_0_1px_#5f6877,0_0_10px_rgba(95,104,119,0.5)]" : "border-white/70"}`}
+                  className={`absolute inset-0 overflow-hidden rounded-[4px] border [&_svg]:saturate-[.55] [&_svg]:brightness-[.97] transition-all duration-200 group-hover/tile:scale-[1.25] group-hover/tile:border-[#5f6877] group-hover/tile:shadow-[0_0_14px_rgba(95,104,119,0.55)] group-focus/tile:scale-[1.25] group-focus/tile:border-[#5f6877] ${speaker && i === 23 ? "border-[#5f6877] shadow-[0_0_0_1px_#5f6877,0_0_10px_rgba(95,104,119,0.5)]" : "border-white/70"}`}
                   style={{ background: "linear-gradient(160deg,#f3f4f6,#dcdfe5)" }}
                 >
                   <Face i={i} />

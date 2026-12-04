@@ -35,16 +35,16 @@ export default function Leaders({ hd, eyebrow, className = "pb-24 pt-14 lg:pb-[1
           {sub}
         </p>
 
-        <div className="mt-9 flex flex-col gap-4 lg:mt-[40px] lg:h-[440px] lg:flex-row lg:gap-3">
+        <div className="mt-9 flex flex-col gap-3 lg:mt-[40px] lg:h-[440px] lg:flex-row lg:gap-3">
           {LEADERS.map((l) => (
             <article
               key={l.n}
               tabIndex={0}
-              className="group/l relative flex min-h-[260px] overflow-hidden rounded-[20px] border border-[#efe6e8] bg-white outline-none transition-[flex] duration-500 ease-[cubic-bezier(0.2,0.7,0.3,1)] hover:border-[#b93743] focus:border-[#b93743] lg:flex-1 lg:hover:flex-[3.4] lg:focus:flex-[3.4]"
+              className="group/l relative flex overflow-hidden lg:min-h-[260px] rounded-[20px] border border-[#efe6e8] bg-white outline-none transition-[flex] duration-500 ease-[cubic-bezier(0.2,0.7,0.3,1)] hover:border-[#b93743] focus:border-[#b93743] lg:flex-1 lg:hover:flex-[3.4] lg:focus:flex-[3.4]"
             >
               {/* Portrait: fills the card when closed, narrows to make room for the story when open */}
               <div
-                className="relative shrink-0 basis-[42%] lg:basis-full lg:transition-[flex-basis] lg:duration-500 lg:group-hover/l:basis-[250px] lg:group-focus/l:basis-[250px]"
+                className="relative hidden shrink-0 lg:block lg:basis-full lg:transition-[flex-basis] lg:duration-500 lg:group-hover/l:basis-[250px] lg:group-focus/l:basis-[250px]"
                 style={{ background: `linear-gradient(160deg, ${l.g[0]}, ${l.g[1]})` }}
               >
                 <span style={hd} className="absolute left-1/2 top-[42%] grid h-[96px] w-[96px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/85 text-[34px] font-semibold text-[#b93743]">
@@ -58,12 +58,20 @@ export default function Leaders({ hd, eyebrow, className = "pb-24 pt-14 lg:pb-[1
 
               {/* Story: visible on mobile, opens on hover on large screens */}
               <div className="flex-1 p-5 lg:absolute lg:inset-y-0 lg:left-[250px] lg:right-0 lg:flex-none lg:p-10 lg:opacity-0 lg:transition-opacity lg:duration-300 lg:group-hover/l:opacity-100 lg:group-hover/l:delay-200 lg:group-focus/l:opacity-100 lg:group-focus/l:delay-200">
-                <span className="text-[12px] uppercase tracking-[0.08em] text-[#b93743]">{l.r}</span>
-                <p style={hd} className="mt-3 text-[19px] font-medium leading-[28px] text-[#3b252a] lg:text-[26px] lg:leading-[38px]">
+                {/* Phone: compact header instead of the tall portrait */}
+                <div className="flex items-center gap-3 lg:hidden">
+                  <span style={{ ...hd, background: `linear-gradient(160deg, ${l.g[0]}, ${l.g[1]})` }} className="grid h-12 w-12 shrink-0 place-items-center rounded-full text-[17px] font-semibold text-[#b93743]">{initials(l.n)}</span>
+                  <div>
+                    <b className="block text-[16px] font-bold leading-[20px] text-[#3b252a]">{l.n}</b>
+                    <span className="block text-[13px] leading-[18px] text-[#6b5b5f]">{l.r}</span>
+                  </div>
+                </div>
+                <span className="hidden text-[12px] uppercase tracking-[0.08em] text-[#b93743] lg:inline">{l.r}</span>
+                <p style={hd} className="mt-4 text-[17px] font-medium leading-[26px] lg:mt-3 text-[#3b252a] lg:text-[26px] lg:leading-[38px]">
                   &ldquo;{l.q}&rdquo;
                 </p>
-                <span className="mt-4 block h-[3px] w-[56px] bg-[#b93743]" />
-                <p className="mt-4 text-[14px] leading-[22px] text-[#5a4a4d] lg:text-[16px] lg:leading-[26px]">{l.s}</p>
+                <span className="mt-4 hidden h-[3px] w-[56px] bg-[#b93743] lg:block" />
+                <p className="mt-4 hidden text-[14px] leading-[22px] text-[#5a4a4d] lg:block lg:text-[16px] lg:leading-[26px]">{l.s}</p>
               </div>
             </article>
           ))}
