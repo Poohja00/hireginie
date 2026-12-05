@@ -3,11 +3,11 @@ import type { Post } from "@/lib/supabase";
 // The six launch articles. Formatting in "content": blank line between blocks, "## " heading, "- " bullets,
 // "![description](/path)" picture on its own line. Pictures are in public/blog.
 const base = { author: "Hireginie Team" };
-const art = (slug: string, alt: string) => ({ slug, image_url: `/blog/${slug}.webp`, image_alt: alt });
+const art = (slug: string, alt: string) => ({ slug, image_url: `/blog/${slug}.svg`, image_alt: alt });
 
 export const SAMPLE_POSTS: Post[] = [
   {
-    ...base, ...art("ai-reshaping-recruitment", "A recruiter reviewing candidate profiles on a laptop with glowing AI connections between people"),
+    ...base, ...art("ai-reshaping-recruitment", "Candidate profiles flowing through a screening tool into a short list"),
     tag: "Hiring", created_at: "2026-05-28",
     title: "5 Ways AI Is Reshaping Modern Recruitment",
     excerpt: "Where AI helps in hiring, where it does not, and what your team should still own.",
@@ -47,7 +47,7 @@ Most teams cannot say where good candidates drop out. Tracking each stage shows 
 Let tools handle volume and repetition. Keep people on judgement, trust and closing. A good recruiter with better tools will beat either one alone.`,
   },
   {
-    ...base, ...art("building-teams-beyond-bias", "A diverse group of professionals collaborating around a table under balanced scales"),
+    ...base, ...art("building-teams-beyond-bias", "Four people of equal standing beside a shared scoring sheet"),
     tag: "Diversity", created_at: "2026-05-20",
     title: "Building Teams Beyond Bias",
     excerpt: "Practical steps to make your hiring process fair, from the job post to the offer.",
@@ -83,7 +83,7 @@ Flexible hours, a named mentor and a clear plan for the first 90 days help peopl
 Look at who applies, who is shortlisted, who gets offers and who stays. Where a group drops sharply at one stage, study that stage. Small, honest reviews every quarter do more than a once a year statement.`,
   },
   {
-    ...base, ...art("scaling-10-to-100", "A small team growing into a larger one on rising steps held together by a strong bridge"),
+    ...base, ...art("scaling-10-to-100", "Blocks growing step by step from a small team to a large one"),
     tag: "Startups", created_at: "2026-05-12",
     title: "Scaling From 10 to 100 Without Breaking",
     excerpt: "A founder's guide to hiring fast while keeping quality and culture.",
@@ -123,7 +123,7 @@ A funding round or a new product can triple hiring for a few months. Recruiters 
 A new hire who lacks tools, context or a manager's time will struggle, however good they are. A first week plan and a monthly check in for the first quarter prevent most early exits.`,
   },
   {
-    ...base, ...art("great-executive-search", "A golden chess king and a magnifying glass revealing a leader among many silhouettes"),
+    ...base, ...art("great-executive-search", "A wide market narrowing to one chosen leader"),
     tag: "Leadership", created_at: "2026-05-04",
     title: "What Great Executive Search Looks Like",
     excerpt: "How a careful leadership search runs, and the signals that separate a strong hire.",
@@ -159,7 +159,7 @@ Formal referees are chosen by the candidate. Confidential conversations with for
 Discuss notice periods, counter offers and family considerations early. After joining, agree check points at 30, 90 and 180 days. The search is successful when the leader is effective, not when the offer is signed.`,
   },
   {
-    ...base, ...art("candidate-experience", "A happy candidate walking a friendly path of milestones toward an open door"),
+    ...base, ...art("candidate-experience", "A candidate's path through application, interview and offer"),
     tag: "Process", created_at: "2026-04-26",
     title: "Designing a Candidate Experience People Love",
     excerpt: "Your hiring process is your employer brand. Here is how to make it respectful.",
@@ -199,7 +199,7 @@ The weeks between offer and joining are when many candidates change their mind. 
 After the process, send two questions: what worked, and what should change. Read the answers every month and fix one thing at a time.`,
   },
   {
-    ...base, ...art("india-talent-outlook-2026", "A stylised map of India with connected cities, skylines and rising trend arrows"),
+    ...base, ...art("india-talent-outlook-2026", "A rising trend line across several industry columns"),
     tag: "Trends", created_at: "2026-04-18",
     title: "The 2026 India Talent Outlook",
     excerpt: "Our view of where hiring is heading across technology, BFSI and beyond.",

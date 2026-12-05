@@ -18,7 +18,7 @@ export default function CtaBanner() {
           </div>
           <div className="flex w-fit flex-col items-stretch gap-2">
             <Link href="/contact?for=hire" className="inline-flex h-[52px] w-full items-center justify-center rounded-xl bg-white px-10 text-[18px] font-semibold text-[#b93743] shadow-[0_8px_18px_-8px_rgba(0,0,0,0.35)] transition-colors hover:bg-[#ffe9ed]">Start hiring</Link>
-            <p className="text-center text-[10.5px] text-[#fde3e7] sm:whitespace-nowrap">
+            <p className="whitespace-nowrap text-center text-[10.5px] text-[#fde3e7]">
               Looking for a job? <Link href="/contact?for=job" className="font-medium text-white underline underline-offset-4">Send us your CV</Link>
               <span className="mx-2 text-[#e8a0aa]">|</span>
               Want to work with us? <Link href="/contact?for=join" className="font-medium text-white underline underline-offset-4">Join Hireginie</Link>

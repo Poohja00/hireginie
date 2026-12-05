@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Post } from "@/lib/supabase";
-import SitePage from "@/components/SitePage";
+import SitePage, { CARD } from "@/components/SitePage";
 import { readTime } from "@/lib/reading";
 
 export default function PostBody({ post, backHref = "/blogs", more = [] }: { post: Post; backHref?: string; more?: Post[] }) {
@@ -21,7 +21,7 @@ export default function PostBody({ post, backHref = "/blogs", more = [] }: { pos
           <Image src={post.image_url} alt={post.image_alt || post.title} fill className="object-cover" unoptimized />
         </div>
       ) : (
-        <div className="aspect-[16/8] rounded-[18px] mb-9" style={{ background: "radial-gradient(60% 70% at 85% 15%,rgba(255,217,154,.55) 0%,rgba(255,217,154,0) 60%),linear-gradient(135deg,#fcd9df,#fdf1f0)" }} />
+        <div className="aspect-[16/8] rounded-[18px] bg-gradient-to-br from-accent-soft to-accent-2 mb-9" />
       )}
       <Body text={post.content ?? ""} />
       {more.length > 0 && (
@@ -29,7 +29,7 @@ export default function PostBody({ post, backHref = "/blogs", more = [] }: { pos
           <h2 className="text-[24px] font-semibold">Read next</h2>
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             {more.map((m) => (
-              <Link key={m.slug} href={`/blogs/${m.slug}`} className="pm-tile block rounded-2xl p-6">
+              <Link key={m.slug} href={`/blogs/${m.slug}`} className={`${CARD} block p-6 transition-transform duration-300 hover:-translate-y-1`}>
                 <span className="text-xs font-semibold uppercase tracking-wide text-accent">{m.tag ?? "Insights"} · {readTime(m.content)}</span>
                 <h3 className="mt-2 text-[18px] font-semibold leading-snug">{m.title}</h3>
                 <p className="mt-2 text-sm text-muted">{m.excerpt}</p>

@@ -6,9 +6,8 @@ import Reveal from "@/components/Reveal";
 import SitePage from "@/components/SitePage";
 import EnquiryForm from "@/components/EnquiryForm";
 import LogoMarquee from "@/components/LogoMarquee";
-import { HomeFaqs } from "@/components/home/HomeMore";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Call02Icon, Mail02Icon } from "@hugeicons/core-free-icons";
+import { Add01Icon, Call02Icon, Mail02Icon } from "@hugeicons/core-free-icons";
 
 const wrap = "pw";
 
@@ -34,9 +33,8 @@ export default function Contact() {
   const c = COPY[path];
   return (
     <SitePage crumb="Contact">
-      <section className="relative overflow-x-clip bg-white pb-4 pt-10 lg:pt-14">
+      <section className="relative bg-white pb-4 pt-10 lg:pt-14">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(55%_60%_at_20%_30%,#fde8eb_0%,rgba(255,255,255,0)_70%)]" />
-        <span aria-hidden className="pm-blob left-[38%] top-[60px] h-[300px] w-[420px] bg-[#f6e3bd] opacity-50" />
         <div className={`${wrap} relative z-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14`}>
           {/* Left: a clear promise, then proof */}
           <Reveal>
@@ -81,8 +79,8 @@ export default function Contact() {
             <div className="mt-7">
               <p className="text-[14px] font-semibold uppercase tracking-[0.16em] text-[#8a7a7e]">Or reach us directly</p>
               <div className="mt-3 flex flex-wrap gap-2.5 text-[15px] font-semibold text-dark">
-                <a href="tel:+919415088702" className="flex items-center gap-2 rounded-full border border-[#efe6e8] pl-1.5 pr-4 py-1.5 hover:border-[#c9a15a]/60"><span className="pm-ico grid h-7 w-7 place-items-center rounded-full"><HugeiconsIcon icon={Call02Icon} size={15} /></span>+91 9415088702</a>
-                <a href="mailto:contactus@hireginie.com" className="flex items-center gap-2 rounded-full border border-[#efe6e8] pl-1.5 pr-4 py-1.5 hover:border-[#c9a15a]/60"><span className="pm-ico grid h-7 w-7 place-items-center rounded-full"><HugeiconsIcon icon={Mail02Icon} size={15} /></span>contactus@hireginie.com</a>
+                <a href="tel:+919415088702" className="flex items-center gap-2 rounded-full border border-[#efe6e8] px-4 py-2 hover:border-[#e8c7cc]"><span className="text-accent"><HugeiconsIcon icon={Call02Icon} size={20} /></span>+91 9415088702</a>
+                <a href="mailto:contactus@hireginie.com" className="flex items-center gap-2 rounded-full border border-[#efe6e8] px-4 py-2 hover:border-[#e8c7cc]"><span className="text-accent"><HugeiconsIcon icon={Mail02Icon} size={20} /></span>contactus@hireginie.com</a>
               </div>
             </div>
           </Reveal>
@@ -100,7 +98,23 @@ export default function Contact() {
         <div className="mt-4"><LogoMarquee /></div>
       </section>
 
-      <HomeFaqs items={FAQS.map((f) => ({ q: f.h, a: f.p }))} />
+      {/* FAQ */}
+      <section className="bg-white pb-20 pt-12">
+        <div className={wrap}>
+          <h2 className="text-center text-[28px] font-semibold tracking-[-0.03em] text-dark lg:text-[34px]">Frequently asked questions</h2>
+          <div className="mx-auto mt-8 max-w-[820px] space-y-3">
+            {FAQS.map((f) => (
+              <details key={f.h} name="faq" className="group rounded-xl border border-[#efe6e8] bg-white px-6 open:border-[#e8c7cc] open:shadow-[0_12px_34px_rgba(120,30,50,0.08)]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[16px] font-semibold text-dark [&::-webkit-details-marker]:hidden">
+                  {f.h}
+                  <span className="shrink-0 text-accent transition-transform duration-300 group-open:rotate-45" aria-hidden><HugeiconsIcon icon={Add01Icon} size={20} /></span>
+                </summary>
+                <p className="pb-5 text-[15px] leading-relaxed text-[#4a3a3d]">{f.p}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
     </SitePage>
   );
 }

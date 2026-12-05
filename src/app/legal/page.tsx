@@ -12,17 +12,16 @@ export default function Legal() {
   return (
     <SitePage crumb="Policies and FAQs">
       <JumpToSection />
-      <div className={`${wrap} relative overflow-hidden pb-20 pt-12`}>
-        <span aria-hidden className="pm-blob left-[50%] top-[-80px] h-[300px] w-[460px] -translate-x-1/2 bg-[#f6e3bd] opacity-50" />
+      <div className={`${wrap} pb-20 pt-12`}>
         {/* one centred reading column */}
-        <div className="relative mx-auto max-w-[820px]">
+        <div className="mx-auto max-w-[820px]">
         <header className="text-center">
           <h1 className="text-[32px] font-semibold leading-[1.3] lg:text-[44px]">Policies and FAQs</h1>
           <p className="mt-4 text-[17px] leading-[1.6]">How we handle your information, how this website may be used, and answers to common questions.</p>
         </header>
         <nav aria-label="Sections on this page" className="mt-8 flex flex-wrap justify-center gap-2">
           {LEGAL.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="pm-chip rounded-full border border-[#efe6e8] bg-white px-4 py-2 text-[14px] font-medium text-[#3a2c30]">
+            <a key={s.id} href={`#${s.id}`} className="rounded-full border border-accent/40 px-4 py-2 text-[14px] font-medium text-accent transition-colors hover:bg-accent hover:text-white">
               {s.title}
             </a>
           ))}

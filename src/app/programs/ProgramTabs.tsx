@@ -115,7 +115,7 @@ export default function ProgramTabs() {
                   <li key={s.t}>
                     <details name={p.id} open={i === 0} className="group rounded-xl border border-[#efe6e8] bg-white px-5 open:border-[#e8c7cc] open:shadow-[0_12px_34px_rgba(120,30,50,0.08)]">
                       <summary className="flex cursor-pointer list-none items-center gap-4 py-4 [&::-webkit-details-marker]:hidden">
-                        <span className="pm-ico grid h-9 w-9 shrink-0 place-items-center rounded-full text-[15px] font-bold">{i + 1}</span>
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#fceced] text-[15px] font-bold text-accent">{i + 1}</span>
                         <span className="flex-1">
                           <span className="block text-[12px] font-bold uppercase tracking-wide text-accent">{s.when}</span>
                           <span className="block text-[17px] font-semibold text-dark">{s.t}</span>
@@ -130,12 +130,12 @@ export default function ProgramTabs() {
 
               <div className="mt-8 grid gap-5 md:grid-cols-2">
                 {p.extras.map((e) => (
-                  <div key={e.h} className="pm-tile rounded-2xl p-6">
+                  <div key={e.h} className="rounded-2xl border border-[#efe6e8] bg-white p-6">
                     <h3 className="text-[18px] font-semibold">{e.h}</h3>
                     <ul className="mt-3 space-y-2.5">
                       {e.list.map((t) => (
                         <li key={t} className="flex gap-2.5 text-[15px] leading-[23px] text-[#4a3a3d]">
-                          <span className="pm-tick mt-[2px] grid h-5 w-5 shrink-0 place-items-center rounded-full"><HugeiconsIcon icon={Tick02Icon} size={12} strokeWidth={2.4} /></span>
+                          <span className="mt-[3px] shrink-0 text-accent"><HugeiconsIcon icon={Tick02Icon} size={17} strokeWidth={2.4} /></span>
                           {t}
                         </li>
                       ))}
@@ -147,7 +147,7 @@ export default function ProgramTabs() {
 
             {/* right: who + apply, stays in view while reading */}
             <aside className="lg:sticky lg:top-[100px] lg:mt-[59px] lg:self-start">
-              <div className="pm-tile rounded-2xl p-6 shadow-[0_24px_50px_-34px_rgba(120,30,50,0.35)]">
+              <div className="rounded-2xl border border-[#efe6e8] bg-white p-6 shadow-[0_24px_50px_-34px_rgba(120,30,50,0.35)]">
                 <h3 className="text-[19px] font-semibold">Who can join</h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {p.who.map((w) => <li key={w} className="rounded-full bg-[#fceced] px-3.5 py-1.5 text-[14px] font-medium text-accent">{w}</li>)}
