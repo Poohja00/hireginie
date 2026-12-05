@@ -1,5 +1,5 @@
 import { HugeiconsIcon } from "@hugeicons/react";
-import { AiSearch02Icon, SourceCodeSquareIcon } from "@hugeicons/core-free-icons";
+import { AiSearch02Icon } from "@hugeicons/core-free-icons";
 import { Domine } from "next/font/google";
 import Reveal from "@/components/Reveal";
 
@@ -9,27 +9,24 @@ export const metadata = {
 };
 
 const domine = Domine({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
-const hd = { fontFamily: domine.style.fontFamily };
 
 const RED = "#b93743";
-const wrap = "pw";
-const TITLE = "text-center text-[28px] font-semibold leading-[44px] lg:text-[34px]";
-const SUB = "mt-[26px] text-center text-[17px] text-[#333] lg:text-[20px] lg:leading-[30px]";
-const CARD = "rounded-2xl border border-[#efe6e8] bg-white";
-// TODO-CLEANUP: gray blocks are placeholders, swap for real company photos when they arrive
-const PLACEHOLDER = "rounded-2xl bg-gradient-to-br from-[#fbe3e6] to-[#fbf9f9]";
+const GREY = "#d9d9d9";
+const H2 = "text-[28px] font-semibold leading-[1.3] lg:text-[36px]";
+const SUB = "mt-4 text-[16px] leading-[1.6] text-[#333] lg:text-[18px]";
 
-const STATS = [
-  { b: "2021", s: "Year we started" },
-  { b: "50+", s: "Specialized recruiters" },
-  { b: "Pan India", s: "We hire" },
-  { b: "80%", s: "Clients who hire with us again" },
+const JOURNEY = [
+  { y: "2021", t: "The Beginning" },
+  { y: "2023", t: "Growing Together" },
+  { y: "2025", t: "Scaling Impact" },
+  { y: "Today", t: "Stronger Than Ever" },
 ];
+const BELIEF = "Hireginie starts with one belief: hiring should feel like building a team.";
 
 const MISSION = [
-  "Make hiring faster with technology and dedicated recruiters.",
-  "Match people to roles and cultures where they can grow.",
-  "Open recruitment careers to women, homemakers and specially abled people left out of the job market.",
+  "To deliver strategic, high-impact talent solutions that empower organizations to achieve sustainable growth, by combining deep market insights, trusted advisory, and a relentless focus on quality.",
+  "To revolutionize talent acquisition through an AI-first marketplace, connecting businesses, talent, and partners in real time for unmatched speed, precision, and quality in hiring.",
+  "To enable and empower underrepresented talent, including women, the specially abled, and those impacted by bias or personal circumstances, through skills, opportunities, and pathways to lasting careers.",
 ];
 
 const DIFF = [
@@ -40,16 +37,9 @@ const DIFF = [
 ];
 
 const CULTURE = [
-  { t: "Candidates are people", d: "We treat every candidate with respect and keep them informed." },
+  { t: "Candidates are people", d: "Technology and expertise working together to find the right talent." },
   { t: "Own the outcome", d: "We take responsibility for the hire, not just the shortlist." },
   { t: "Inclusive by design", d: "Fair hiring practices are built into how we work." },
-];
-
-const JOURNEY = [
-  { y: "2021", t: "The Beginning", d: "A bold vision to reimagine hiring." },
-  { y: "2022", t: "Growing Together", d: "Building strong partnerships across industries." },
-  { y: "2023", t: "Scaling Impact", d: "Helping more businesses build winning teams." },
-  { y: "Today", t: "Stronger Than Ever", d: "A trusted talent partner for the future." },
 ];
 
 const LEADERS = [
@@ -59,101 +49,99 @@ const LEADERS = [
   { n: "Silky", r: "Director - CXO" },
 ];
 
-const SMALL = "text-[14px] leading-[22px] text-[#333]";
-
 export default function About() {
-  // Desktop (lg and up) sizes are measured from the 1440px design. Below lg the layout stacks with smaller type.
   return (
     <div className="page-scale bg-white text-[#3b252a]" style={{ fontFamily: "Satoshi, sans-serif" }}>
-      {/* Header, same as the other pages: soft glow, centred title, numbers in one bordered strip */}
-      <section className="relative overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-[radial-gradient(60%_70%_at_50%_0%,#fde8eb_0%,rgba(255,255,255,0)_70%)]" />
-        <div className={`${wrap} relative pt-10 text-center`}>
+      {/* Breadcrumb strip */}
+      <div style={{ background: RED }}>
+        <div className="pw py-3 text-[13px] font-medium uppercase tracking-[0.04em] text-white">Home | About</div>
+      </div>
+
+      {/* Our journey */}
+      <section className="pb-12 pt-12 lg:pb-[64px] lg:pt-[64px]">
+        <div className="pw">
           <Reveal>
-            <h1 className="mx-auto max-w-[820px] text-[36px] font-semibold leading-[1.08] tracking-[-0.035em] lg:text-[52px]">
-              We help India hire people who stay and grow.
-            </h1>
-            <p className="mx-auto mt-5 max-w-[620px] text-[17px] leading-[1.6] text-[#6b5b5f] lg:text-[18px]">
-              Hireginie Talent Cloud pairs dedicated recruiters with smart technology to build teams for startups and
-              enterprises across India. Our team works fully remote.
-            </p>
+            <span style={{ color: RED }} className="block text-[13px] font-medium uppercase tracking-[0.04em]">Our journey</span>
+            <h1 className="hs mt-3 max-w-[640px] text-[32px] font-semibold leading-[1.25] lg:text-[44px]">From one belief to a team of 50+ recruiters.</h1>
+            <p className="mt-5 max-w-[520px] text-[17px] leading-[1.6] lg:text-[19px]">Hireginie Talent Cloud pairs dedicated recruiters with smart technology to build teams across the country.</p>
           </Reveal>
-          <Reveal delay={0.1} className="mt-12">
-            <div className="grid grid-cols-2 divide-[#efe6e8] rounded-2xl border border-[#efe6e8] bg-white md:grid-cols-4 md:divide-x">
-              {STATS.map((st) => (
-                <div key={st.s} className="px-5 py-7">
-                  <b className="block text-[30px] font-semibold tracking-[-0.02em]">{st.b}</b>
-                  <span className="mt-1 block text-[14px] text-[#6b5b5f]">{st.s}</span>
+          <div className="mt-12 grid gap-8 sm:grid-cols-4 sm:gap-0 lg:mt-[72px]">
+            {JOURNEY.map((j, i) => (
+              <Reveal key={j.y} delay={i * 0.08}>
+                <div className="sm:h-full" style={{ paddingTop: `calc(${3 - i} * var(--step))` }}>
+                  <div className="relative h-full border-l border-t border-[#3b252a] pb-2 pl-4 pt-4 sm:min-h-[170px]">
+                    <span aria-hidden className="absolute -left-[6px] -top-[6px] h-[11px] w-[11px] rounded-full" style={{ background: RED }} />
+                    <b className="hs block text-[28px] font-medium leading-[1.2] lg:text-[34px]">{j.y}</b>
+                    <b className="hs mt-2 block text-[16px] font-semibold lg:text-[18px]">{j.t}</b>
+                    <p style={{ color: RED }} className="mt-3 max-w-[170px] text-[13.5px] leading-[1.5]">{BELIEF}</p>
+                  </div>
                 </div>
-              ))}
-            </div>
-          </Reveal>
+              </Reveal>
+            ))}
+          </div>
+          <style>{`.hs{font-family:${domine.style.fontFamily} !important}:root{--step:0px}@media(min-width:640px){:root{--step:44px}}@media(min-width:1024px){:root{--step:56px}}`}</style>
         </div>
       </section>
 
       {/* Who we are */}
-      <section className="pb-14 pt-16 lg:pb-[64px] lg:pt-[64px]">
-        <div className={wrap}>
-          <h2 style={hd} className="text-center text-[28px] font-semibold leading-[48px] lg:text-[40px]">Who we are</h2>
-          <div className="mt-10 grid items-start gap-10 lg:mt-[63px] lg:grid-cols-[1fr_532px] lg:gap-0 lg:pr-[16px]">
-            <Reveal className="max-w-[590px] text-[17px] leading-[1.6] text-[#333] lg:pt-[12px] lg:text-[20px] lg:leading-[30px]">
-              <p>
-                Hireginie Talent Cloud started with a simple belief: hiring should feel less like chasing résumés and
-                more like building a team. We combine experienced recruiters with smart tools to match companies with
-                people who fit their work and their culture.
-              </p>
-              <p className="mt-[30px]">
-                From tech and non-tech roles to leadership and volume hiring, we handle the process end to end, so our
-                clients can focus on growing their business.
-              </p>
+      <section className="pb-12 lg:pb-[64px]">
+        <div className="pw">
+          <div className="grid items-start gap-6 lg:grid-cols-[300px_1fr] lg:gap-[60px]">
+            <Reveal><h2 className={`hs ${H2}`}>Who we are</h2></Reveal>
+            <Reveal delay={0.1} className="max-w-[720px] text-[16px] leading-[1.7] text-[#333] lg:text-[18px]">
+              <p>Hireginie Talent Cloud started with a simple belief: hiring should feel less like chasing résumés and more like building a team. We combine experienced recruiters with smart tools to match companies with people who fit their work and their culture.</p>
+              <p className="mt-6">From tech and non-tech roles to leadership and volume hiring, we handle the process end to end, so our clients can focus on growing their business.</p>
             </Reveal>
-            <Reveal delay={0.1}>
-              <div className={`aspect-[532/281] w-full ${PLACEHOLDER}`} aria-hidden />
+          </div>
+          <Reveal delay={0.1}><div className="mt-10 aspect-[3.2/1] w-full lg:mt-[56px]" style={{ background: GREY }} aria-hidden /></Reveal>
+        </div>
+      </section>
+
+      {/* Purpose, vision and mission */}
+      <section className="pb-0">
+        <div className="pw text-center">
+          <Reveal>
+            <span style={{ color: RED }} className="block text-[12px] font-medium uppercase tracking-[0.04em]">Vision and mission</span>
+            <h2 className={`hs ${H2} mt-3`}>Our Purpose for What&rsquo;s Next</h2>
+            <p className={SUB}>Where we are headed, and how we get there.</p>
+          </Reveal>
+        </div>
+        <div className="mt-10 pb-12 pt-10 text-white lg:mt-[56px] lg:pb-[72px] lg:pt-[56px]" style={{ background: RED }}>
+          <div className="pw">
+            <Reveal>
+              <span className="block text-[15px] font-medium">Our Vision</span>
+              <p className="mt-3 max-w-[900px] text-[20px] font-semibold leading-[1.5] lg:text-[26px]">To be the best tech-enabled talent management marketplace, constantly disrupting and redefining the talent ecosystem.</p>
             </Reveal>
+            <Reveal delay={0.08}><span className="mt-10 block text-[15px] font-medium lg:mt-[56px]">Our Mission</span></Reveal>
+            <div className="mt-4 grid gap-4 lg:grid-cols-3 lg:gap-6">
+              {MISSION.map((m, i) => (
+                <Reveal key={i} delay={i * 0.08}>
+                  <div className="h-full rounded-xl bg-white p-6 text-[#3b252a] shadow-[0_18px_40px_-24px_rgba(59,16,32,.6)] lg:p-7">
+                    <b className="block text-[16px] font-semibold">0{i + 1}</b>
+                    <span className="mt-2 block h-[3px] w-[44px]" style={{ background: RED }} />
+                    <p className="mt-4 text-[15px] leading-[1.65] text-[#333] lg:text-[16px]">{m}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Vision and mission */}
-      <section className="bg-[#fbf9f9] pb-16 pt-12 lg:pb-[88px] lg:pt-[53px]">
-        <div className="pw grid gap-8 lg:grid-cols-[1fr_minmax(0,388px)_minmax(0,388px)] lg:gap-[50px]">
-          <Reveal>
-            <span style={{ color: RED }} className="mt-[2px] block text-[11px] uppercase leading-[16px]">Vision and mission</span>
-            <h2 style={hd} className="mt-[11px] max-w-[420px] text-[28px] font-semibold leading-[1.5] lg:text-[34px] lg:leading-[52px]">
-              Our Purpose for What&rsquo;s Next
-            </h2>
-            <p className="mt-[16px] text-[17px] text-[#333] lg:text-[20px] lg:leading-[30px]">Where we are headed, and how we get there.</p>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <div className={`${CARD} h-full px-[39px] pb-8 pt-[32px] lg:min-h-[271px]`}>
-              <h3 style={hd} className="text-[28px] font-medium leading-[36px]">Our Vision</h3>
-              <span className="mt-[9px] block h-[3px] w-[73px]" style={{ background: RED }} />
-              <p className={`mt-[27px] ${SMALL}`}>To be India&rsquo;s most trusted talent partner.</p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.16}>
-            <div className={`${CARD} h-full px-[39px] pb-8 pt-[32px] lg:min-h-[271px]`}>
-              <h3 style={hd} className="text-[28px] font-medium leading-[36px]">Our mission</h3>
-              <span className="mt-[9px] block h-[3px] w-[73px]" style={{ background: RED }} />
-              <ul className={`mt-[27px] list-disc pl-[23px] ${SMALL}`}>
-                {MISSION.map((m) => <li key={m}>{m}</li>)}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       {/* What makes us different */}
-      <section className="pb-20 pt-12 lg:pb-[88px] lg:pt-[47px]">
-        <div className={wrap}>
-          <h2 style={hd} className={TITLE}>What makes us different</h2>
-          <p className={SUB}>Comprehensive hiring support built around how you actually work.</p>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:-mr-[5px] lg:mt-[89px] lg:grid-cols-4 lg:gap-[85px] lg:pl-[11px]">
+      <section className="pb-14 pt-14 lg:pb-[80px] lg:pt-[72px]">
+        <div className="pw">
+          <Reveal className="text-center">
+            <h2 className={`hs ${H2}`}>What makes us different</h2>
+            <p className={SUB}>Comprehensive hiring support built around how you actually work.</p>
+          </Reveal>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-[56px] lg:grid-cols-4 lg:gap-6">
             {DIFF.map((d, i) => (
-              <Reveal key={d.t} delay={i * 0.08}>
-                <div className={`${CARD} h-full px-[27px] pb-7 pt-[28px] lg:min-h-[214px]`}>
-                  <h3 style={hd} className="max-w-[140px] text-[20px] font-medium leading-[30px]">{d.t}</h3>
-                  <p className="mt-[28px] text-[14px] leading-[20px] text-[#333]">{d.d}</p>
+              <Reveal key={d.t} delay={i * 0.08} className="h-full">
+                <div tabIndex={0} className={`group h-full rounded-xl p-6 transition lg:min-h-[210px] lg:p-7 ${i === 0 ? "shadow-[0_18px_40px_-26px_rgba(185,55,67,.5)]" : "hover:shadow-[0_18px_40px_-26px_rgba(185,55,67,.5)] focus:shadow-[0_18px_40px_-26px_rgba(185,55,67,.5)]"}`} style={i === 0 ? { background: "linear-gradient(135deg,#fbe3e6,#fdf6f7)" } : undefined}>
+                  <span className="block text-[13px] text-[#6b5b5f]">0{i + 1}</span>
+                  <h3 className="hs mt-3 text-[22px] font-medium leading-[1.3] lg:text-[24px]">{d.t}</h3>
+                  <p className={`mt-4 text-[15px] leading-[1.6] text-[#333] ${i === 0 ? "" : "lg:hidden lg:group-hover:block lg:group-focus:block"}`}>{d.d}</p>
                 </div>
               </Reveal>
             ))}
@@ -162,24 +150,22 @@ export default function About() {
       </section>
 
       {/* Our team culture */}
-      <section className="pb-20 lg:pb-[103px]">
-        <div className="pw grid items-start gap-12 lg:grid-cols-2 lg:gap-0">
-          <Reveal className="order-2 lg:order-none lg:pt-[64px]">
-            <div className={`aspect-[415/202] w-[76%] lg:w-[415px] ${PLACEHOLDER}`} aria-hidden />
-            <div className={`ml-[24%] mt-[21px] grid aspect-[415/202] w-[76%] lg:ml-[132px] lg:w-[415px] ${PLACEHOLDER}`} aria-hidden />
+      <section className="pb-14 lg:pb-[80px]">
+        <div className="pw grid items-start gap-10 lg:grid-cols-2 lg:gap-[60px]">
+          <Reveal className="order-2 lg:order-none lg:pt-[24px]">
+            <div className="grid aspect-[2/1] w-[78%] place-items-center text-[12px] text-[#333] lg:w-[420px]" style={{ background: GREY }}>company related images*</div>
+            <div className="ml-[22%] mt-5 grid aspect-[2/1] w-[78%] place-items-center text-[12px] text-[#333] lg:ml-[130px] lg:w-[420px]" style={{ background: GREY }}>company related images*</div>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 style={hd} className="text-[28px] font-semibold leading-[44px] lg:text-[34px]">Our team culture</h2>
-            <p className="mt-[27px] max-w-[590px] text-[17px] leading-[1.6] text-[#333] lg:text-[20px] lg:leading-[30px]">
-              We are a team that learns together, shares credit and holds itself to a high bar for the people we serve.
-            </p>
-            <ul className="mt-[52px] space-y-[49px] lg:pl-[13px]">
+            <h2 className={`hs ${H2}`}>Our team culture</h2>
+            <p className="mt-5 max-w-[560px] text-[16px] leading-[1.7] text-[#333] lg:text-[18px]">We are a team that learns together, shares credit and holds itself to a high bar for the people we serve.</p>
+            <ul className="mt-9 space-y-8">
               {CULTURE.map((c) => (
-                <li key={c.t} className="flex items-start gap-[19px]">
-                  <HugeiconsIcon icon={AiSearch02Icon} size={38} color={RED} className="mt-[2px] shrink-0" />
+                <li key={c.t} className="flex items-start gap-4">
+                  <HugeiconsIcon icon={AiSearch02Icon} size={36} color={RED} className="mt-[2px] shrink-0" />
                   <div>
-                    <b className="block text-[20px] font-medium leading-[32px] lg:text-[24px]">{c.t}</b>
-                    <p className="mt-[15px] text-[15px] leading-[22px] text-[#333]">{c.d}</p>
+                    <b className="block text-[20px] font-medium leading-[1.3] lg:text-[22px]">{c.t}</b>
+                    <p className="mt-2 text-[15px] leading-[1.6] text-[#333]">{c.d}</p>
                   </div>
                 </li>
               ))}
@@ -188,37 +174,20 @@ export default function About() {
         </div>
       </section>
 
-      {/* Our journey */}
-      <section className="bg-[#fbf9f9] pb-16 pt-[38px] lg:pb-[80px]">
-        <div className={wrap}>
-          <h2 style={hd} className="text-center text-[28px] font-medium leading-[44px] lg:text-[34px]">Our journey</h2>
-          <div className="mt-12 grid grid-cols-2 gap-10 lg:mt-[67px] lg:flex lg:justify-between lg:gap-0">
-            {JOURNEY.map((j, i) => (
-              <Reveal key={j.y} delay={i * 0.08}>
-                <span className="grid h-[82px] w-[82px] place-items-center rounded-full bg-white shadow-[0_6px_18px_rgba(185,55,67,0.14)]">
-                  <HugeiconsIcon icon={SourceCodeSquareIcon} size={40} color={RED} />
-                </span>
-                <b style={hd} className="mt-[22px] block text-[19px] font-medium leading-[26px]">{j.y}</b>
-                <b style={hd} className="mt-[3px] block text-[20px] font-medium leading-[28px]">{j.t}</b>
-                <p className="mt-[16px] text-[13.4px] leading-[18px]">{j.d}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Meet the leadership */}
-      <section id="team" className="pb-28 pt-14 lg:pb-[120px] lg:pt-[64px]">
-        <div className={wrap}>
-          <h2 style={hd} className={TITLE}>Meet the leadership</h2>
-          <p className={SUB}>The people who shape Hireginie</p>
-          <div className="mx-auto mt-[42px] grid max-w-[1088px] lg:max-w-none grid-cols-2 gap-y-10 text-center lg:grid-cols-4">
+      <section id="team" className="pb-20 lg:pb-[100px]">
+        <div className="pw">
+          <Reveal className="text-center">
+            <h2 className={`hs ${H2}`}>Meet the leadership</h2>
+            <p className={SUB}>The people who shape Hireginie</p>
+          </Reveal>
+          <div className="mt-10 grid grid-cols-2 gap-y-10 text-center lg:mt-[48px] lg:grid-cols-4">
             {LEADERS.map((l, i) => (
               <Reveal key={l.n} delay={i * 0.08}>
-                {/* TODO-CLEANUP: gray circle is a placeholder for the leader's photo */}
-                <span className={`mx-auto block h-[134px] w-[134px] rounded-full ${PLACEHOLDER}`} aria-hidden />
-                <b className="mt-[16px] block text-[18px] font-bold leading-[24px]">{l.n}</b>
-                <span className="mt-[1px] block text-[15px] leading-[20px]">{l.r}</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/avatars/placeholder.png" alt={l.n} width={120} height={120} className="mx-auto h-[110px] w-[110px] rounded-full lg:h-[120px] lg:w-[120px]" />
+                <b className="mt-4 block text-[17px] font-bold">{l.n}</b>
+                <span className="mt-1 block text-[15px]">{l.r}</span>
               </Reveal>
             ))}
           </div>
